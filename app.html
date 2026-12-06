@@ -1,0 +1,780 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>KrokApp — Web & Mobile App</title>
+<style>
+  :root {
+    --primary: #FF8C00;
+    --primary-dark: #E07B00;
+    --bg: #F4F6F9;
+    --card: #FFFFFF;
+    --text: #1A1D20;
+    --muted: #6C757D;
+    --accent: #0056B3;
+    --success: #198754;
+    --danger: #DC3545;
+    --border: #E5E9F0;
+    --input-bg: #F8F9FA;
+  }
+
+  body.dark-theme {
+    --bg: #121417;
+    --card: #1C1F24;
+    --text: #F1F3F5;
+    --muted: #9AA0A6;
+    --accent: #4DA3FF;
+    --border: #2C3038;
+    --input-bg: #252830;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+  body { background: #0D0F12; display: flex; justify-content: center; align-items: center; min-height: 100vh; }
+
+  .phone {
+    width: 100%; max-width: 410px; height: 100vh; max-height: 850px;
+    background: var(--bg); color: var(--text); display: flex; flex-direction: column;
+    overflow: hidden; position: relative; box-shadow: 0 25px 60px rgba(0,0,0,0.5);
+    transition: background 0.25s, color 0.25s;
+  }
+  @media (min-width: 450px) { .phone { border-radius: 38px; border: 8px solid #1E2229; height: 830px; } }
+
+  /* AUTH SCREEN */
+  .auth-screen {
+    position: absolute; inset: 0; background: var(--bg); z-index: 100;
+    padding: 24px 20px; overflow-y: auto; display: flex; flex-direction: column; justify-content: center;
+  }
+  .auth-screen.hidden { display: none; }
+  .auth-logo { font-size: 30px; font-weight: 900; text-align: center; margin-bottom: 6px; }
+  .auth-logo span { color: var(--primary); }
+
+  /* Header */
+  header {
+    background: var(--card); padding: 14px 16px 12px; border-bottom: 1px solid var(--border);
+    display: flex; justify-content: space-between; align-items: center; z-index: 20;
+  }
+  .logo { font-size: 20px; font-weight: 800; color: var(--text); letter-spacing: -0.5px; text-decoration: none; }
+  .logo span { color: var(--primary); }
+  .city-badge { font-size: 11px; background: rgba(255,140,0,0.15); color: var(--primary); padding: 3px 9px; border-radius: 20px; font-weight: 700; margin-left: 6px; }
+  
+  .header-actions { display: flex; align-items: center; gap: 8px; }
+  .icon-btn {
+    background: var(--input-bg); border: 1px solid var(--border); width: 35px; height: 35px;
+    border-radius: 11px; display: flex; align-items: center; justify-content: center;
+    font-size: 15px; cursor: pointer; position: relative; color: var(--text);
+  }
+  .badge-dot {
+    position: absolute; top: 6px; right: 7px; width: 8px; height: 8px;
+    background: var(--danger); border-radius: 50%; border: 1.5px solid var(--card);
+  }
+
+  /* Main Content */
+  main { flex: 1; overflow-y: auto; padding: 16px 16px 88px; }
+  .tab-content { display: none; animation: fadeIn 0.2s ease; }
+  .tab-content.active { display: block; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+  h2 { font-size: 18px; margin-bottom: 4px; color: var(--text); }
+  .subtitle { font-size: 12.5px; color: var(--muted); margin-bottom: 12px; line-height: 1.4; }
+  .field-label { font-size: 11.5px; font-weight: 700; color: var(--muted); margin-bottom: 4px; display: block; }
+
+  /* Inputs & Buttons */
+  .search-box, .input-field, select, textarea {
+    width: 100%; padding: 10px 12px; border-radius: 12px; border: 1px solid var(--border);
+    background: var(--input-bg); color: var(--text); font-size: 13px; margin-bottom: 10px; outline: none;
+  }
+  .search-box:focus, .input-field:focus, textarea:focus { border-color: var(--primary); }
+
+  .btn-primary {
+    width: 100%; background: var(--primary); color: #FFF; border: none; padding: 11px;
+    border-radius: 12px; font-weight: 700; font-size: 13.5px; cursor: pointer; margin-bottom: 10px;
+    transition: 0.2s;
+  }
+  .btn-primary:active { transform: scale(0.98); background: var(--primary-dark); }
+  .btn-ai {
+    width: 100%; background: linear-gradient(135deg, #0056B3 0%, #0088FF 100%); color: #FFF; border: none; padding: 10px;
+    border-radius: 11px; font-weight: 700; font-size: 12.5px; cursor: pointer; margin-top: 8px;
+  }
+  .btn-secondary {
+    width: 100%; background: var(--input-bg); color: var(--text); border: 1px solid var(--border); padding: 10px;
+    border-radius: 12px; font-weight: 700; font-size: 13px; cursor: pointer; margin-bottom: 10px;
+  }
+
+  /* Filters */
+  .filters { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 8px; margin-bottom: 8px; scrollbar-width: none; }
+  .filters::-webkit-scrollbar { display: none; }
+  .chip {
+    background: var(--card); border: 1px solid var(--border); padding: 6px 13px;
+    border-radius: 20px; font-size: 12.5px; font-weight: 600; white-space: nowrap; cursor: pointer; color: var(--text);
+  }
+  .chip.active { background: var(--primary); color: #FFF; border-color: var(--primary); }
+
+  /* Cards */
+  .card {
+    background: var(--card); border-radius: 16px; padding: 14px; margin-bottom: 12px;
+    border: 1px solid var(--border); box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+  }
+  .card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; margin-bottom: 6px; }
+  .card-title { font-weight: 700; font-size: 14.5px; color: var(--text); line-height: 1.3; }
+  .tag { font-size: 10.5px; font-weight: 700; padding: 3px 8px; border-radius: 8px; white-space: nowrap; }
+  .tag-green { background: rgba(25,135,84,0.15); color: #20c997; }
+  body:not(.dark-theme) .tag-green { color: var(--success); }
+  .tag-orange { background: rgba(255,140,0,0.15); color: var(--primary); }
+  .tag-blue { background: rgba(0,86,179,0.15); color: var(--accent); }
+  .card-desc { font-size: 13px; color: var(--muted); margin-bottom: 10px; line-height: 1.4; }
+  .card-meta { display: flex; justify-content: space-between; align-items: center; font-size: 11.5px; color: var(--muted); font-weight: 500; }
+
+  .ai-shield {
+    display: inline-flex; align-items: center; gap: 4px; font-size: 10.5px; font-weight: 700;
+    color: var(--success); background: rgba(25,135,84,0.12); padding: 3px 8px; border-radius: 6px; margin-bottom: 8px;
+  }
+
+  /* Generated Document Box */
+  .doc-preview {
+    background: #FFFDF7; color: #1A1D20; border: 1.5px solid #E0C98D; border-radius: 12px;
+    padding: 12px; font-family: "Courier New", monospace; font-size: 11.5px; line-height: 1.45;
+    margin-top: 10px; white-space: pre-wrap;
+  }
+
+  /* Profile Header */
+  .profile-banner {
+    background: linear-gradient(135deg, var(--primary) 0%, #FF5E00 100%);
+    color: #FFF; border-radius: 18px; padding: 16px; margin-bottom: 14px;
+    display: flex; align-items: center; gap: 14px;
+  }
+  .avatar-circle {
+    width: 56px; height: 56px; border-radius: 50%; background: rgba(255,255,255,0.25);
+    display: flex; align-items: center; justify-content: center; font-size: 22px; font-weight: 800; flex-shrink: 0;
+  }
+
+  /* Modal / Drawer */
+  .modal-overlay {
+    position: absolute; inset: 0; background: rgba(0,0,0,0.6); z-index: 50;
+    display: none; justify-content: center; align-items: flex-end;
+  }
+  .modal-overlay.open { display: flex; }
+  .modal-sheet {
+    background: var(--card); width: 100%; border-radius: 24px 24px 0 0; padding: 20px;
+    max-height: 88%; overflow-y: auto; animation: slideUp 0.25s ease;
+  }
+  @keyframes slideUp { from { transform: translateY(100%); } to { transform: translateY(0); } }
+
+  .ban-alert {
+    background: rgba(220,53,69,0.15); border: 1px solid var(--danger); color: var(--danger);
+    padding: 12px; border-radius: 12px; font-size: 12.5px; font-weight: 600; margin-bottom: 12px; display: none;
+  }
+
+  /* Guides */
+  .guide-card { cursor: pointer; }
+  .guide-steps { display: none; margin-top: 12px; padding-top: 12px; border-top: 1px dashed var(--border); }
+  .guide-card.open .guide-steps { display: block; }
+  .step-item { display: flex; align-items: flex-start; gap: 10px; margin-bottom: 10px; font-size: 13px; line-height: 1.4; }
+  .step-item input { margin-top: 3px; accent-color: var(--primary); width: 16px; height: 16px; flex-shrink: 0; }
+  .step-item.done span { text-decoration: line-through; color: var(--muted); }
+
+  /* Settings */
+  .setting-row {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 12px 0; border-bottom: 1px solid var(--border); font-size: 13.5px; font-weight: 600;
+  }
+  .lang-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 8px 0 14px; }
+  .lang-option {
+    padding: 9px; border-radius: 12px; border: 1.5px solid var(--border); text-align: center;
+    font-size: 12.5px; font-weight: 700; cursor: pointer; background: var(--input-bg);
+  }
+  .lang-option.active { border-color: var(--primary); background: rgba(255,140,0,0.12); color: var(--primary); }
+
+  /* Pass / QR */
+  .qr-box {
+    background: linear-gradient(135deg, #1A1D20 0%, #2B3038 100%);
+    color: #FFF; border-radius: 20px; padding: 18px; text-align: center; margin-bottom: 14px;
+  }
+  .qr-placeholder {
+    width: 120px; height: 120px; background: #FFF; margin: 12px auto; border-radius: 14px;
+    display: flex; align-items: center; justify-content: center; color: #111; font-weight: 800; font-size: 12px;
+    border: 4px solid var(--primary);
+  }
+
+  /* Bottom Nav */
+  nav {
+    position: absolute; bottom: 0; width: 100%; background: var(--card);
+    border-top: 1px solid var(--border); display: flex; justify-content: space-around; padding: 8px 4px 12px; z-index: 20;
+  }
+  .nav-item {
+    display: flex; flex-direction: column; align-items: center; gap: 3px;
+    font-size: 10px; font-weight: 600; color: var(--muted); cursor: pointer; border: none; background: none; flex: 1;
+  }
+  .nav-item.active { color: var(--primary); }
+  .nav-icon { font-size: 19px; }
+
+  .toast {
+    position: absolute; top: 68px; left: 50%; transform: translateX(-50%);
+    background: #1A1D20; color: #FFF; padding: 9px 16px; border-radius: 20px;
+    font-size: 12px; font-weight: 600; opacity: 0; pointer-events: none; transition: 0.3s; z-index: 150;
+    white-space: nowrap; box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+  }
+  .toast.show { opacity: 1; }
+</style>
+</head>
+<body>
+
+<div class="phone">
+  <div id="toast" class="toast">Hotovo!</div>
+
+  <!-- AUTH / REGISTRATION SCREEN -->
+  <div class="auth-screen" id="authScreen">
+    <div class="auth-logo">Krok<span>App</span></div>
+    <p class="subtitle" style="text-align:center; margin-bottom:18px;" data-sk="Vytvor si účet pre uloženie bonusov, profilových údajov a prístup ku komunite." data-ua="Створи акаунт для збереження бонусів, даних профілю та доступу до спільноти." data-en="Create an account to save bonuses, profile info, and join the community.">
+      Vytvor si účet pre uloženie bonusov, profilových údajov a prístup ku komunite.
+    </p>
+
+    <div class="card">
+      <label class="field-label" data-sk="Meno *" data-ua="Ім'я *" data-en="First Name *">Meno *</label>
+      <input type="text" id="regName" class="input-field" placeholder="Vladyslav">
+
+      <label class="field-label" data-sk="Priezvisko *" data-ua="Прізвище *" data-en="Last Name *">Priezvisko *</label>
+      <input type="text" id="regSurname" class="input-field" placeholder="Trubnikov">
+
+      <label class="field-label" data-sk="Dátum narodenia *" data-ua="Дата народження *" data-en="Date of Birth *">Dátum narodenia *</label>
+      <input type="date" id="regDob" class="input-field" value="2005-05-15">
+
+      <label class="field-label" data-sk="Mesto pobytu *" data-ua="Місто проживання *" data-en="City of Residence *">Mesto pobytu *</label>
+      <input type="text" id="regCity" class="input-field" value="Košice">
+
+      <button class="btn-primary" onclick="registerUser()" data-sk="Registrovať sa a vstúpiť" data-ua="Зареєструватися та увійти" data-en="Register & Enter">Registrovať sa a vstúpiť</button>
+      <button class="btn-secondary" onclick="demoLogin()" data-sk="⚡ Rýchly Demo-vstup (Študent TUKE)" data-ua="⚡ Швидкий Демо-вхід (Студент TUKE)" data-en="⚡ Quick Demo Login (TUKE Student)">⚡ Rýchly Demo-vstup (Študent TUKE)</button>
+    </div>
+  </div>
+
+  <!-- HEADER -->
+  <header>
+    <div style="display:flex; align-items:center;">
+      <a href="index.html" class="logo" title="Späť na web">Krok<span>App</span></a>
+      <span class="city-badge" id="headerCity">Košice</span>
+    </div>
+    <div class="header-actions">
+      <button class="icon-btn" onclick="openModal('notifModal')" title="Notifications">
+        🔔<span class="badge-dot" id="notifDot"></span>
+      </button>
+      <button class="icon-btn" onclick="switchTab('profile', null)" title="Profile">
+        👤
+      </button>
+      <button class="icon-btn" onclick="switchTab('settings', null)" title="Settings">
+        ⚙️
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <!-- TAB 1: NOVINKY & PODUJATIA -->
+    <section id="tab-news" class="tab-content active">
+      <h2 data-sk="Dobré správy & Podujatia" data-ua="Добрі новини та Події" data-en="Good News & Events">Dobré správy & Podujatia</h2>
+      <p class="subtitle" data-sk="Len overené pozitívne správy a akcie v Košiciach. Filtrované AI." data-ua="Тільки перевірені позитивні новини та івенти в Кошице. Відфільтровано ШІ." data-en="Only verified positive news & events in Košice. Filtered by AI.">Len overené pozitívne správy a akcie v Košiciach. Filtrované AI.</p>
+
+      <div id="banAlert" class="ban-alert" data-sk="⛔ AI Moderátor: Zistený nevhodný obsah alebo spam! Pridávanie príspevkov je zablokované na 24 hodín." data-ua="⛔ ШІ-Модератор: Виявлено образливий контент або спам! Публікацію заблоковано на 24 години." data-en="⛔ AI Moderator: Toxic content or spam detected! Posting is banned for 24 hours.">
+        ⛔ AI Moderátor: Zistený nevhodný obsah alebo spam! Pridávanie príspevkov je zablokované na 24 hodín.
+      </div>
+
+      <button class="btn-primary" onclick="openModal('addNewsModal')" data-sk="+ Navrhnúť dobrú správu / akciu" data-ua="+ Запропонувати добру новину / подію" data-en="+ Suggest Good News / Event">+ Navrhnúť dobrú správu / akciu</button>
+
+      <div id="news-feed">
+        <div class="card">
+          <div class="ai-shield" data-sk="🛡️ AI Overené & Preložené (SK/UA/EN)" data-ua="🛡️ Перевірено та перекладено ШІ (SK/UA/EN)" data-en="🛡️ AI Verified & Translated (SK/UA/EN)">🛡️ AI Overené & Preložené (SK/UA/EN)</div>
+          <div class="card-top">
+            <div class="card-title" data-sk="🌳 Nový študentský park pri TUKE otvorený!" data-ua="🌳 Відкрито новий студентський парк біля TUKE!" data-en="🌳 New Student Park near TUKE Opened!">🌳 Nový študentský park pri TUKE otvorený!</div>
+            <span class="tag tag-green">Dnes</span>
+          </div>
+          <div class="card-desc" data-sk="Pribudli nové lavičky s USB nabíjaním, bezplatná Wi-Fi zóna a stojany na bicykle pre študentov aj obyvateľov." data-ua="З'явилися нові лавки з USB-зарядкою, безкоштовна Wi-Fi зона та велопарковка для студентів і містян." data-en="New benches with USB charging, free Wi-Fi zone, and bike racks added for students and locals.">Pribudli nové lavičky s USB nabíjaním, bezplatná Wi-Fi zóna a stojany na bicykle pre študentov aj obyvateľov.</div>
+          <div class="card-meta"><span>👤 Tomáš K. (Krok AI)</span><span>❤️ 48</span></div>
+        </div>
+
+        <div class="card">
+          <div class="ai-shield" data-sk="🎉 AI Podujatie • Preložené (SK/UA/EN)" data-ua="🎉 Подія ШІ • Перекладено (SK/UA/EN)" data-en="🎉 AI Event • Translated (SK/UA/EN)">🎉 AI Podujatie • Preložené (SK/UA/EN)</div>
+          <div class="card-top">
+            <div class="card-title" data-sk="🗣️ Language Exchange & Board Games Košice" data-ua="🗣️ Мовний клуб та настільні ігри Кошице" data-en="🗣️ Language Exchange & Board Games Košice">🗣️ Language Exchange & Board Games Košice</div>
+            <span class="tag tag-orange">Piatok 18:00</span>
+          </div>
+          <div class="card-desc" data-sk="Príď si precvičiť slovenčinu a angličtinu, spoznať nových priateľov v centre mesta. Vstup zadarmo!" data-ua="Приходь попрактикувати словацьку та англійську, знайти нових друзів у центрі міста. Вхід вільний!" data-en="Come practice Slovak and English, meet new friends in the city center. Free entry!">Príď si precvičiť slovenčinu a angličtinu, spoznať nových priateľov v centre mesta. Vstup zadarmo!</div>
+          <div class="card-meta"><span>📍 Hlavná 68, Košice</span><span>👥 32 ide</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: OVERENÉ MIESTA -->
+    <section id="tab-map" class="tab-content">
+      <h2 data-sk="Overené miesta" data-ua="Перевірені місця" data-en="Verified Places">Overené miesta</h2>
+      <p class="subtitle" data-sk="Služby bez jazykovej bariéry a študentské ceny." data-ua="Сервіси без мовного бар'єру та студентські ціни." data-en="Services without language barriers & student prices.">Služby bez jazykovej bariéry a študentské ceny.</p>
+      
+      <input type="text" class="search-box" id="placeSearch" onkeyup="searchPlaces()" placeholder="🔍 Hľadať miesto alebo službu...">
+
+      <div class="filters">
+        <div class="chip active" onclick="filterPlaces('all', this)" data-sk="Všetko" data-ua="Всі" data-en="All">Všetko</div>
+        <div class="chip" onclick="filterPlaces('food', this)" data-sk="Jedlo" data-ua="Їжа" data-en="Food">Jedlo</div>
+        <div class="chip" onclick="filterPlaces('med', this)" data-sk="Lekári" data-ua="Лікарі" data-en="Doctors">Lekári</div>
+        <div class="chip" onclick="filterPlaces('life', this)" data-sk="Služby" data-ua="Побут" data-en="Services">Služby</div>
+      </div>
+
+      <div id="places-list">
+        <div class="card place-card" data-cat="food">
+          <div class="card-top">
+            <div class="card-title">Bistro Letná (pri TUKE)</div>
+            <span class="tag tag-orange">ISIC -15%</span>
+          </div>
+          <div class="card-desc" data-sk="Denné obedové menu pre študentov od 4.50 €. Rýchla obsluha medzi prednáškami." data-ua="Денні обіди для студентів від 4.50 €. Швидке обслуговування між парами." data-en="Daily student lunch menu from €4.50. Fast service between lectures.">Denné obedové menu pre študentov od 4.50 €. Rýchla obsluha medzi prednáškami.</div>
+          <div class="card-meta"><span>📍 Letná 9, Košice</span><span>⭐ 4.8 (124)</span></div>
+        </div>
+
+        <div class="card place-card" data-cat="med">
+          <div class="card-top">
+            <div class="card-title" data-sk="Zubná a všeobecná ambulancia" data-ua="Стоматологія та терапевт" data-en="Dental & General Clinic">Zubná a všeobecná ambulancia</div>
+            <span class="tag tag-green">UA / EN / SK</span>
+          </div>
+          <div class="card-desc" data-sk="Lekári hovoria po slovensky, ukrajinsky aj anglicky. Akceptujú študentské poistenie." data-ua="Лікарі говорять словацькою, українською та англійською. Приймають студентську страховку." data-en="Doctors speak Slovak, Ukrainian, and English. Student insurance accepted.">Lekári hovoria po slovensky, ukrajinsky aj anglicky. Akceptujú študentské poistenie.</div>
+          <div class="card-meta"><span>📍 Hlavná 42, Košice</span><span>⭐ 4.9 (89)</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: NÁVODY + KROK AI DOC ASSISTANT -->
+    <section id="tab-guides" class="tab-content">
+      <h2 data-sk="Návody & AI Dokumenty" data-ua="Гайди та ШІ-Документи" data-en="Guides & AI Documents">Návody & AI Dokumenty</h2>
+      <p class="subtitle" data-sk="Krok za krokom + automatické vypĺňanie žiadostí pre políciu a úrady." data-ua="Крок за кроком + автозаповнення заяв для поліції та установ." data-en="Step-by-step + auto-filling forms for Foreign Police & offices.">Krok za krokom + automatické vypĺňanie žiadostí pre políciu a úrady.</p>
+
+      <!-- AI DOCS BANNER -->
+      <div class="card" style="border: 1.5px solid var(--accent); background: rgba(0,86,179,0.05);">
+        <div class="card-top">
+          <div class="card-title" data-sk="🤖 Krok AI: Asistent pre políciu a úrady" data-ua="🤖 Krok AI: Помічник для поліції та документів" data-en="🤖 Krok AI: Police & Paperwork Assistant">🤖 Krok AI: Asistent pre políciu a úrady</div>
+          <span class="tag tag-blue">AI PDF</span>
+        </div>
+        <div class="card-desc" data-sk="Vyber situáciu (prechodný pobyt, odídenec, zmena školy) a AI pripraví bezchybnú žiadosť v slovenčine." data-ua="Обери ситуацію (ВНЖ, тимчасовий захист, зміна ВНЗ) і ШІ підготує заяву словацькою без помилок." data-en="Pick a situation (residence, protection, school change) and AI generates a flawless Slovak application.">Vyber situáciu (prechodný pobyt, odídenec, zmena školy) a AI pripraví bezchybnú žiadosť v slovenčine.</div>
+        <button class="btn-ai" onclick="openModal('aiDocsModal')" data-sk="✨ Vyplniť dokumenty s AI (Demo)" data-ua="✨ Заповнити документи з ШІ (Демо)" data-en="✨ Fill Documents with AI (Demo)">✨ Vyplniť dokumenty s AI (Demo)</button>
+      </div>
+
+      <div class="card guide-card open" onclick="toggleGuide(this)">
+        <div class="card-top">
+          <div class="card-title" data-sk="📄 Zmena statusu / Prerušenie štúdia" data-ua="📄 Зміна статусу / Відрахування з ВНЗ" data-en="📄 Status Change / Dropping Out">📄 Zmena statusu / Prerušenie štúdia</div>
+          <span class="tag tag-blue" data-sk="Dôležité" data-ua="Важливо" data-en="Important">Dôležité</span>
+        </div>
+        <div class="card-desc" data-sk="Čo robiť, aby si nestratil legálny pobyt na Slovensku." data-ua="Що робити, щоб не втратити легальне перебування в Словаччині." data-en="What to do so you don't lose legal stay in Slovakia.">Čo robiť, aby si nestratil legálny pobyt na Slovensku.</div>
+        <div class="guide-steps" onclick="event.stopPropagation()">
+          <label class="step-item"><input type="checkbox" onchange="checkStep(this)"><span data-sk="Skontrolovať ochrannú lehotu (30 dní od oznámenia školy)." data-ua="Перевірити захисний термін (30 днів з моменту повідомлення від ВНЗ)." data-en="Check the grace period (30 days from university notification).">Skontrolovať ochrannú lehotu (30 dní od oznámenia školy).</span></label>
+          <label class="step-item"><input type="checkbox" onchange="checkStep(this)"><span data-sk="Pripraviť žiadosť o zmenu účelu pobytu (práca / živnosť / dočasné útočisko)." data-ua="Підготувати заяву на зміну мети перебування (робота / ФОП / тимчасовий захист)." data-en="Prepare application to change residence purpose (work / trade / protection).">Pripraviť žiadosť o zmenu účelu pobytu (práca / živnosť / dočasné útočisko).</span></label>
+          <label class="step-item"><input type="checkbox" onchange="checkStep(this)"><span data-sk="Rezervovať termín na oddelení cudzineckej polície (Trieda SNP 35)." data-ua="Забронювати чергу у відділенні міграційної поліції (Trieda SNP 35)." data-en="Book an appointment at Foreign Police Košice (Trieda SNP 35).">Rezervovať termín na oddelení cudzineckej polície (Trieda SNP 35).</span></label>
+          <button class="btn-ai" onclick="openModal('aiDocsModal')" data-sk="🤖 Vygenerovať žiadosť pre políciu teraz" data-ua="🤖 Згенерувати заяву для поліції зараз" data-en="🤖 Generate Police Application Now">🤖 Vygenerovať žiadosť pre políciu teraz</button>
+        </div>
+      </div>
+
+      <div class="card guide-card" onclick="toggleGuide(this)">
+        <div class="card-top">
+          <div class="card-title" data-sk="🚀 Prvých 7 dní v meste" data-ua="🚀 Перші 7 днів у місті" data-en="🚀 First 7 Days in the City">🚀 Prvých 7 dní v meste</div>
+          <span class="tag tag-orange" data-sk="3 kroky" data-ua="3 кроки" data-en="3 steps">3 kroky</span>
+        </div>
+        <div class="card-desc" data-sk="MHD karta, slovenská SIM karta a bankový účet zadarmo." data-ua="Проїзний DPMK, словацька SIM-карта та безкоштовний рахунок у банку." data-en="Public transport card, Slovak SIM & free student bank account.">MHD karta, slovenská SIM karta a bankový účet zadarmo.</div>
+        <div class="guide-steps" onclick="event.stopPropagation()">
+          <label class="step-item"><input type="checkbox" onchange="checkStep(this)"><span data-sk="Aktivovať ISIC ako dopravnú kartu v aplikácii Ubian / DPMK." data-ua="Активувати ISIC як транспортну картку в додатку Ubian / DPMK." data-en="Activate ISIC as a transit card in the Ubian / DPMK app.">Aktivovať ISIC ako dopravnú kartu v aplikácii Ubian / DPMK.</span></label>
+          <label class="step-item"><input type="checkbox" onchange="checkStep(this)"><span data-sk="Založiť študentský účet (0 € poplatky) s potvrdením o štúdiu." data-ua="Відкрити студентський рахунок (0 € комісія) з довідкою про навчання." data-en="Open a student bank account (€0 fees) with study confirmation.">Založiť študentský účet (0 € poplatky) s potvrdením o štúdiu.</span></label>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: SPOLU -->
+    <section id="tab-community" class="tab-content">
+      <h2 data-sk="Spolu: Komunita bez podvodov" data-ua="Spolu: Спільнота без шахраїв" data-en="Spolu: Scam-Free Community">Spolu: Komunita bez podvodov</h2>
+      <p class="subtitle" data-sk="AI kontroluje bezpečnosť a prekladá inzeráty pre všetkých." data-ua="ШІ перевіряє безпеку та перекладає оголошення для всіх." data-en="AI checks safety and translates listings for everyone.">AI kontroluje bezpečnosť a prekladá inzeráty pre všetkých.</p>
+      
+      <button class="btn-primary" onclick="openModal('addSpoluModal')" data-sk="+ Pridať overený inzerát (AI Scan)" data-ua="+ Додати оголошення (AI-перевірка)" data-en="+ Add Verified Listing (AI Scan)">+ Pridať overený inzerát (AI Scan)</button>
+
+      <div id="spolu-list">
+        <div class="card">
+          <div class="ai-shield" data-sk="🛡️ AI Anti-Scam & Preklad (SK/UA/EN)" data-ua="🛡️ AI Anti-Scam та Переклад (SK/UA/EN)" data-en="🛡️ AI Anti-Scam & Translated (SK/UA/EN)">🛡️ AI Anti-Scam & Preklad (SK/UA/EN)</div>
+          <div class="card-top">
+            <div class="card-title" data-sk="🚗 Spolujazda: Košice → Užhorod" data-ua="🚗 Попутники: Кошице → Ужгород" data-en="🚗 Carpool: Košice → Uzhhorod">🚗 Spolujazda: Košice → Užhorod</div>
+            <span class="tag tag-green" data-sk="Piatok 16:00" data-ua="П'ятниця 16:00" data-en="Fri 16:00">Piatok 16:00</span>
+          </div>
+          <div class="card-desc" data-sk="Mám 2 voľné miesta v aute, odchod od internátov Jedlíkova. Platba až v aute (10 €)." data-ua="Є 2 вільних місця в авто, виїзд від гуртожитків Jedlíkova. Оплата в авто (10 €)." data-en="2 free seats available from Jedlíkova dorms. Pay in car (€10).">Mám 2 voľné miesta v aute, odchod od internátov Jedlíkova. Platba až v aute (10 €).</div>
+          <div class="card-meta"><span>👤 Marek (TUKE)</span><span style="color:var(--accent); font-weight:700;" data-sk="Napísať →" data-ua="Написати →" data-en="Message →">Napísať →</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 5: KROK PASS -->
+    <section id="tab-pass" class="tab-content">
+      <h2 data-sk="Tvoj Krok Pass" data-ua="Твій Krok Pass" data-en="Your Krok Pass">Tvoj Krok Pass</h2>
+      <div class="qr-box">
+        <div style="font-size:12px; opacity:0.8;" data-sk="AKTÍVNY ČLEN KOMUNITY" data-ua="АКТИВНИЙ УЧАСНИК СПІЛЬНОТИ" data-en="ACTIVE COMMUNITY MEMBER">AKTÍVNY ČLEN KOMUNITY</div>
+        <div style="font-size:18px; font-weight:800; margin-top:4px;" id="passUserName">Študent TUKE</div>
+        <div class="qr-placeholder">QR KÓD<br>KROK-2027</div>
+        <div style="font-size:12px; color:#FFB74D; font-weight:700;">⭐ <span id="bonusPoints">150</span> Krok Points</div>
+      </div>
+
+      <div class="card">
+        <div class="card-top">
+          <div class="card-title">☕ Coffee Lab Košice</div>
+          <span class="tag tag-orange" data-sk="-20% na kávu" data-ua="-20% на каву" data-en="-20% on coffee">-20% na kávu</span>
+        </div>
+        <div class="card-desc" data-sk="Platí každý pracovný deň od 8:00 do 12:00 pre všetkých používateľov KrokApp." data-ua="Діє щодня у будні з 8:00 до 12:00 для всіх користувачів KrokApp." data-en="Valid weekdays 8:00–12:00 for all KrokApp users.">Platí každý pracovný deň od 8:00 do 12:00 pre všetkých používateľov KrokApp.</div>
+      </div>
+    </section>
+
+    <!-- TAB 6: PROFIL -->
+    <section id="tab-profile" class="tab-content">
+      <h2 data-sk="Môj profil" data-ua="Мій профіль" data-en="My Profile">Môj profil</h2>
+      <p class="subtitle" data-sk="Tvoje údaje sa ukladajú pre bonusy a AI vypĺňanie dokumentov." data-ua="Твої дані зберігаються для бонусів та ШІ-заповнення документів." data-en="Your info is saved for bonuses and AI document filling.">Tvoje údaje sa ukladajú pre bonusy a AI vypĺňanie dokumentov.</p>
+
+      <div class="profile-banner">
+        <div class="avatar-circle" id="profAvatar">VT</div>
+        <div>
+          <div style="font-size:17px; font-weight:800;" id="profFullName">Vladyslav Trubnikov</div>
+          <div style="font-size:12.5px; opacity:0.9;" id="profCityBadge">📍 Košice • ⭐ 150 bodov</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div style="font-size:13px; font-weight:800; color:var(--primary); margin-bottom:8px;" data-sk="POVINNÉ ÚDAJE" data-ua="ОБОВ'ЯЗКОВІ ДАНІ" data-en="REQUIRED DETAILS">POVINNÉ ÚDAJE</div>
+        
+        <label class="field-label" data-sk="Meno *" data-ua="Ім'я *" data-en="First Name *">Meno *</label>
+        <input type="text" id="profName" class="input-field">
+
+        <label class="field-label" data-sk="Priezvisko *" data-ua="Прізвище *" data-en="Last Name *">Priezvisko *</label>
+        <input type="text" id="profSurname" class="input-field">
+
+        <label class="field-label" data-sk="Dátum narodenia *" data-ua="Дата народження *" data-en="Date of Birth *">Dátum narodenia *</label>
+        <input type="date" id="profDob" class="input-field">
+
+        <label class="field-label" data-sk="Mesto pobytu *" data-ua="Місто проживання *" data-en="City of Residence *">Mesto pobytu *</label>
+        <input type="text" id="profCity" class="input-field">
+
+        <div style="font-size:13px; font-weight:800; color:var(--muted); margin:12px 0 8px;" data-sk="NEPOVINNÉ ÚDAJE" data-ua="НЕОБОВ'ЯЗКОВІ ДАНІ" data-en="OPTIONAL DETAILS">NEPOVINNÉ ÚDAJE</div>
+
+        <label class="field-label" data-sk="Univerzita / Práca" data-ua="Університет / Робота" data-en="University / Work">Univerzita / Práca</label>
+        <input type="text" id="profOrg" class="input-field" placeholder="TUKE - Komerčná logistika">
+
+        <label class="field-label" data-sk="Telegram / Kontakt" data-ua="Telegram / Контакт" data-en="Telegram / Contact">Telegram / Kontakt</label>
+        <input type="text" id="profContact" class="input-field" placeholder="@username">
+
+        <button class="btn-primary" onclick="saveProfile()" data-sk="💾 Uložiť zmeny profilu" data-ua="💾 Зберегти зміни профілю" data-en="💾 Save Profile Changes">💾 Uložiť zmeny profilu</button>
+        <button class="btn-secondary" style="color:var(--danger);" onclick="logoutUser()" data-sk="🚪 Odhlásiť sa" data-ua="🚪 Вийти з акаунту" data-en="🚪 Log Out">🚪 Odhlásiť sa</button>
+      </div>
+    </section>
+
+    <!-- TAB 7: NASTAVENIA -->
+    <section id="tab-settings" class="tab-content">
+      <h2 data-sk="Nastavenia aplikácie" data-ua="Налаштування додатку" data-en="App Settings">Nastavenia aplikácie</h2>
+      <p class="subtitle" data-sk="Prispôsob si KrokApp podľa seba." data-ua="Налаштуй KrokApp під себе." data-en="Customize KrokApp your way.">Prispôsob si KrokApp podľa seba.</p>
+
+      <div class="card">
+        <div style="font-size:14px; font-weight:700; margin-bottom:4px;" data-sk="🌐 Jazyk rozhrania" data-ua="🌐 Мова інтерфейсу" data-en="🌐 Interface Language">🌐 Jazyk rozhrania</div>
+        <div class="lang-grid">
+          <div class="lang-option active" id="opt-sk" onclick="setLang('sk')">🇸🇰 SK</div>
+          <div class="lang-option" id="opt-ua" onclick="setLang('ua')">🇺🇦 UA</div>
+          <div class="lang-option" id="opt-en" onclick="setLang('en')">🇬🇧 EN</div>
+        </div>
+
+        <div style="font-size:14px; font-weight:700; margin-bottom:4px;" data-sk="🎨 Téma vzhľadu" data-ua="🎨 Тема оформлення" data-en="🎨 Appearance Theme">🎨 Téma vzhľadu</div>
+        <div class="lang-grid">
+          <div class="lang-option active" id="theme-light" onclick="setTheme('light')">☀️ Light</div>
+          <div class="lang-option" id="theme-dark" onclick="setTheme('dark')">🌙 Dark</div>
+          <div class="lang-option" id="theme-auto" onclick="setTheme('auto')">📱 Auto</div>
+        </div>
+
+        <div class="setting-row" style="border-bottom:none;">
+          <span data-sk="🔔 Notifikácie o nových zľavách" data-ua="🔔 Сповіщення про нові знижки" data-en="🔔 New Discount Alerts">🔔 Notifikácie o nových zľavách</span>
+          <input type="checkbox" checked style="width:18px; height:18px; accent-color:var(--primary);" onchange="showToast('Uložené ✅')">
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- BOTTOM NAV -->
+  <nav>
+    <button class="nav-item active" onclick="switchTab('news', this)">
+      <span class="nav-icon">📰</span><span data-sk="Novinky" data-ua="Новини" data-en="News">Novinky</span>
+    </button>
+    <button class="nav-item" onclick="switchTab('map', this)">
+      <span class="nav-icon">📍</span><span data-sk="Miesta" data-ua="Місця" data-en="Places">Miesta</span>
+    </button>
+    <button class="nav-item" onclick="switchTab('guides', this)">
+      <span class="nav-icon">🧭</span><span data-sk="Návody" data-ua="Гайди" data-en="Guides">Návody</span>
+    </button>
+    <button class="nav-item" onclick="switchTab('community', this)">
+      <span class="nav-icon">🤝</span><span>Spolu</span>
+    </button>
+    <button class="nav-item" onclick="switchTab('pass', this)">
+      <span class="nav-icon">🎟️</span><span>Pass</span>
+    </button>
+  </nav>
+
+  <!-- MODAL: KROK AI DOC ASSISTANT (FOREIGN POLICE FORM GENERATOR) -->
+  <div class="modal-overlay" id="aiDocsModal" onclick="closeModal('aiDocsModal')">
+    <div class="modal-sheet" onclick="event.stopPropagation()">
+      <h2 style="margin-bottom:6px;" data-sk="🤖 Krok AI: Generátor dokumentov" data-ua="🤖 Krok AI: Генератор документів" data-en="🤖 Krok AI: Document Generator">🤖 Krok AI: Generátor dokumentov</h2>
+      <p class="subtitle" data-sk="AI automaticky použije údaje z tvojho profilu a pripraví žiadosť v slovenčine." data-ua="ШІ автоматично підставить дані з твого профілю та сформує заяву словацькою." data-en="AI auto-fills your profile data and generates an official Slovak form.">AI automaticky použije údaje z tvojho profilu a pripraví žiadosť v slovenčine.</p>
+
+      <label class="field-label" data-sk="Typ žiadosti" data-ua="Тип заяви" data-en="Application Type">Typ žiadosti</label>
+      <select id="docType">
+        <option value="odidenec">Žiadosť o poskytnutie dočasného útočiska (Odídenec)</option>
+        <option value="zmena">Oznámenie o zmene účelu pobytu (Po ukončení štúdia)</option>
+        <option value="adresa">Hlásenie zmeny adresy pobytu (Cudzinecká polícia)</option>
+      </select>
+
+      <label class="field-label" data-sk="Číslo pasu / dokladu" data-ua="Номер закордонного паспорта" data-en="Passport Number">Číslo pasu / dokladu</label>
+      <input type="text" id="docPassport" class="input-field" value="FM123456">
+
+      <label class="field-label" data-sk="Adresa na Slovensku" data-ua="Адреса в Словаччині" data-en="Address in Slovakia">Adresa na Slovensku</label>
+      <input type="text" id="docAddress" class="input-field" value="Jedlíkova 9, 040 11 Košice">
+
+      <button class="btn-ai" onclick="generateDoc()" data-sk="⚡ Vygenerovať oficiálnu žiadosť (SK)" data-ua="⚡ Згенерувати офіційну заяву (SK)" data-en="⚡ Generate Official Form (SK)">⚡ Vygenerovať oficiálnu žiadosť (SK)</button>
+
+      <div id="docOutput" class="doc-preview" style="display:none;"></div>
+    </div>
+  </div>
+
+  <!-- MODAL: ADD NEWS -->
+  <div class="modal-overlay" id="addNewsModal" onclick="closeModal('addNewsModal')">
+    <div class="modal-sheet" onclick="event.stopPropagation()">
+      <h2 style="margin-bottom:6px;" data-sk="Navrhnúť dobrú správu / akciu" data-ua="Запропонувати добру новину / подію" data-en="Suggest Good News / Event">Navrhnúť dobrú správu / akciu</h2>
+      <select id="newsType">
+        <option value="news">📰 Dobrá správa / Добра новина</option>
+        <option value="event">🎉 Podujatie / Мероприятие</option>
+      </select>
+      <input type="text" id="newsTitle" class="input-field" placeholder="Nadpis / Заголовок...">
+      <textarea id="newsText" rows="3" placeholder="Text správy..."></textarea>
+      <button class="btn-primary" onclick="submitNews()" data-sk="Odoslať na AI spracovanie" data-ua="Відправити на обробку ШІ" data-en="Submit to AI Moderation">Odoslať na AI spracovanie</button>
+    </div>
+  </div>
+
+  <!-- MODAL: ADD SPOLU -->
+  <div class="modal-overlay" id="addSpoluModal" onclick="closeModal('addSpoluModal')">
+    <div class="modal-sheet" onclick="event.stopPropagation()">
+      <h2 style="margin-bottom:6px;" data-sk="Nový príspevok do Spolu" data-ua="Нове оголошення в Spolu" data-en="New Spolu Listing">Nový príspevok do Spolu</h2>
+      <input type="text" id="spoluTitle" class="input-field" placeholder="Nadpis / Заголовок...">
+      <textarea id="spoluText" rows="3" placeholder="Detaily / Деталі..."></textarea>
+      <button class="btn-primary" onclick="submitSpolu()" data-sk="Overiť cez AI a publikovať" data-ua="Перевірити через ШІ та опублікувати" data-en="Verify with AI & Publish">Overiť cez AI a publikovať</button>
+    </div>
+  </div>
+
+  <!-- MODAL: NOTIFICATIONS -->
+  <div class="modal-overlay" id="notifModal" onclick="closeModal('notifModal')">
+    <div class="modal-sheet" onclick="event.stopPropagation()">
+      <h2 style="margin-bottom:10px;" data-sk="🔔 Upozornenia & Nové zľavy" data-ua="🔔 Сповіщення та Нові знижки" data-en="🔔 Notifications & New Discounts">🔔 Upozornenia & Nové zľavy</h2>
+      <div class="card" style="margin-bottom:8px;">
+        <div class="card-title">🔥 Nová zľava v Krok Pass!</div>
+        <div class="card-desc" style="margin-bottom:0;">Fitness centrum pri TUKE dáva -25% na mesačnú permanentku pre študentov.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  let currentLang = 'sk';
+  let isBanned = false;
+  let user = JSON.parse(localStorage.getItem('krok_user')) || null;
+
+  const badWords = ['scam', 'podvod', 'idiot', 'debil', 'kurva', 'kokot', 'дурак', 'лох', 'скам', 'обман', 'кидалово', 'бля', 'сука'];
+  const scamWords = ['vopred', 'prepayment', 'предоплата', 'задаток', 'карта', 'crypto', 'kasino', 'казино'];
+
+  function initApp() {
+    if (user) {
+      document.getElementById('authScreen').classList.add('hidden');
+      syncUserUI();
+    }
+  }
+
+  function registerUser() {
+    const name = document.getElementById('regName').value.trim();
+    const surname = document.getElementById('regSurname').value.trim();
+    const dob = document.getElementById('regDob').value;
+    const city = document.getElementById('regCity').value.trim();
+    if (!name || !surname || !dob || !city) return showToast('⚠️ Vyplň všetky povinné polia (*)!');
+    user = { name, surname, dob, city, org: 'TUKE', contact: '', points: 150 };
+    localStorage.setItem('krok_user', JSON.stringify(user));
+    document.getElementById('authScreen').classList.add('hidden');
+    syncUserUI();
+    showToast('🎉 Vitaj v KrokApp, ' + name + '!');
+  }
+
+  function demoLogin() {
+    user = {
+      name: 'Vladyslav', surname: 'Trubnikov', dob: '2005-05-15',
+      city: 'Košice', org: 'TUKE — Komerčná logistika', contact: '@vlad_krok', points: 250
+    };
+    localStorage.setItem('krok_user', JSON.stringify(user));
+    document.getElementById('authScreen').classList.add('hidden');
+    syncUserUI();
+    showToast('✅ Prihlásený ako Demo Študent TUKE');
+  }
+
+  function logoutUser() {
+    localStorage.removeItem('krok_user');
+    user = null;
+    document.getElementById('authScreen').classList.remove('hidden');
+  }
+
+  function syncUserUI() {
+    if (!user) return;
+    document.getElementById('headerCity').textContent = user.city;
+    document.getElementById('passUserName').textContent = `${user.name} ${user.surname}`;
+    document.getElementById('bonusPoints').textContent = user.points;
+    document.getElementById('profAvatar').textContent = (user.name[0] + user.surname[0]).toUpperCase();
+    document.getElementById('profFullName').textContent = `${user.name} ${user.surname}`;
+    document.getElementById('profCityBadge').textContent = `📍 ${user.city} • ⭐ ${user.points} bodov`;
+
+    document.getElementById('profName').value = user.name;
+    document.getElementById('profSurname').value = user.surname;
+    document.getElementById('profDob').value = user.dob;
+    document.getElementById('profCity').value = user.city;
+    document.getElementById('profOrg').value = user.org || '';
+    document.getElementById('profContact').value = user.contact || '';
+  }
+
+  function saveProfile() {
+    const name = document.getElementById('profName').value.trim();
+    const surname = document.getElementById('profSurname').value.trim();
+    const dob = document.getElementById('profDob').value;
+    const city = document.getElementById('profCity').value.trim();
+    if (!name || !surname || !dob || !city) return showToast('⚠️ Povinné polia nesmú byť prázdne!');
+    user = { ...user, name, surname, dob, city, org: document.getElementById('profOrg').value.trim(), contact: document.getElementById('profContact').value.trim() };
+    localStorage.setItem('krok_user', JSON.stringify(user));
+    syncUserUI();
+    showToast('💾 Profil uložený!');
+  }
+
+  function generateDoc() {
+    const typeSelect = document.getElementById('docType');
+    const docTitle = typeSelect.options[typeSelect.selectedIndex].text;
+    const passport = document.getElementById('docPassport').value.trim() || 'FM123456';
+    const address = document.getElementById('docAddress').value.trim() || 'Košice';
+    const fullName = user ? `${user.name} ${user.surname}` : 'Vladyslav Trubnikov';
+    const dob = user ? user.dob : '2005-05-15';
+
+    const generatedText = `ODDELENIE CUDZINECKEJ POLÍCIE PZ KOŠICE
+Trieda SNP 35, 040 11 Košice
+
+VEC: ${docTitle.toUpperCase()}
+
+Žiadateľ (Meno a priezvisko): ${fullName}
+Dátum narodenia: ${dob}
+Číslo cestovného dokladu: ${passport}
+Adresa pobytu v SR: ${address}
+
+Týmto žiadam o vybavenie vyššie uvedenej žiadosti v súlade so zákonom č. 404/2011 Z. z. o pobyte cudzincov.
+
+V Košiciach, dňa ${new Date().toLocaleDateString('sk-SK')}
+Podpis: ______________________
+[Vygenerované cez Krok AI Doc-Assistant]`;
+
+    const out = document.getElementById('docOutput');
+    out.style.display = 'block';
+    out.textContent = generatedText;
+    showToast('✅ Dokument pripravený v slovenčine!');
+  }
+
+  function setLang(lang) {
+    currentLang = lang;
+    document.querySelectorAll('.lang-option[id^="opt-"]').forEach(el => el.classList.remove('active'));
+    document.getElementById('opt-' + lang).classList.add('active');
+    document.querySelectorAll('[data-' + lang + ']').forEach(el => {
+      el.textContent = el.getAttribute('data-' + lang);
+    });
+  }
+
+  function setTheme(mode) {
+    document.querySelectorAll('.lang-option[id^="theme-"]').forEach(el => el.classList.remove('active'));
+    document.getElementById('theme-' + mode).classList.add('active');
+    if (mode === 'dark') document.body.classList.add('dark-theme');
+    else if (mode === 'light') document.body.classList.remove('dark-theme');
+    else {
+      const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      document.body.classList.toggle('dark-theme', prefersDark);
+    }
+  }
+
+  function switchTab(tabId, btn) {
+    document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+    document.querySelectorAll('.nav-item').forEach(b => b.classList.remove('active'));
+    document.getElementById('tab-' + tabId).classList.add('active');
+    if (btn) btn.classList.add('active');
+  }
+
+  function openModal(id) {
+    if (id === 'addNewsModal' && isBanned) return showToast('⛔ Máte dočasný ban od AI moderátora!');
+    if (id === 'notifModal') document.getElementById('notifDot').style.display = 'none';
+    document.getElementById(id).classList.add('open');
+  }
+  function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+
+  function submitNews() {
+    const title = document.getElementById('newsTitle').value.trim();
+    const text = document.getElementById('newsText').value.trim();
+    const type = document.getElementById('newsType').value;
+    if (!title || !text) return showToast('Vyplň nadpis a text!');
+    if (badWords.some(w => (title + ' ' + text).toLowerCase().includes(w))) {
+      isBanned = true;
+      closeModal('addNewsModal');
+      document.getElementById('banAlert').style.display = 'block';
+      return showToast('⛔ AI Moderátor zablokoval príspevok + BAN 24h!');
+    }
+    const badgeText = type === 'event' ? '🎉 AI Podujatie • Overené' : '🛡️ AI Overené • Dobrá správa';
+    document.getElementById('news-feed').insertAdjacentHTML('afterbegin', `
+      <div class="card">
+        <div class="ai-shield">${badgeText}</div>
+        <div class="card-top"><div class="card-title">✨ ${title}</div><span class="tag tag-green">Práve teraz</span></div>
+        <div class="card-desc">${text}</div>
+        <div class="card-meta"><span>👤 ${user ? user.name : 'Používateľ'} (Krok AI)</span><span>❤️ 1</span></div>
+      </div>
+    `);
+    document.getElementById('newsTitle').value = '';
+    document.getElementById('newsText').value = '';
+    closeModal('addNewsModal');
+    showToast('✅ AI schválil a zverejnil príspevok!');
+  }
+
+  function submitSpolu() {
+    const title = document.getElementById('spoluTitle').value.trim();
+    const text = document.getElementById('spoluText').value.trim();
+    if (!title || !text) return showToast('Vyplň všetky polia!');
+    if (scamWords.some(w => (title + ' ' + text).toLowerCase().includes(w))) {
+      closeModal('addSpoluModal');
+      return showToast('🚨 AI Anti-Scam: Zablokované (podozrenie na podvod)!');
+    }
+    document.getElementById('spolu-list').insertAdjacentHTML('afterbegin', `
+      <div class="card">
+        <div class="ai-shield">🛡️ AI Anti-Scam: Overené</div>
+        <div class="card-top"><div class="card-title">${title}</div><span class="tag tag-orange">Nové</span></div>
+        <div class="card-desc">${text}</div>
+        <div class="card-meta"><span>👤 ${user ? user.name : 'Člen'}</span><span style="color:var(--accent); font-weight:700;">Napísať →</span></div>
+      </div>
+    `);
+    document.getElementById('spoluTitle').value = '';
+    document.getElementById('spoluText').value = '';
+    closeModal('addSpoluModal');
+    showToast('✅ Overené cez AI Anti-Scam!');
+  }
+
+  function filterPlaces(cat, chip) {
+    document.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
+    chip.classList.add('active');
+    document.querySelectorAll('.place-card').forEach(card => {
+      card.style.display = (cat === 'all' || card.dataset.cat === cat) ? 'block' : 'none';
+    });
+  }
+  function searchPlaces() {
+    const q = document.getElementById('placeSearch').value.toLowerCase();
+    document.querySelectorAll('.place-card').forEach(card => {
+      card.style.display = card.textContent.toLowerCase().includes(q) ? 'block' : 'none';
+    });
+  }
+  function toggleGuide(card) { card.classList.toggle('open'); }
+  function checkStep(cb) { cb.parentElement.classList.toggle('done', cb.checked); }
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), 2500);
+  }
+
+  initApp();
+</script>
+</body>
+</html>
