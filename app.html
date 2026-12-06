@@ -685,112 +685,115 @@
     openModal('aiDocsModal');
   }
 
-  function generateDoc() {
-    const typeVal = document.getElementById('docType').value;
-    const extra = document.getElementById('docExtra').value.trim() || 'Košice';
-    const fullName = user ? `${user.name} ${user.surname}` : 'Meno Priezvisko';
-    const dob = user ? user.dob : '01.01.2004';
-    const city = user ? user.city : 'Košice';
-
-    let output = '';
-    if (typeVal.startsWith('police')) {
-      output = `ODDELENIE CUDZINECKEJ POLÍCIE PZ ${city.toUpperCase()}\n\nŽiadateľ: ${fullName}\nDátum narodenia: ${dob}\nDoplňujúce údaje: ${extra}\n\nVEC: Žiadosť v zmysle zákona č. 404/2011 Z. z. o pobyte cudzincov.\n\nV ${city}, dňa ${new Date().toLocaleDateString('sk-SK')}\nPodpis: ______________________`;
-    } else if (typeVal === 'work_zivnost') {
-      output = `OKRESNÝ ÚRAD ${city.toUpperCase()} — ODBOR ŽIVNOSTENSKÉHO PODNIKANIA\n\nOhlasovateľ: ${fullName} (nar. ${dob})\nMiesto podnikania: ${extra}\nPredmet podnikania: Voľná živnosť\n\nŽiadam o vydanie osvedčenia o živnostenskom oprávnení.`;
-    } else if (typeVal === 'housing_ubytovanie') {
-      output = `ČESTNÉ VYHLÁSENIE O POSKYTNUTÍ UBYTOVANIA\n\nUbytovaný: ${fullName}, nar. ${dob}\nAdresa nehnuteľnosti: ${extra}\n\nMajiteľ nehnuteľnosti týmto potvrdzuje poskytnutie ubytovania pre účely cudzineckej polície SR.`;
-    } else if (typeVal === 'health_lekar') {
-      output = `LEKÁRSKA KARTA PACIENTA (SK PREKLAD)\n\nPacient: ${fullName} (${dob})\nPopis ťažkostí / Poznámka: ${extra}\n\nProsím o vyšetrenie a vystavenie lekárskej správy pre poisťovňu.`;
-    } else {
-      output = `KROK AI ODPORÚČANIE (${city.toUpperCase()})\n\nPre: ${fullName}\n1. Pripravte si občiansky preukaz / pas a potvrdenie (${extra}).\n2. Navštívte pobočku v ${city} — účet pre študentov/mladých je vedený za 0 € mesačne.`;
-    }
-
+    async function generateDoc() {
+    const typeSelect = document.getElementById('docType');
+    const topicText = typeSelect.options[typeSelect.selectedIndex].text;
+    const extra = document.getElementById('docExtra').value.trim();
     const out = document.getElementById('docOutput');
+
     out.style.display = 'block';
-    out.textContent = output;
-    showToast('✅ Krok AI dokončil spracovanie!');
-  }
+    out.textContent = '⏳ Krok AI analyzuje situáciu a pripravuje odpoveď...';
 
-  function setLang(lang) {
-    currentLang = lang;
-    document.querySelectorAll('.lang-option[id^="opt-"]').forEach(el => el.classList.remove('active'));
-    document.getElementById('opt-' + lang).classList.add('active');
-    document.querySelectorAll('[data-' + lang + ']').forEach(el => {
-      el.textContent = el.getAttribute('data-' + lang);
-    });
-  }
-
-  function setTheme(mode) {
-    document.querySelectorAll('.lang-option[id^="theme-"]').forEach(el => el.classList.remove('active'));
-    document.getElementById('theme-' + mode).classList.add('active');
-    if (mode === 'dark') document.body.classList.add('dark-theme');
-    else if (mode === 'light') document.body.classList.remove('dark-theme');
-    else {
-      const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-      document.body.classList.toggle('dark-theme', prefersDark);
+    try {
+      const res = await fetch('/api/ai-guide', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ topic: topicText, extra, user: user || {}, lang: currentLang })
+      });
+      const data = await res.json();
+      out.textContent = data.result;
+      showToast('✅ Krok AI dokončil spracovanie!');
+    } catch (e) {
+      out.textContent = '⚠️ Chyba spojenia so serverom AI.';
     }
   }
 
-  function switchTab(tabId, btn) {
-    document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
-    document.querySelectorAll('.nav-item').forEach(b => b.classList.remove('active'));
-    document.getElementById('tab-' + tabId).classList.add('active');
-    if (btn) btn.classList.add('active');
-  }
-
-  function openModal(id) {
-    if (id === 'addNewsModal' && isBanned) return showToast('⛔ Máte dočasný ban od AI moderátora!');
-    if (id === 'notifModal') document.getElementById('notifDot').style.display = 'none';
-    document.getElementById(id).classList.add('open');
-  }
-  function closeModal(id) { document.getElementById(id).classList.remove('open'); }
-
-  function submitNews() {
+  async function submitNews() {
     const title = document.getElementById('newsTitle').value.trim();
     const text = document.getElementById('newsText').value.trim();
     const type = document.getElementById('newsType').value;
     if (!title || !text) return showToast('Vyplň nadpis a text!');
-    if (badWords.some(w => (title + ' ' + text).toLowerCase().includes(w))) {
-      isBanned = true;
+
+    showToast('🤖 AI kontroluje a prekladá (SK/UA/EN)...');
+    try {
+      const res = await fetch('/api/moderate-post', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ title, text, mode: 'news' })
+      });
+      const data = await res.json();
+
+      if (data.status === 'blocked') {
+        isBanned = true;
+        closeModal('addNewsModal');
+        document.getElementById('banAlert').style.display = 'block';
+        return showToast('⛔ AI Moderátor: ' + (data.reason || 'Ban 24h!'));
+      }
+
+      const badgeText = type === 'event' ? '🎉 AI Podujatie • Preložené (SK/UA/EN)' : '🛡️ AI Overené & Preložené (SK/UA/EN)';
+      const titles = { sk: data.title_sk, ua: data.title_ua, en: data.title_en };
+      const texts = { sk: data.text_sk, ua: data.text_ua, en: data.text_en };
+
+      document.getElementById('news-feed').insertAdjacentHTML('afterbegin', `
+        <div class="card">
+          <div class="ai-shield">${badgeText}</div>
+          <div class="card-top">
+            <div class="card-title" data-sk="✨ ${titles.sk}" data-ua="✨ ${titles.ua}" data-en="✨ ${titles.en}">✨ ${titles[currentLang]}</div>
+            <span class="tag tag-green">AI Live</span>
+          </div>
+          <div class="card-desc" data-sk="${texts.sk}" data-ua="${texts.ua}" data-en="${texts.en}">${texts[currentLang]}</div>
+          <div class="card-meta"><span>👤 ${user ? user.name : 'Používateľ'} (Krok AI)</span><span>❤️ 1</span></div>
+        </div>
+      `);
+      document.getElementById('newsTitle').value = '';
+      document.getElementById('newsText').value = '';
       closeModal('addNewsModal');
-      document.getElementById('banAlert').style.display = 'block';
-      return showToast('⛔ AI Moderátor zablokoval príspevok + BAN 24h!');
+      showToast('✅ AI schválil a preložil do SK/UA/EN!');
+    } catch (e) {
+      showToast('⚠️ Chyba servera AI');
     }
-    const badgeText = type === 'event' ? '🎉 AI Podujatie • Overené' : '🛡️ AI Overené • Dobrá správa';
-    document.getElementById('news-feed').insertAdjacentHTML('afterbegin', `
-      <div class="card">
-        <div class="ai-shield">${badgeText}</div>
-        <div class="card-top"><div class="card-title">✨ ${title}</div><span class="tag tag-green">Práve teraz</span></div>
-        <div class="card-desc">${text}</div>
-        <div class="card-meta"><span>👤 ${user ? user.name : 'Používateľ'} (Krok AI)</span><span>❤️ 1</span></div>
-      </div>
-    `);
-    document.getElementById('newsTitle').value = '';
-    document.getElementById('newsText').value = '';
-    closeModal('addNewsModal');
-    showToast('✅ AI schválil a zverejnil príspevok!');
   }
 
-  function submitSpolu() {
+  async function submitSpolu() {
     const title = document.getElementById('spoluTitle').value.trim();
     const text = document.getElementById('spoluText').value.trim();
     if (!title || !text) return showToast('Vyplň všetky polia!');
-    if (scamWords.some(w => (title + ' ' + text).toLowerCase().includes(w))) {
+
+    showToast('🛡️ AI Anti-Scam kontrola a preklad...');
+    try {
+      const res = await fetch('/api/moderate-post', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ title, text, mode: 'spolu' })
+      });
+      const data = await res.json();
+
+      if (data.status === 'blocked') {
+        closeModal('addSpoluModal');
+        return showToast('🚨 AI Anti-Scam: ' + (data.reason || 'Zablokované!'));
+      }
+
+      const titles = { sk: data.title_sk, ua: data.title_ua, en: data.title_en };
+      const texts = { sk: data.text_sk, ua: data.text_ua, en: data.text_en };
+
+      document.getElementById('spolu-list').insertAdjacentHTML('afterbegin', `
+        <div class="card">
+          <div class="ai-shield">🛡️ AI Anti-Scam & Preklad (SK/UA/EN)</div>
+          <div class="card-top">
+            <div class="card-title" data-sk="${titles.sk}" data-ua="${titles.ua}" data-en="${titles.en}">${titles[currentLang]}</div>
+            <span class="tag tag-orange">Overené</span>
+          </div>
+          <div class="card-desc" data-sk="${texts.sk}" data-ua="${texts.ua}" data-en="${texts.en}">${texts[currentLang]}</div>
+          <div class="card-meta"><span>👤 ${user ? user.name : 'Člen'}</span><span style="color:var(--accent); font-weight:700;">Napísať →</span></div>
+        </div>
+      `);
+      document.getElementById('spoluTitle').value = '';
+      document.getElementById('spoluText').value = '';
       closeModal('addSpoluModal');
-      return showToast('🚨 AI Anti-Scam: Zablokované (podozrenie na podvod)!');
+      showToast('✅ Overené a preložené do všetkých jazykov!');
+    } catch (e) {
+      showToast('⚠️ Chyba servera AI');
     }
-    document.getElementById('spolu-list').insertAdjacentHTML('afterbegin', `
-      <div class="card">
-        <div class="ai-shield">🛡️ AI Anti-Scam: Overené</div>
-        <div class="card-top"><div class="card-title">${title}</div><span class="tag tag-orange">Nové</span></div>
-        <div class="card-desc">${text}</div>
-        <div class="card-meta"><span>👤 ${user ? user.name : 'Člen'}</span><span style="color:var(--accent); font-weight:700;">Napísať →</span></div>
-      </div>
-    `);
-    document.getElementById('spoluTitle').value = '';
-    document.getElementById('spoluText').value = '';
-    closeModal('addSpoluModal');
-    showToast('✅ Overené cez AI Anti-Scam!');
   }
 
   function filterPlaces(cat, chip) {
