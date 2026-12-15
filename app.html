@@ -96,6 +96,10 @@
     width: 100%; background: linear-gradient(135deg, #0056B3 0%, #0088FF 100%); color: #FFF; border: none; padding: 10px;
     border-radius: 11px; font-weight: 700; font-size: 12.5px; cursor: pointer; margin-top: 8px;
   }
+  .btn-deal {
+    width: 100%; background: linear-gradient(135deg, #198754 0%, #20c997 100%); color: #FFF; border: none; padding: 10px;
+    border-radius: 11px; font-weight: 700; font-size: 12.5px; cursor: pointer; margin-top: 4px;
+  }
   .btn-secondary {
     width: 100%; background: var(--input-bg); color: var(--text); border: 1px solid var(--border); padding: 10px;
     border-radius: 12px; font-weight: 700; font-size: 13px; cursor: pointer; margin-bottom: 10px;
@@ -135,6 +139,16 @@
     background: #FFFDF7; color: #1A1D20; border: 1.5px solid #E0C98D; border-radius: 12px;
     padding: 12px; font-family: "Courier New", monospace; font-size: 11.5px; line-height: 1.45;
     margin-top: 10px; white-space: pre-wrap;
+  }
+
+  /* Live Deal Timer Box */
+  .live-deal-box {
+    background: linear-gradient(135deg, #198754 0%, #0f5132 100%);
+    color: #FFF; border-radius: 18px; padding: 18px; text-align: center; margin: 10px 0;
+  }
+  .timer-display {
+    font-size: 34px; font-weight: 900; letter-spacing: 2px; margin: 8px 0;
+    background: rgba(0,0,0,0.25); padding: 8px 16px; border-radius: 12px; display: inline-block;
   }
 
   /* Profile Header */
@@ -188,12 +202,7 @@
   /* Pass / QR */
   .qr-box {
     background: linear-gradient(135deg, #1A1D20 0%, #2B3038 100%);
-    color: #FFF; border-radius: 20px; padding: 18px; text-align: center; margin-bottom: 14px;
-  }
-  .qr-placeholder {
-    width: 120px; height: 120px; background: #FFF; margin: 12px auto; border-radius: 14px;
-    display: flex; align-items: center; justify-content: center; color: #111; font-weight: 800; font-size: 12px;
-    border: 4px solid var(--primary);
+    color: #FFF; border-radius: 20px; padding: 16px; text-align: center; margin-bottom: 12px;
   }
 
   /* Bottom Nav */
@@ -222,7 +231,7 @@
 <div class="phone">
   <div id="toast" class="toast">Hotovo!</div>
 
-  <!-- AUTH / REGISTRATION SCREEN (NO PREFILLED PERSONAL NAME) -->
+  <!-- AUTH / REGISTRATION SCREEN -->
   <div class="auth-screen" id="authScreen">
     <div class="auth-logo">Krok<span>App</span></div>
     <p class="subtitle" style="text-align:center; margin-bottom:18px;" data-sk="Vytvor si účet pre uloženie bonusov, profilových údajov a prístup ku komunite." data-ua="Створи акаунт для збереження бонусів, даних профілю та доступу до спільноти." data-en="Create an account to save bonuses, profile info, and join the community.">
@@ -250,7 +259,7 @@
   <!-- HEADER -->
   <header>
     <div style="display:flex; align-items:center;">
-      <a href="index.html" class="logo" title="Späť na web">Krok<span>App</span></a>
+      <a href="/" class="logo" title="Späť na web">Krok<span>App</span></a>
       <span class="city-badge" id="headerCity">Košice</span>
     </div>
     <div class="header-actions">
@@ -341,7 +350,6 @@
       <h2 data-sk="Návody & Krok AI Asistent" data-ua="Гайди та Krok AI Помічник" data-en="Guides & Krok AI Assistant">Návody & Krok AI Asistent</h2>
       <p class="subtitle" data-sk="Krok za krokom + vstavaný AI pomocník pre dokumenty, lekára, prácu či bývanie." data-ua="Крок за кроком + вбудований ШІ-помічник для документів, лікаря, роботи чи житла." data-en="Step-by-step + built-in AI assistant for documents, doctors, work & housing.">Krok za krokom + vstavaný AI pomocník pre dokumenty, lekára, prácu či bývanie.</p>
 
-      <!-- GUIDE 1: POLICE & RESIDENCE -->
       <div class="card guide-card open" onclick="toggleGuide(this)">
         <div class="card-top">
           <div class="card-title" data-sk="🛂 Cudzinecká polícia & Pobyt" data-ua="🛂 Міграційна поліція та ВНЖ" data-en="🛂 Foreign Police & Residence">🛂 Cudzinecká polícia & Pobyt</div>
@@ -355,7 +363,6 @@
         </div>
       </div>
 
-      <!-- GUIDE 2: FIRST 7 DAYS -->
       <div class="card guide-card" onclick="toggleGuide(this)">
         <div class="card-top">
           <div class="card-title" data-sk="🚀 Prvých 7 dní v meste" data-ua="🚀 Перші 7 днів у місті" data-en="🚀 First 7 Days in the City">🚀 Prvých 7 dní v meste</div>
@@ -369,7 +376,6 @@
         </div>
       </div>
 
-      <!-- GUIDE 3: WORK & ŽIVNOSŤ -->
       <div class="card guide-card" onclick="toggleGuide(this)">
         <div class="card-top">
           <div class="card-title" data-sk="💼 Práca, brigáda a živnosť (SZČO)" data-ua="💼 Робота, підробіток та ФОП (živnosť)" data-en="💼 Work, Part-Time & Freelance (Živnosť)">💼 Práca, brigáda a živnosť (SZČO)</div>
@@ -378,12 +384,10 @@
         <div class="card-desc" data-sk="Dohoda o brigádnickej práci študentov, zmluva alebo založenie živnosti." data-ua="Студентський договір (brigáda), трудовий контракт або відкриття živnosti." data-en="Student work agreement, employment contract, or starting a trade license.">Dohoda o brigádnickej práci študentov, zmluva alebo založenie živnosti.</div>
         <div class="guide-steps" onclick="event.stopPropagation()">
           <label class="step-item"><input type="checkbox" onchange="checkStep(this)"><span data-sk="Podpísať dohodu (DoBPŠ) a uplatniť odvodovú výnimku do 200 €." data-ua="Підписати договір (DoBPŠ) та оформити податкову пільгу до 200 €." data-en="Sign student agreement (DoBPŠ) & claim €200 tax exemption.">Podpísať dohodu (DoBPŠ) a uplatniť odvodovú výnimku do 200 €.</span></label>
-          <label class="step-item"><input type="checkbox" onchange="checkStep(this)"><span data-sk="Pri živnosti získať výpis z registra trestov a ohlásiť živnosť." data-ua="Для živnosti отримати довідку про несудимість та зареєструвати ФОП." data-en="For trade license, get criminal record extract & register at trade office.">Pri živnosti získať výpis z registra trestov a ohlásiť živnosť.</span></label>
-          <button class="btn-ai" onclick="openAiTopic('work')" data-sk="🤖 AI Asistent: Kontrola zmluvy / Žiadosť o živnosť" data-ua="🤖 ШІ-Асистент: Перевірка договору / Заява на živnosť" data-en="🤖 AI Assistant: Contract Check / Trade License">🤖 AI Asistent: Kontrola zmluvy / Žiadosť o živnosť</button>
+          <button class="btn-ai" onclick="openAiTopic('work')" data-sk="🤖 AI Asistent: Kontrola zmluvy / Živnosť" data-ua="🤖 ШІ-Асистент: Перевірка договору / Živnosť" data-en="🤖 AI Assistant: Contract Check / Trade License">🤖 AI Asistent: Kontrola zmluvy / Živnosť</button>
         </div>
       </div>
 
-      <!-- GUIDE 4: HEALTH & DOCTORS -->
       <div class="card guide-card" onclick="toggleGuide(this)">
         <div class="card-top">
           <div class="card-title" data-sk="🏥 Lekár, poistenie a pohotovosť" data-ua="🏥 Лікар, страховка та невідкладна допомога" data-en="🏥 Doctor, Insurance & Emergency">🏥 Lekár, poistenie a pohotovosť</div>
@@ -396,7 +400,6 @@
         </div>
       </div>
 
-      <!-- GUIDE 5: HOUSING & RENT -->
       <div class="card guide-card" onclick="toggleGuide(this)">
         <div class="card-top">
           <div class="card-title" data-sk="🏠 Prenájom bytu & Zmluva" data-ua="🏠 Оренда житла та Договір" data-en="🏠 Renting a Flat & Contract">🏠 Prenájom bytu & Zmluva</div>
@@ -405,7 +408,7 @@
         <div class="card-desc" data-sk="Na čo si dať pozor pri depozite, energiách a potvrdení o ubytovaní." data-ua="На що звернути увагу при заставі, комуналці та прописці (ubytovanie)." data-en="What to watch out for with deposits, utilities, and accommodation proof.">Na čo si dať pozor pri depozite, energiách a potvrdení o ubytovaní.</div>
         <div class="guide-steps" onclick="event.stopPropagation()">
           <label class="step-item"><input type="checkbox" onchange="checkStep(this)"><span data-sk="Vyžiadať overené potvrdenie o ubytovaní pre políciu." data-ua="Отримати завірене підтвердження про проживання для поліції." data-en="Request notarized accommodation confirmation for police.">Vyžiadať overené potvrdenie o ubytovaní pre políciu.</span></label>
-          <button class="btn-ai" onclick="openAiTopic('housing')" data-sk="🤖 AI Generátor: Potvrdenie o ubytovaní / Kontrola" data-ua="🤖 ШІ-Генератор: Підтвердження житла / Перевірка" data-en="🤖 AI Generator: Accommodation Proof / Check">🤖 AI Generátor: Potvrdenie o ubytovaní / Kontrola</button>
+          <button class="btn-ai" onclick="openAiTopic('housing')" data-sk="🤖 AI Generátor: Potvrdenie o ubytovaní" data-ua="🤖 ШІ-Генератор: Підтвердження житла" data-en="🤖 AI Generator: Accommodation Proof">🤖 AI Generátor: Potvrdenie o ubytovaní</button>
         </div>
       </div>
     </section>
@@ -430,22 +433,59 @@
       </div>
     </section>
 
-    <!-- TAB 5: KROK PASS -->
+    <!-- TAB 5: KROK PASS (100% FREE DEALS + LIVE REDEEM TIMER) -->
     <section id="tab-pass" class="tab-content">
-      <h2 data-sk="Tvoj Krok Pass" data-ua="Твій Krok Pass" data-en="Your Krok Pass">Tvoj Krok Pass</h2>
+      <h2 data-sk="Krok Pass: 100% Zadarmo" data-ua="Krok Pass: 100% Безкоштовно" data-en="Krok Pass: 100% Free">Krok Pass: 100% Zadarmo</h2>
+      <p class="subtitle" data-sk="Žiadne predplatné ani platobná karta. Aktivuj zľavu priamo pri pokladni!" data-ua="Жодних підписок чи банківської картки. Активуй знижку прямо біля каси!" data-en="No subscription or credit card needed. Redeem deals live at checkout!">Žiadne predplatné ani platobná karta. Aktivuj zľavu priamo pri pokladni!</p>
+
       <div class="qr-box">
-        <div style="font-size:12px; opacity:0.8;" data-sk="AKTÍVNY ČLEN KOMUNITY" data-ua="АКТИВНИЙ УЧАСНИК СПІЛЬНОТИ" data-en="ACTIVE COMMUNITY MEMBER">AKTÍVNY ČLEN KOMUNITY</div>
-        <div style="font-size:18px; font-weight:800; margin-top:4px;" id="passUserName">Člen komunity</div>
-        <div class="qr-placeholder">QR KÓD<br>KROK-2027</div>
-        <div style="font-size:12px; color:#FFB74D; font-weight:700;">⭐ <span id="bonusPoints">150</span> Krok Points</div>
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <span style="font-size:11px; background:rgba(255,140,0,0.25); color:#FFB74D; padding:3px 8px; border-radius:8px; font-weight:700;">FREE PASS • 0 €</span>
+          <span style="font-size:12px; color:#FFB74D; font-weight:700;">⭐ <span id="bonusPoints">150</span> pts</span>
+        </div>
+        <div style="font-size:17px; font-weight:800; margin-top:8px; text-align:left;" id="passUserName">Člen komunity</div>
+        
+        <!-- SAVINGS CALCULATOR -->
+        <div style="margin-top:12px; padding-top:10px; border-top:1px solid rgba(255,255,255,0.15); text-align:left;">
+          <div style="display:flex; justify-content:space-between; font-size:12px; margin-bottom:4px;">
+            <span data-sk="Návštevy podnikov / mesiac:" data-ua="Візитів у заклади / міс:" data-en="Visits per month:">Návštevy podnikov / mesiac:</span>
+            <strong><span id="visitsCount">6</span>x</strong>
+          </div>
+          <input type="range" min="1" max="20" value="6" oninput="calcSavings(this.value)" style="width:100%; accent-color:var(--primary);">
+          <div style="font-size:12.5px; color:#20c997; font-weight:700; margin-top:4px;">
+            💰 <span data-sk="Tvoja úspora zadarmo:" data-ua="Твоя економія безкоштовно:" data-en="Your free monthly savings:">Tvoja úspora zadarmo:</span> +€<span id="savedAmount">18.00</span> / mes.
+          </div>
+        </div>
       </div>
 
+      <!-- DEAL 1 -->
       <div class="card">
         <div class="card-top">
           <div class="card-title">☕ Coffee Lab Košice</div>
-          <span class="tag tag-orange" data-sk="-20% na kávu" data-ua="-20% на каву" data-en="-20% on coffee">-20% na kávu</span>
+          <span class="tag tag-orange">-20% DEAL</span>
         </div>
-        <div class="card-desc" data-sk="Platí každý pracovný deň od 8:00 do 12:00 pre všetkých používateľov KrokApp." data-ua="Діє щодня у будні з 8:00 до 12:00 для всіх користувачів KrokApp." data-en="Valid weekdays 8:00–12:00 for all KrokApp users.">Platí každý pracovný deň od 8:00 do 12:00 pre všetkých používateľov KrokApp.</div>
+        <div class="card-desc" data-sk="Zľava 20 % na každú kávu a dezert. Ukáž aktívny deal obsluhe pred platením." data-ua="Знижка 20% на кожну каву та десерт. Покажи активний deal офіціанту перед оплатою." data-en="20% off any coffee & dessert. Show live deal to staff before paying.">Zľava 20 % na každú kávu a dezert. Ukáž aktívny deal obsluhe pred platením.</div>
+        <button class="btn-deal" onclick="activateDeal('Coffee Lab Košice (-20%)')" data-sk="🎟️ Aktivovať zľavu pri pokladni (Zadarmo)" data-ua="🎟️ Активувати знижку на касі (Безкоштовно)" data-en="🎟️ Redeem Deal at Checkout (Free)">🎟️ Aktivovať zľavu pri pokladni (Zadarmo)</button>
+      </div>
+
+      <!-- DEAL 2 -->
+      <div class="card">
+        <div class="card-top">
+          <div class="card-title">🍲 Bistro Letná (pri TUKE)</div>
+          <span class="tag tag-green">-15% OBED</span>
+        </div>
+        <div class="card-desc" data-sk="Študentské a komunitné menu so zľavou 15 %. Bez rezervácie vopred." data-ua="Студентське та ком'юніті меню зі знижкою 15%. Без попередньої броні." data-en="Student & community lunch menu 15% off. No advance booking needed.">Študentské a komunitné menu so zľavou 15 %. Bez rezervácie vopred.</div>
+        <button class="btn-deal" onclick="activateDeal('Bistro Letná (-15% Obed)')" data-sk="🎟️ Aktivovať zľavu pri pokladni (Zadarmo)" data-ua="🎟️ Активувати знижку на касі (Безкоштовно)" data-en="🎟️ Redeem Deal at Checkout (Free)">🎟️ Aktivovať zľavu pri pokladni (Zadarmo)</button>
+      </div>
+
+      <!-- DEAL 3 -->
+      <div class="card">
+        <div class="card-top">
+          <div class="card-title">🏋️ FitZone Košice</div>
+          <span class="tag tag-blue">1. VSTUP 0 €</span>
+        </div>
+        <div class="card-desc" data-sk="Prvý tréning úplne zadarmo + 20 % zľava na mesačnú permanentku." data-ua="Перше тренування повністю безкоштовно + 20% знижка на місячний абонемент." data-en="First workout completely free + 20% off monthly membership.">Prvý tréning úplne zadarmo + 20 % zľava na mesačnú permanentku.</div>
+        <button class="btn-deal" onclick="activateDeal('FitZone Košice (1. vstup 0 €)')" data-sk="🎟️ Aktivovať zľavu na recepcii (Zadarmo)" data-ua="🎟️ Активувати знижку на рецепції (Безкоштовно)" data-en="🎟️ Redeem Deal at Reception (Free)">🎟️ Aktivovať zľavu na recepcii (Zadarmo)</button>
       </div>
     </section>
 
@@ -537,11 +577,28 @@
     </button>
   </nav>
 
-  <!-- MODAL: UNIVERSAL KROK AI ASSISTANT (WORKS FOR ALL GUIDES) -->
+  <!-- MODAL: LIVE DEAL REDEMPTION WITH TIMER -->
+  <div class="modal-overlay" id="dealModal" onclick="closeModal('dealModal')">
+    <div class="modal-sheet" onclick="event.stopPropagation()">
+      <h2 style="text-align:center;" data-sk="🎟️ Aktívny Krok Pass DEAL" data-ua="🎟️ Активний Krok Pass DEAL" data-en="🎟️ Active Krok Pass DEAL">🎟️ Aktívny Krok Pass DEAL</h2>
+      <p class="subtitle" style="text-align:center;" data-sk="Ukáž túto obrazovku obsluhe pred zaplatením účtu." data-ua="Покажи цей екран офіціанту / касиру перед оплатою рахунку." data-en="Show this screen to staff before paying your bill.">Ukáž túto obrazovku obsluhe pred zaplatením účtu.</p>
+
+      <div class="live-deal-box">
+        <div style="font-size:14px; font-weight:800;" id="activeDealTitle">Coffee Lab Košice (-20%)</div>
+        <div class="timer-display" id="dealTimer">05:00</div>
+        <div style="font-size:12px; opacity:0.9;">KÓD OVERENIA: <strong id="dealCode">KROK-8492</strong></div>
+      </div>
+
+      <button class="btn-primary" onclick="confirmDealUsed()" data-sk="✅ Zľava uplatnená (+15 Krok Points)" data-ua="✅ Знижку використано (+15 Krok Points)" data-en="✅ Deal Redeemed (+15 Krok Points)">✅ Zľava uplatnená (+15 Krok Points)</button>
+      <button class="btn-secondary" onclick="closeModal('dealModal')" data-sk="Zavrieť" data-ua="Закрити" data-en="Close">Zavrieť</button>
+    </div>
+  </div>
+
+  <!-- MODAL: UNIVERSAL KROK AI ASSISTANT -->
   <div class="modal-overlay" id="aiDocsModal" onclick="closeModal('aiDocsModal')">
     <div class="modal-sheet" onclick="event.stopPropagation()">
-      <h2 style="margin-bottom:6px;" id="aiModalTitle">🤖 Krok AI Asistent</h2>
-      <p class="subtitle" id="aiModalSub">AI pripraví dokument v slovenčine alebo odpovie na tvoju situáciu.</p>
+      <h2 style="margin-bottom:6px;">🤖 Krok AI Asistent</h2>
+      <p class="subtitle" data-sk="AI pripraví dokument v slovenčine alebo odpovie na tvoju situáciu." data-ua="ШІ підготує документ словацькою або відповість на твою ситуацію." data-en="AI prepares a Slovak document or answers your situation.">AI pripraví dokument v slovenčine alebo odpovie na tvoju situáciu.</p>
 
       <label class="field-label" data-sk="Kategória / Dokument" data-ua="Категорія / Документ" data-en="Category / Document">Kategória / Dokument</label>
       <select id="docType">
@@ -592,7 +649,7 @@
       <h2 style="margin-bottom:10px;" data-sk="🔔 Upozornenia & Nové zľavy" data-ua="🔔 Сповіщення та Нові знижки" data-en="🔔 Notifications & New Discounts">🔔 Upozornenia & Nové zľavy</h2>
       <div class="card" style="margin-bottom:8px;">
         <div class="card-title">🔥 Nová zľava v Krok Pass!</div>
-        <div class="card-desc" style="margin-bottom:0;">Fitness centrum pri TUKE dáva -25% na mesačnú permanentku pre študentov.</div>
+        <div class="card-desc" style="margin-bottom:0;">Fitness centrum FitZone Košice dáva 1. vstup zadarmo pre používateľov KrokApp.</div>
       </div>
     </div>
   </div>
@@ -601,10 +658,8 @@
 <script>
   let currentLang = 'sk';
   let isBanned = false;
+  let dealInterval = null;
   let user = JSON.parse(localStorage.getItem('krok_user')) || null;
-
-  const badWords = ['scam', 'podvod', 'idiot', 'debil', 'kurva', 'kokot', 'дурак', 'лох', 'скам', 'обман', 'кидалово', 'бля', 'сука'];
-  const scamWords = ['vopred', 'prepayment', 'предоплата', 'задаток', 'карта', 'crypto', 'kasino', 'казино'];
 
   function initApp() {
     if (user) {
@@ -628,8 +683,8 @@
 
   function demoLogin() {
     user = {
-      name: 'Demo', surname: 'Študent', dob: '2004-01-01',
-      city: 'Košice', org: 'TUKE', contact: '@demo_user', points: 250
+      name: 'Demo', surname: 'Používateľ', dob: '2004-01-01',
+      city: 'Košice', org: 'TUKE', contact: '@demo_krok', points: 250
     };
     localStorage.setItem('krok_user', JSON.stringify(user));
     document.getElementById('authScreen').classList.add('hidden');
@@ -672,6 +727,49 @@
     showToast('💾 Profil uložený!');
   }
 
+  // Savings calculator
+  function calcSavings(val) {
+    document.getElementById('visitsCount').textContent = val;
+    document.getElementById('savedAmount').textContent = (val * 3).toFixed(2);
+  }
+
+  // Live Deal Activation with 5-minute countdown
+  function activateDeal(title) {
+    document.getElementById('activeDealTitle').textContent = title;
+    document.getElementById('dealCode').textContent = 'KROK-' + Math.floor(1000 + Math.random() * 9000);
+    openModal('dealModal');
+
+    let seconds = 300;
+    clearInterval(dealInterval);
+    updateTimerDisplay(seconds);
+    dealInterval = setInterval(() => {
+      seconds--;
+      if (seconds <= 0) {
+        clearInterval(dealInterval);
+        closeModal('dealModal');
+      } else {
+        updateTimerDisplay(seconds);
+      }
+    }, 1000);
+  }
+
+  function updateTimerDisplay(sec) {
+    const m = String(Math.floor(sec / 60)).padStart(2, '0');
+    const s = String(sec % 60).padStart(2, '0');
+    document.getElementById('dealTimer').textContent = `${m}:${s}`;
+  }
+
+  function confirmDealUsed() {
+    clearInterval(dealInterval);
+    closeModal('dealModal');
+    if (user) {
+      user.points += 15;
+      localStorage.setItem('krok_user', JSON.stringify(user));
+      syncUserUI();
+    }
+    showToast('🎉 Zľava uplatnená! +15 Krok Points!');
+  }
+
   function openAiTopic(topic) {
     const mapTopic = {
       police: 'police_odidenec',
@@ -685,7 +783,7 @@
     openModal('aiDocsModal');
   }
 
-    async function generateDoc() {
+  async function generateDoc() {
     const typeSelect = document.getElementById('docType');
     const topicText = typeSelect.options[typeSelect.selectedIndex].text;
     const extra = document.getElementById('docExtra').value.trim();
@@ -796,6 +894,44 @@
     }
   }
 
+  function setLang(lang) {
+    currentLang = lang;
+    document.querySelectorAll('.lang-option[id^="opt-"]').forEach(el => el.classList.remove('active'));
+    document.getElementById('opt-' + lang).classList.add('active');
+    document.querySelectorAll('[data-' + lang + ']').forEach(el => {
+      el.textContent = el.getAttribute('data-' + lang);
+    });
+  }
+
+  function setTheme(mode) {
+    document.querySelectorAll('.lang-option[id^="theme-"]').forEach(el => el.classList.remove('active'));
+    document.getElementById('theme-' + mode).classList.add('active');
+    if (mode === 'dark') document.body.classList.add('dark-theme');
+    else if (mode === 'light') document.body.classList.remove('dark-theme');
+    else {
+      const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      document.body.classList.toggle('dark-theme', prefersDark);
+    }
+  }
+
+  function switchTab(tabId, btn) {
+    document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+    document.querySelectorAll('.nav-item').forEach(b => b.classList.remove('active'));
+    document.getElementById('tab-' + tabId).classList.add('active');
+    if (btn) btn.classList.add('active');
+  }
+
+  function openModal(id) {
+    if (id === 'addNewsModal' && isBanned) return showToast('⛔ Máte dočasný ban od AI moderátora!');
+    if (id === 'notifModal') document.getElementById('notifDot').style.display = 'none';
+    document.getElementById(id).classList.add('open');
+  }
+
+  function closeModal(id) {
+    if (id === 'dealModal') clearInterval(dealInterval);
+    document.getElementById(id).classList.remove('open');
+  }
+
   function filterPlaces(cat, chip) {
     document.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
     chip.classList.add('active');
@@ -803,14 +939,17 @@
       card.style.display = (cat === 'all' || card.dataset.cat === cat) ? 'block' : 'none';
     });
   }
+
   function searchPlaces() {
     const q = document.getElementById('placeSearch').value.toLowerCase();
     document.querySelectorAll('.place-card').forEach(card => {
       card.style.display = card.textContent.toLowerCase().includes(q) ? 'block' : 'none';
     });
   }
+
   function toggleGuide(card) { card.classList.toggle('open'); }
   function checkStep(cb) { cb.parentElement.classList.toggle('done', cb.checked); }
+
   function showToast(msg) {
     const t = document.getElementById('toast');
     t.textContent = msg;
