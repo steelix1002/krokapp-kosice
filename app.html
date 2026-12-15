@@ -69,6 +69,17 @@
     background: var(--danger); border-radius: 50%; border: 1.5px solid var(--card);
   }
 
+  /* Guest Banner */
+  .guest-bar {
+    background: rgba(255,140,0,0.12); border-bottom: 1px solid rgba(255,140,0,0.3);
+    padding: 7px 14px; font-size: 11.5px; display: none; justify-content: space-between; align-items: center;
+  }
+  .guest-bar.visible { display: flex; }
+  .guest-bar button {
+    background: var(--primary); color: #FFF; border: none; padding: 4px 10px;
+    border-radius: 8px; font-size: 11px; font-weight: 700; cursor: pointer;
+  }
+
   /* Main Content */
   main { flex: 1; overflow-y: auto; padding: 16px 16px 88px; }
   .tab-content { display: none; animation: fadeIn 0.2s ease; }
@@ -84,11 +95,11 @@
     width: 100%; padding: 10px 12px; border-radius: 12px; border: 1px solid var(--border);
     background: var(--input-bg); color: var(--text); font-size: 13px; margin-bottom: 10px; outline: none;
   }
-  .search-box:focus, .input-field:focus, textarea:focus { border-color: var(--primary); }
+  .search-box:focus, .input-field:focus, select:focus, textarea:focus { border-color: var(--primary); }
 
   .btn-primary {
     width: 100%; background: var(--primary); color: #FFF; border: none; padding: 11px;
-    border-radius: 12px; font-weight: 700; font-size: 13.5px; cursor: pointer; margin-bottom: 10px;
+    border-radius: 12px; font-weight: 700; font-size: 13.5px; cursor: pointer; margin-bottom: 8px;
     transition: 0.2s;
   }
   .btn-primary:active { transform: scale(0.98); background: var(--primary-dark); }
@@ -102,7 +113,11 @@
   }
   .btn-secondary {
     width: 100%; background: var(--input-bg); color: var(--text); border: 1px solid var(--border); padding: 10px;
-    border-radius: 12px; font-weight: 700; font-size: 13px; cursor: pointer; margin-bottom: 10px;
+    border-radius: 12px; font-weight: 700; font-size: 13px; cursor: pointer; margin-bottom: 8px;
+  }
+  .btn-guest {
+    width: 100%; background: transparent; color: var(--muted); border: 1px dashed var(--border); padding: 10px;
+    border-radius: 12px; font-weight: 600; font-size: 12.5px; cursor: pointer;
   }
 
   /* Filters */
@@ -234,8 +249,8 @@
   <!-- AUTH / REGISTRATION SCREEN -->
   <div class="auth-screen" id="authScreen">
     <div class="auth-logo">Krok<span>App</span></div>
-    <p class="subtitle" style="text-align:center; margin-bottom:18px;" data-sk="Vytvor si účet pre uloženie bonusov, profilových údajov a prístup ku komunite." data-ua="Створи акаунт для збереження бонусів, даних профілю та доступу до спільноти." data-en="Create an account to save bonuses, profile info, and join the community.">
-      Vytvor si účet pre uloženie bonusov, profilových údajov a prístup ku komunite.
+    <p class="subtitle" style="text-align:center; margin-bottom:14px;" data-sk="Vytvor si účet pre aktiváciu zliav, AI asistenta a pridávanie príspevkov." data-ua="Створи акаунт для активації знижок, ШІ-асистента та публікації постів." data-en="Create an account to redeem deals, use AI assistant, and post.">
+      Vytvor si účet pre aktiváciu zliav, AI asistenta a pridávanie príspevkov.
     </p>
 
     <div class="card">
@@ -248,11 +263,18 @@
       <label class="field-label" data-sk="Dátum narodenia *" data-ua="Дата народження *" data-en="Date of Birth *">Dátum narodenia *</label>
       <input type="date" id="regDob" class="input-field">
 
-      <label class="field-label" data-sk="Mesto pobytu *" data-ua="Місто проживання *" data-en="City of Residence *">Mesto pobytu *</label>
-      <input type="text" id="regCity" class="input-field" placeholder="Košice">
+      <label class="field-label" data-sk="Mesto pobytu (Povinný výber) *" data-ua="Місто проживання (Обов'язковий вибір) *" data-en="City of Residence (Required) *">Mesto pobytu (Povinný výber) *</label>
+      <select id="regCity">
+        <option value="" data-sk="-- Vyber mesto --" data-ua="-- Обери місто --" data-en="-- Select city --">-- Vyber mesto --</option>
+        <option value="Košice">🇸🇰 Košice (Aktívny pilot)</option>
+        <option value="Bratislava" disabled>🇸🇰 Bratislava (Čoskoro / Скоро)</option>
+        <option value="Praha" disabled>🇨🇿 Praha (Čoskoro / Скоро)</option>
+        <option value="Brno" disabled>🇨🇿 Brno (Čoskoro / Скоро)</option>
+      </select>
 
       <button class="btn-primary" onclick="registerUser()" data-sk="Registrovať sa a vstúpiť" data-ua="Зареєструватися та увійти" data-en="Register & Enter">Registrovať sa a vstúpiť</button>
       <button class="btn-secondary" onclick="demoLogin()" data-sk="⚡ Rýchly Demo-vstup" data-ua="⚡ Швидкий Демо-вхід" data-en="⚡ Quick Demo Login">⚡ Rýchly Demo-vstup</button>
+      <button class="btn-guest" onclick="enterGuestMode()" data-sk="👀 Prezerať bez registrácie (Len náhľad)" data-ua="👀 Переглянути без реєстрації (Тільки перегляд)" data-en="👀 Browse without registration (View only)">👀 Prezerať bez registrácie (Len náhľad)</button>
     </div>
   </div>
 
@@ -275,6 +297,12 @@
     </div>
   </header>
 
+  <!-- GUEST READ-ONLY BAR -->
+  <div class="guest-bar" id="guestBar">
+    <span data-sk="👀 Režim hosťa (len prezeranie)" data-ua="👀 Режим гостя (тільки перегляд)" data-en="👀 Guest mode (view only)">👀 Režim hosťa (len prezeranie)</span>
+    <button onclick="openAuthScreen()" data-sk="Registrovať sa" data-ua="Реєстрація" data-en="Register">Registrovať sa</button>
+  </div>
+
   <main>
     <!-- TAB 1: NOVINKY & PODUJATIA -->
     <section id="tab-news" class="tab-content active">
@@ -285,7 +313,7 @@
         ⛔ AI Moderátor: Zistený nevhodný obsah alebo spam! Pridávanie príspevkov je zablokované na 24 hodín.
       </div>
 
-      <button class="btn-primary" onclick="openModal('addNewsModal')" data-sk="+ Navrhnúť dobrú správu / akciu" data-ua="+ Запропонувати добру новину / подію" data-en="+ Suggest Good News / Event">+ Navrhnúť dobrú správu / akciu</button>
+      <button class="btn-primary" onclick="requireAuth(() => openModal('addNewsModal'))" data-sk="+ Navrhnúť dobrú správu / akciu" data-ua="+ Запропонувати добру новину / подію" data-en="+ Suggest Good News / Event">+ Navrhnúť dobrú správu / akciu</button>
 
       <div id="news-feed">
         <div class="card">
@@ -359,7 +387,7 @@
         <div class="guide-steps" onclick="event.stopPropagation()">
           <label class="step-item"><input type="checkbox" onchange="checkStep(this)"><span data-sk="Skontrolovať ochrannú lehotu (30 dní pri zmene štúdia/práce)." data-ua="Перевірити захисний термін (30 днів при зміні навчання/роботи)." data-en="Check the 30-day grace period when changing study/work.">Skontrolovať ochrannú lehotu (30 dní pri zmene štúdia/práce).</span></label>
           <label class="step-item"><input type="checkbox" onchange="checkStep(this)"><span data-sk="Rezervovať termín online na oddelení cudzineckej polície." data-ua="Забронювати чергу онлайн у відділенні міграційної поліції." data-en="Book an online appointment at the Foreign Police.">Rezervovať termín online na oddelení cudzineckej polície.</span></label>
-          <button class="btn-ai" onclick="openAiTopic('police')" data-sk="🤖 Spýtať sa AI / Vyplniť žiadosť na políciu" data-ua="🤖 Запитати ШІ / Заповнити заяву в поліцію" data-en="🤖 Ask AI / Fill Police Application">🤖 Spýtať sa AI / Vyplniť žiadosť na políciu</button>
+          <button class="btn-ai" onclick="requireAuth(() => openAiTopic('police'))" data-sk="🤖 Spýtať sa AI / Vyplniť žiadosť na políciu" data-ua="🤖 Запитати ШІ / Заповнити заяву в поліцію" data-en="🤖 Ask AI / Fill Police Application">🤖 Spýtať sa AI / Vyplniť žiadosť na políciu</button>
         </div>
       </div>
 
@@ -372,7 +400,7 @@
         <div class="guide-steps" onclick="event.stopPropagation()">
           <label class="step-item"><input type="checkbox" onchange="checkStep(this)"><span data-sk="Aktivovať ISIC / dopravnú kartu v aplikácii Ubian / DPMK." data-ua="Активувати ISIC / транспортну картку в додатку Ubian / DPMK." data-en="Activate ISIC / transit card in Ubian / DPMK app.">Aktivovať ISIC / dopravnú kartu v aplikácii Ubian / DPMK.</span></label>
           <label class="step-item"><input type="checkbox" onchange="checkStep(this)"><span data-sk="Založiť účet v slovenskej banke s potvrdením o štúdiu alebo práci." data-ua="Відкрити рахунок у словацькому банку з довідкою про навчання чи роботу." data-en="Open a Slovak bank account with study or work confirmation.">Založiť účet v slovenskej banke s potvrdením o štúdiu alebo práci.</span></label>
-          <button class="btn-ai" onclick="openAiTopic('start')" data-sk="🤖 AI Poradca: Čo vybaviť ako prvé?" data-ua="🤖 ШІ-Порадник: Що оформити першим?" data-en="🤖 AI Advisor: What to Set Up First?">🤖 AI Poradca: Čo vybaviť ako prvé?</button>
+          <button class="btn-ai" onclick="requireAuth(() => openAiTopic('start'))" data-sk="🤖 AI Poradca: Čo vybaviť ako prvé?" data-ua="🤖 ШІ-Порадник: Що оформити першим?" data-en="🤖 AI Advisor: What to Set Up First?">🤖 AI Poradca: Čo vybaviť ako prvé?</button>
         </div>
       </div>
 
@@ -384,7 +412,7 @@
         <div class="card-desc" data-sk="Dohoda o brigádnickej práci študentov, zmluva alebo založenie živnosti." data-ua="Студентський договір (brigáda), трудовий контракт або відкриття živnosti." data-en="Student work agreement, employment contract, or starting a trade license.">Dohoda o brigádnickej práci študentov, zmluva alebo založenie živnosti.</div>
         <div class="guide-steps" onclick="event.stopPropagation()">
           <label class="step-item"><input type="checkbox" onchange="checkStep(this)"><span data-sk="Podpísať dohodu (DoBPŠ) a uplatniť odvodovú výnimku do 200 €." data-ua="Підписати договір (DoBPŠ) та оформити податкову пільгу до 200 €." data-en="Sign student agreement (DoBPŠ) & claim €200 tax exemption.">Podpísať dohodu (DoBPŠ) a uplatniť odvodovú výnimku do 200 €.</span></label>
-          <button class="btn-ai" onclick="openAiTopic('work')" data-sk="🤖 AI Asistent: Kontrola zmluvy / Živnosť" data-ua="🤖 ШІ-Асистент: Перевірка договору / Živnosť" data-en="🤖 AI Assistant: Contract Check / Trade License">🤖 AI Asistent: Kontrola zmluvy / Živnosť</button>
+          <button class="btn-ai" onclick="requireAuth(() => openAiTopic('work'))" data-sk="🤖 AI Asistent: Kontrola zmluvy / Živnosť" data-ua="🤖 ШІ-Асистент: Перевірка договору / Živnosť" data-en="🤖 AI Assistant: Contract Check / Trade License">🤖 AI Asistent: Kontrola zmluvy / Živnosť</button>
         </div>
       </div>
 
@@ -396,7 +424,7 @@
         <div class="card-desc" data-sk="Ako fungujú poisťovne (VšZP, Dôvera, Union) a komerčné poistenie." data-ua="Як працюють страхові (VšZP, Dôvera, Union) та комерційне страхування." data-en="How public insurers (VšZP, Dôvera, Union) & commercial insurance work.">Ako fungujú poisťovne (VšZP, Dôvera, Union) a komerčné poistenie.</div>
         <div class="guide-steps" onclick="event.stopPropagation()">
           <label class="step-item"><input type="checkbox" onchange="checkStep(this)"><span data-sk="Zavolať na asistenčnú linku poisťovne pred ošetrením." data-ua="Подзвонити на лінію асистансу страхової перед прийомом у лікаря." data-en="Call insurance assistance line before medical treatment.">Zavolať na asistenčnú linku poisťovne pred ošetrením.</span></label>
-          <button class="btn-ai" onclick="openAiTopic('health')" data-sk="🤖 AI Prekladač príznakov & Výber lekára" data-ua="🤖 ШІ-Перекладач симптомів та Вибір лікаря" data-en="🤖 AI Symptom Translator & Doctor Finder">🤖 AI Prekladač príznakov & Výber lekára</button>
+          <button class="btn-ai" onclick="requireAuth(() => openAiTopic('health'))" data-sk="🤖 AI Prekladač príznakov & Výber lekára" data-ua="🤖 ШІ-Перекладач симптомів та Вибір лікаря" data-en="🤖 AI Symptom Translator & Doctor Finder">🤖 AI Prekladač príznakov & Výber lekára</button>
         </div>
       </div>
 
@@ -408,7 +436,7 @@
         <div class="card-desc" data-sk="Na čo si dať pozor pri depozite, energiách a potvrdení o ubytovaní." data-ua="На що звернути увагу при заставі, комуналці та прописці (ubytovanie)." data-en="What to watch out for with deposits, utilities, and accommodation proof.">Na čo si dať pozor pri depozite, energiách a potvrdení o ubytovaní.</div>
         <div class="guide-steps" onclick="event.stopPropagation()">
           <label class="step-item"><input type="checkbox" onchange="checkStep(this)"><span data-sk="Vyžiadať overené potvrdenie o ubytovaní pre políciu." data-ua="Отримати завірене підтвердження про проживання для поліції." data-en="Request notarized accommodation confirmation for police.">Vyžiadať overené potvrdenie o ubytovaní pre políciu.</span></label>
-          <button class="btn-ai" onclick="openAiTopic('housing')" data-sk="🤖 AI Generátor: Potvrdenie o ubytovaní" data-ua="🤖 ШІ-Генератор: Підтвердження житла" data-en="🤖 AI Generator: Accommodation Proof">🤖 AI Generátor: Potvrdenie o ubytovaní</button>
+          <button class="btn-ai" onclick="requireAuth(() => openAiTopic('housing'))" data-sk="🤖 AI Generátor: Potvrdenie o ubytovaní" data-ua="🤖 ШІ-Генератор: Підтвердження житла" data-en="🤖 AI Generator: Accommodation Proof">🤖 AI Generátor: Potvrdenie o ubytovaní</button>
         </div>
       </div>
     </section>
@@ -418,7 +446,7 @@
       <h2 data-sk="Spolu: Komunita bez podvodov" data-ua="Spolu: Спільнота без шахраїв" data-en="Spolu: Scam-Free Community">Spolu: Komunita bez podvodov</h2>
       <p class="subtitle" data-sk="AI kontroluje bezpečnosť a prekladá inzeráty pre všetkých." data-ua="ШІ перевіряє безпеку та перекладає оголошення для всіх." data-en="AI checks safety and translates listings for everyone.">AI kontroluje bezpečnosť a prekladá inzeráty pre všetkých.</p>
       
-      <button class="btn-primary" onclick="openModal('addSpoluModal')" data-sk="+ Pridať overený inzerát (AI Scan)" data-ua="+ Додати оголошення (AI-перевірка)" data-en="+ Add Verified Listing (AI Scan)">+ Pridať overený inzerát (AI Scan)</button>
+      <button class="btn-primary" onclick="requireAuth(() => openModal('addSpoluModal'))" data-sk="+ Pridať overený inzerát (AI Scan)" data-ua="+ Додати оголошення (AI-перевірка)" data-en="+ Add Verified Listing (AI Scan)">+ Pridať overený inzerát (AI Scan)</button>
 
       <div id="spolu-list">
         <div class="card">
@@ -428,12 +456,12 @@
             <span class="tag tag-green" data-sk="Piatok 16:00" data-ua="П'ятниця 16:00" data-en="Fri 16:00">Piatok 16:00</span>
           </div>
           <div class="card-desc" data-sk="Mám 2 voľné miesta v aute, odchod od internátov Jedlíkova. Platba až v aute (10 €)." data-ua="Є 2 вільних місця в авто, виїзд від гуртожитків Jedlíkova. Оплата в авто (10 €)." data-en="2 free seats available from Jedlíkova dorms. Pay in car (€10).">Mám 2 voľné miesta v aute, odchod od internátov Jedlíkova. Platba až v aute (10 €).</div>
-          <div class="card-meta"><span>👤 Marek (TUKE)</span><span style="color:var(--accent); font-weight:700;" data-sk="Napísať →" data-ua="Написати →" data-en="Message →">Napísať →</span></div>
+          <div class="card-meta"><span>👤 Marek (TUKE)</span><span style="color:var(--accent); font-weight:700; cursor:pointer;" onclick="requireAuth(() => showToast('💬 Chat s Marekom otvorený'))" data-sk="Napísať →" data-ua="Написати →" data-en="Message →">Napísať →</span></div>
         </div>
       </div>
     </section>
 
-    <!-- TAB 5: KROK PASS (100% FREE DEALS + LIVE REDEEM TIMER) -->
+    <!-- TAB 5: KROK PASS -->
     <section id="tab-pass" class="tab-content">
       <h2 data-sk="Krok Pass: 100% Zadarmo" data-ua="Krok Pass: 100% Безкоштовно" data-en="Krok Pass: 100% Free">Krok Pass: 100% Zadarmo</h2>
       <p class="subtitle" data-sk="Žiadne predplatné ani platobná karta. Aktivuj zľavu priamo pri pokladni!" data-ua="Жодних підписок чи банківської картки. Активуй знижку прямо біля каси!" data-en="No subscription or credit card needed. Redeem deals live at checkout!">Žiadne predplatné ani platobná karta. Aktivuj zľavu priamo pri pokladni!</p>
@@ -441,11 +469,10 @@
       <div class="qr-box">
         <div style="display:flex; justify-content:space-between; align-items:center;">
           <span style="font-size:11px; background:rgba(255,140,0,0.25); color:#FFB74D; padding:3px 8px; border-radius:8px; font-weight:700;">FREE PASS • 0 €</span>
-          <span style="font-size:12px; color:#FFB74D; font-weight:700;">⭐ <span id="bonusPoints">150</span> pts</span>
+          <span style="font-size:12px; color:#FFB74D; font-weight:700;">⭐ <span id="bonusPoints">0</span> pts</span>
         </div>
-        <div style="font-size:17px; font-weight:800; margin-top:8px; text-align:left;" id="passUserName">Člen komunity</div>
+        <div style="font-size:17px; font-weight:800; margin-top:8px; text-align:left;" id="passUserName">Hosť (Náhľad)</div>
         
-        <!-- SAVINGS CALCULATOR -->
         <div style="margin-top:12px; padding-top:10px; border-top:1px solid rgba(255,255,255,0.15); text-align:left;">
           <div style="display:flex; justify-content:space-between; font-size:12px; margin-bottom:4px;">
             <span data-sk="Návštevy podnikov / mesiac:" data-ua="Візитів у заклади / міс:" data-en="Visits per month:">Návštevy podnikov / mesiac:</span>
@@ -458,75 +485,86 @@
         </div>
       </div>
 
-      <!-- DEAL 1 -->
       <div class="card">
         <div class="card-top">
           <div class="card-title">☕ Coffee Lab Košice</div>
           <span class="tag tag-orange">-20% DEAL</span>
         </div>
         <div class="card-desc" data-sk="Zľava 20 % na každú kávu a dezert. Ukáž aktívny deal obsluhe pred platením." data-ua="Знижка 20% на кожну каву та десерт. Покажи активний deal офіціанту перед оплатою." data-en="20% off any coffee & dessert. Show live deal to staff before paying.">Zľava 20 % na každú kávu a dezert. Ukáž aktívny deal obsluhe pred platením.</div>
-        <button class="btn-deal" onclick="activateDeal('Coffee Lab Košice (-20%)')" data-sk="🎟️ Aktivovať zľavu pri pokladni (Zadarmo)" data-ua="🎟️ Активувати знижку на касі (Безкоштовно)" data-en="🎟️ Redeem Deal at Checkout (Free)">🎟️ Aktivovať zľavu pri pokladni (Zadarmo)</button>
+        <button class="btn-deal" onclick="requireAuth(() => activateDeal('Coffee Lab Košice (-20%)'))" data-sk="🎟️ Aktivovať zľavu pri pokladni (Zadarmo)" data-ua="🎟️ Активувати знижку на касі (Безкоштовно)" data-en="🎟️ Redeem Deal at Checkout (Free)">🎟️ Aktivovať zľavu pri pokladni (Zadarmo)</button>
       </div>
 
-      <!-- DEAL 2 -->
       <div class="card">
         <div class="card-top">
           <div class="card-title">🍲 Bistro Letná (pri TUKE)</div>
           <span class="tag tag-green">-15% OBED</span>
         </div>
         <div class="card-desc" data-sk="Študentské a komunitné menu so zľavou 15 %. Bez rezervácie vopred." data-ua="Студентське та ком'юніті меню зі знижкою 15%. Без попередньої броні." data-en="Student & community lunch menu 15% off. No advance booking needed.">Študentské a komunitné menu so zľavou 15 %. Bez rezervácie vopred.</div>
-        <button class="btn-deal" onclick="activateDeal('Bistro Letná (-15% Obed)')" data-sk="🎟️ Aktivovať zľavu pri pokladni (Zadarmo)" data-ua="🎟️ Активувати знижку на касі (Безкоштовно)" data-en="🎟️ Redeem Deal at Checkout (Free)">🎟️ Aktivovať zľavu pri pokladni (Zadarmo)</button>
+        <button class="btn-deal" onclick="requireAuth(() => activateDeal('Bistro Letná (-15% Obed)'))" data-sk="🎟️ Aktivovať zľavu pri pokladni (Zadarmo)" data-ua="🎟️ Активувати знижку на касі (Безкоштовно)" data-en="🎟️ Redeem Deal at Checkout (Free)">🎟️ Aktivovať zľavu pri pokladni (Zadarmo)</button>
       </div>
 
-      <!-- DEAL 3 -->
       <div class="card">
         <div class="card-top">
           <div class="card-title">🏋️ FitZone Košice</div>
           <span class="tag tag-blue">1. VSTUP 0 €</span>
         </div>
         <div class="card-desc" data-sk="Prvý tréning úplne zadarmo + 20 % zľava na mesačnú permanentku." data-ua="Перше тренування повністю безкоштовно + 20% знижка на місячний абонемент." data-en="First workout completely free + 20% off monthly membership.">Prvý tréning úplne zadarmo + 20 % zľava na mesačnú permanentku.</div>
-        <button class="btn-deal" onclick="activateDeal('FitZone Košice (1. vstup 0 €)')" data-sk="🎟️ Aktivovať zľavu na recepcii (Zadarmo)" data-ua="🎟️ Активувати знижку на рецепції (Безкоштовно)" data-en="🎟️ Redeem Deal at Reception (Free)">🎟️ Aktivovať zľavu na recepcii (Zadarmo)</button>
+        <button class="btn-deal" onclick="requireAuth(() => activateDeal('FitZone Košice (1. vstup 0 €)'))" data-sk="🎟️ Aktivovať zľavu na recepcii (Zadarmo)" data-ua="🎟️ Активувати знижку на рецепції (Безкоштовно)" data-en="🎟️ Redeem Deal at Reception (Free)">🎟️ Aktivovať zľavu na recepcii (Zadarmo)</button>
       </div>
     </section>
 
     <!-- TAB 6: PROFIL -->
     <section id="tab-profile" class="tab-content">
       <h2 data-sk="Môj profil" data-ua="Мій профіль" data-en="My Profile">Môj profil</h2>
-      <p class="subtitle" data-sk="Tvoje údaje sa ukladajú pre bonusy a AI vypĺňanie dokumentov." data-ua="Твої дані зберігаються для бонусів та ШІ-заповнення документів." data-en="Your info is saved for bonuses and AI document filling.">Tvoje údaje sa ukladajú pre bonusy a AI vypĺňanie dokumentov.</p>
-
-      <div class="profile-banner">
-        <div class="avatar-circle" id="profAvatar">KP</div>
-        <div>
-          <div style="font-size:17px; font-weight:800;" id="profFullName">Používateľ</div>
-          <div style="font-size:12.5px; opacity:0.9;" id="profCityBadge">📍 Košice • ⭐ 150 bodov</div>
-        </div>
+      
+      <!-- Guest View in Profile -->
+      <div id="guestProfileBox" class="card" style="display:none; text-align:center;">
+        <div style="font-size:32px; margin-bottom:8px;">👀</div>
+        <div class="card-title" style="margin-bottom:6px;" data-sk="Prezeráš aplikáciu ako hosť" data-ua="Ти переглядаєш додаток як гість" data-en="You are browsing as a guest">Prezeráš aplikáciu ako hosť</div>
+        <div class="card-desc" data-sk="Zaregistruj sa zadarmo, aby si mohol aktivovať zľavy Krok Pass, používať AI asistenta a pridávať príspevky." data-ua="Зареєструйся безкоштовно, щоб активувати знижки Krok Pass, користуватися ШІ-асистентом та публікувати пости." data-en="Register for free to redeem Krok Pass deals, use the AI assistant, and post.">Zaregistruj sa zadarmo, aby si mohol aktivovať zľavy Krok Pass, používať AI asistenta a pridávať príspevky.</div>
+        <button class="btn-primary" onclick="openAuthScreen()" data-sk="Vytvoriť účet / Prihlásiť sa" data-ua="Створити акаунт / Увійти" data-en="Create Account / Log In">Vytvoriť účet / Prihlásiť sa</button>
       </div>
 
-      <div class="card">
-        <div style="font-size:13px; font-weight:800; color:var(--primary); margin-bottom:8px;" data-sk="POVINNÉ ÚDAJE" data-ua="ОБОВ'ЯЗКОВІ ДАНІ" data-en="REQUIRED DETAILS">POVINNÉ ÚDAJE</div>
-        
-        <label class="field-label" data-sk="Meno *" data-ua="Ім'я *" data-en="First Name *">Meno *</label>
-        <input type="text" id="profName" class="input-field" placeholder="Meno / Ім'я">
+      <!-- Registered User Profile Form -->
+      <div id="registeredProfileBox">
+        <div class="profile-banner">
+          <div class="avatar-circle" id="profAvatar">KP</div>
+          <div>
+            <div style="font-size:17px; font-weight:800;" id="profFullName">Používateľ</div>
+            <div style="font-size:12.5px; opacity:0.9;" id="profCityBadge">📍 Košice • ⭐ 150 bodov</div>
+          </div>
+        </div>
 
-        <label class="field-label" data-sk="Priezvisko *" data-ua="Прізвище *" data-en="Last Name *">Priezvisko *</label>
-        <input type="text" id="profSurname" class="input-field" placeholder="Priezvisko / Прізвище">
+        <div class="card">
+          <div style="font-size:13px; font-weight:800; color:var(--primary); margin-bottom:8px;" data-sk="POVINNÉ ÚDAJE" data-ua="ОБОВ'ЯЗКОВІ ДАНІ" data-en="REQUIRED DETAILS">POVINNÉ ÚDAJE</div>
+          
+          <label class="field-label" data-sk="Meno *" data-ua="Ім'я *" data-en="First Name *">Meno *</label>
+          <input type="text" id="profName" class="input-field" placeholder="Meno / Ім'я">
 
-        <label class="field-label" data-sk="Dátum narodenia *" data-ua="Дата народження *" data-en="Date of Birth *">Dátum narodenia *</label>
-        <input type="date" id="profDob" class="input-field">
+          <label class="field-label" data-sk="Priezvisko *" data-ua="Прізвище *" data-en="Last Name *">Priezvisko *</label>
+          <input type="text" id="profSurname" class="input-field" placeholder="Priezvisko / Прізвище">
 
-        <label class="field-label" data-sk="Mesto pobytu *" data-ua="Місто проживання *" data-en="City of Residence *">Mesto pobytu *</label>
-        <input type="text" id="profCity" class="input-field" placeholder="Košice">
+          <label class="field-label" data-sk="Dátum narodenia *" data-ua="Дата народження *" data-en="Date of Birth *">Dátum narodenia *</label>
+          <input type="date" id="profDob" class="input-field">
 
-        <div style="font-size:13px; font-weight:800; color:var(--muted); margin:12px 0 8px;" data-sk="NEPOVINNÉ ÚDAJE" data-ua="НЕОБОВ'ЯЗКОВІ ДАНІ" data-en="OPTIONAL DETAILS">NEPOVINNÉ ÚDAJE</div>
+          <label class="field-label" data-sk="Mesto pobytu *" data-ua="Місто проживання *" data-en="City of Residence *">Mesto pobytu *</label>
+          <select id="profCity">
+            <option value="Košice">🇸🇰 Košice (Aktívny pilot)</option>
+            <option value="Bratislava" disabled>🇸🇰 Bratislava (Čoskoro)</option>
+            <option value="Praha" disabled>🇨🇿 Praha (Čoskoro)</option>
+          </select>
 
-        <label class="field-label" data-sk="Univerzita / Práca" data-ua="Університет / Робота" data-en="University / Work">Univerzita / Práca</label>
-        <input type="text" id="profOrg" class="input-field" placeholder="TUKE / Firma">
+          <div style="font-size:13px; font-weight:800; color:var(--muted); margin:12px 0 8px;" data-sk="NEPOVINNÉ ÚDAJE" data-ua="НЕОБОВ'ЯЗКОВІ ДАНІ" data-en="OPTIONAL DETAILS">NEPOVINNÉ ÚDAJE</div>
 
-        <label class="field-label" data-sk="Telegram / Kontakt" data-ua="Telegram / Контакт" data-en="Telegram / Contact">Telegram / Kontakt</label>
-        <input type="text" id="profContact" class="input-field" placeholder="@username">
+          <label class="field-label" data-sk="Univerzita / Práca" data-ua="Університет / Робота" data-en="University / Work">Univerzita / Práca</label>
+          <input type="text" id="profOrg" class="input-field" placeholder="TUKE / Firma">
 
-        <button class="btn-primary" onclick="saveProfile()" data-sk="💾 Uložiť zmeny profilu" data-ua="💾 Зберегти зміни профілю" data-en="💾 Save Profile Changes">💾 Uložiť zmeny profilu</button>
-        <button class="btn-secondary" style="color:var(--danger);" onclick="logoutUser()" data-sk="🚪 Odhlásiť sa" data-ua="🚪 Вийти з акаунту" data-en="🚪 Log Out">🚪 Odhlásiť sa</button>
+          <label class="field-label" data-sk="Telegram / Kontakt" data-ua="Telegram / Контакт" data-en="Telegram / Contact">Telegram / Kontakt</label>
+          <input type="text" id="profContact" class="input-field" placeholder="@username">
+
+          <button class="btn-primary" onclick="saveProfile()" data-sk="💾 Uložiť zmeny profilu" data-ua="💾 Зберегти зміни профілю" data-en="💾 Save Profile Changes">💾 Uložiť zmeny profilu</button>
+          <button class="btn-secondary" style="color:var(--danger);" onclick="logoutUser()" data-sk="🚪 Odhlásiť sa" data-ua="🚪 Вийти з акаунту" data-en="🚪 Log Out">🚪 Odhlásiť sa</button>
+        </div>
       </div>
     </section>
 
@@ -658,22 +696,48 @@
 <script>
   let currentLang = 'sk';
   let isBanned = false;
+  let isGuest = false;
   let dealInterval = null;
   let user = JSON.parse(localStorage.getItem('krok_user')) || null;
 
   function initApp() {
     if (user) {
+      isGuest = false;
       document.getElementById('authScreen').classList.add('hidden');
       syncUserUI();
     }
+  }
+
+  function openAuthScreen() {
+    document.getElementById('authScreen').classList.remove('hidden');
+  }
+
+  function enterGuestMode() {
+    isGuest = true;
+    user = null;
+    document.getElementById('authScreen').classList.add('hidden');
+    syncUserUI();
+    showToast('👀 Režim hosťa: len prezeranie');
+  }
+
+  function requireAuth(callback) {
+    if (!user || isGuest) {
+      showToast('🔒 Pre túto akciu sa najprv zaregistruj!');
+      openAuthScreen();
+      return;
+    }
+    callback();
   }
 
   function registerUser() {
     const name = document.getElementById('regName').value.trim();
     const surname = document.getElementById('regSurname').value.trim();
     const dob = document.getElementById('regDob').value;
-    const city = document.getElementById('regCity').value.trim();
-    if (!name || !surname || !dob || !city) return showToast('⚠️ Vyplň všetky povinné polia (*)!');
+    const city = document.getElementById('regCity').value;
+    if (!name || !surname || !dob || !city) {
+      return showToast('⚠️ Vyplň všetky povinné polia vrátane mesta (*)!');
+    }
+    isGuest = false;
     user = { name, surname, dob, city, org: '', contact: '', points: 150 };
     localStorage.setItem('krok_user', JSON.stringify(user));
     document.getElementById('authScreen').classList.add('hidden');
@@ -682,6 +746,7 @@
   }
 
   function demoLogin() {
+    isGuest = false;
     user = {
       name: 'Demo', surname: 'Používateľ', dob: '2004-01-01',
       city: 'Košice', org: 'TUKE', contact: '@demo_krok', points: 250
@@ -695,11 +760,29 @@
   function logoutUser() {
     localStorage.removeItem('krok_user');
     user = null;
+    isGuest = false;
     document.getElementById('authScreen').classList.remove('hidden');
   }
 
   function syncUserUI() {
-    if (!user) return;
+    const guestBar = document.getElementById('guestBar');
+    const guestProf = document.getElementById('guestProfileBox');
+    const regProf = document.getElementById('registeredProfileBox');
+
+    if (!user || isGuest) {
+      guestBar.classList.add('visible');
+      guestProf.style.display = 'block';
+      regProf.style.display = 'none';
+      document.getElementById('headerCity').textContent = 'Košice';
+      document.getElementById('passUserName').textContent = 'Hosť (Len náhľad)';
+      document.getElementById('bonusPoints').textContent = '0';
+      return;
+    }
+
+    guestBar.classList.remove('visible');
+    guestProf.style.display = 'none';
+    regProf.style.display = 'block';
+
     document.getElementById('headerCity').textContent = user.city;
     document.getElementById('passUserName').textContent = `${user.name} ${user.surname}`;
     document.getElementById('bonusPoints').textContent = user.points;
@@ -719,7 +802,7 @@
     const name = document.getElementById('profName').value.trim();
     const surname = document.getElementById('profSurname').value.trim();
     const dob = document.getElementById('profDob').value;
-    const city = document.getElementById('profCity').value.trim();
+    const city = document.getElementById('profCity').value;
     if (!name || !surname || !dob || !city) return showToast('⚠️ Povinné polia nesmú byť prázdne!');
     user = { ...user, name, surname, dob, city, org: document.getElementById('profOrg').value.trim(), contact: document.getElementById('profContact').value.trim() };
     localStorage.setItem('krok_user', JSON.stringify(user));
@@ -727,13 +810,11 @@
     showToast('💾 Profil uložený!');
   }
 
-  // Savings calculator
   function calcSavings(val) {
     document.getElementById('visitsCount').textContent = val;
     document.getElementById('savedAmount').textContent = (val * 3).toFixed(2);
   }
 
-  // Live Deal Activation with 5-minute countdown
   function activateDeal(title) {
     document.getElementById('activeDealTitle').textContent = title;
     document.getElementById('dealCode').textContent = 'KROK-' + Math.floor(1000 + Math.random() * 9000);
@@ -882,7 +963,7 @@
             <span class="tag tag-orange">Overené</span>
           </div>
           <div class="card-desc" data-sk="${texts.sk}" data-ua="${texts.ua}" data-en="${texts.en}">${texts[currentLang]}</div>
-          <div class="card-meta"><span>👤 ${user ? user.name : 'Člen'}</span><span style="color:var(--accent); font-weight:700;">Napísať →</span></div>
+          <div class="card-meta"><span>👤 ${user ? user.name : 'Člen'}</span><span style="color:var(--accent); font-weight:700; cursor:pointer;" onclick="requireAuth(() => showToast('💬 Chat otvorený'))">Napísať →</span></div>
         </div>
       `);
       document.getElementById('spoluTitle').value = '';
