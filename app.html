@@ -97,6 +97,17 @@
   }
   .search-box:focus, .input-field:focus, select:focus, textarea:focus { border-color: var(--primary); }
 
+  /* Phone Input Row */
+  .phone-row {
+    display: flex; gap: 8px; margin-bottom: 10px;
+  }
+  .phone-code-select {
+    width: 112px; flex-shrink: 0; margin-bottom: 0; padding: 10px 8px; font-weight: 600;
+  }
+  .phone-number-input {
+    flex: 1; margin-bottom: 0;
+  }
+
   .btn-primary {
     width: 100%; background: var(--primary); color: #FFF; border: none; padding: 11px;
     border-radius: 12px; font-weight: 700; font-size: 13.5px; cursor: pointer; margin-bottom: 8px;
@@ -559,8 +570,18 @@
           <label class="field-label" data-sk="Univerzita / Práca" data-ua="Університет / Робота" data-en="University / Work">Univerzita / Práca</label>
           <input type="text" id="profOrg" class="input-field" placeholder="TUKE / Firma">
 
-          <label class="field-label" data-sk="Telegram / Kontakt" data-ua="Telegram / Контакт" data-en="Telegram / Contact">Telegram / Kontakt</label>
-          <input type="text" id="profContact" class="input-field" placeholder="@username">
+          <label class="field-label" data-sk="Telefónne číslo" data-ua="Номер телефону" data-en="Phone Number">Telefónne číslo</label>
+          <div class="phone-row">
+            <select id="profPhoneCode" class="phone-code-select">
+              <option value="+421" selected>🇸🇰 +421</option>
+              <option value="+420">🇨🇿 +420</option>
+              <option value="+380">🇺🇦 +380</option>
+              <option value="+48">🇵🇱 +48</option>
+              <option value="+49">🇩🇪 +49</option>
+              <option value="+43">🇦🇹 +43</option>
+            </select>
+            <input type="tel" id="profPhoneNum" class="input-field phone-number-input" placeholder="952500370" inputmode="numeric">
+          </div>
 
           <button class="btn-primary" onclick="saveProfile()" data-sk="💾 Uložiť zmeny profilu" data-ua="💾 Зберегти зміни профілю" data-en="💾 Save Profile Changes">💾 Uložiť zmeny profilu</button>
           <button class="btn-secondary" style="color:var(--danger);" onclick="logoutUser()" data-sk="🚪 Odhlásiť sa" data-ua="🚪 Вийти з акаунту" data-en="🚪 Log Out">🚪 Odhlásiť sa</button>
@@ -738,7 +759,7 @@
       return showToast('⚠️ Vyplň všetky povinné polia vrátane mesta (*)!');
     }
     isGuest = false;
-    user = { name, surname, dob, city, org: '', contact: '', points: 150 };
+    user = { name, surname, dob, city, org: '', phoneCode: '+421', phoneNum: '', points: 150 };
     localStorage.setItem('krok_user', JSON.stringify(user));
     document.getElementById('authScreen').classList.add('hidden');
     syncUserUI();
@@ -749,7 +770,7 @@
     isGuest = false;
     user = {
       name: 'Demo', surname: 'Používateľ', dob: '2004-01-01',
-      city: 'Košice', org: 'TUKE', contact: '@demo_krok', points: 250
+      city: 'Košice', org: 'TUKE', phoneCode: '+421', phoneNum: '952500370', points: 250
     };
     localStorage.setItem('krok_user', JSON.stringify(user));
     document.getElementById('authScreen').classList.add('hidden');
@@ -795,7 +816,8 @@
     document.getElementById('profDob').value = user.dob;
     document.getElementById('profCity').value = user.city;
     document.getElementById('profOrg').value = user.org || '';
-    document.getElementById('profContact').value = user.contact || '';
+    document.getElementById('profPhoneCode').value = user.phoneCode || '+421';
+    document.getElementById('profPhoneNum').value = user.phoneNum || '';
   }
 
   function saveProfile() {
@@ -803,8 +825,20 @@
     const surname = document.getElementById('profSurname').value.trim();
     const dob = document.getElementById('profDob').value;
     const city = document.getElementById('profCity').value;
+    const phoneCode = document.getElementById('profPhoneCode').value;
+    const phoneNum = document.getElementById('profPhoneNum').value.replace(/\s+/g, '').replace(/^0+/, '');
+
     if (!name || !surname || !dob || !city) return showToast('⚠️ Povinné polia nesmú byť prázdne!');
-    user = { ...user, name, surname, dob, city, org: document.getElementById('profOrg').value.trim(), contact: document.getElementById('profContact').value.trim() };
+    user = {
+      ...user,
+      name,
+      surname,
+      dob,
+      city,
+      org: document.getElementById('profOrg').value.trim(),
+      phoneCode,
+      phoneNum
+    };
     localStorage.setItem('krok_user', JSON.stringify(user));
     syncUserUI();
     showToast('💾 Profil uložený!');
@@ -873,11 +907,16 @@
     out.style.display = 'block';
     out.textContent = '⏳ Krok AI analyzuje situáciu a pripravuje odpoveď...';
 
+    const userPayload = user ? {
+      ...user,
+      phone: user.phoneNum ? `${user.phoneCode} ${user.phoneNum}` : ''
+    } : {};
+
     try {
       const res = await fetch('/api/ai-guide', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ topic: topicText, extra, user: user || {}, lang: currentLang })
+        body: JSON.stringify({ topic: topicText, extra, user: userPayload, lang: currentLang })
       });
       const data = await res.json();
       out.textContent = data.result;
