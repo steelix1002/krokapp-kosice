@@ -126,21 +126,50 @@
     border-radius: 12px; font-weight: 600; font-size: 12.5px; cursor: pointer;
   }
 
-  /* Filters */
-  .filters { display: flex; gap: 7px; overflow-x: auto; padding-bottom: 8px; margin-bottom: 8px; scrollbar-width: none; }
+  /* Filter Chips */
+  .filter-section-label { font-size: 11px; font-weight: 700; color: var(--muted); margin-bottom: 5px; display: block; }
+  .filters { display: flex; gap: 7px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 8px; scrollbar-width: none; }
   .filters::-webkit-scrollbar { display: none; }
   .chip {
     background: var(--card); border: 1px solid var(--border); padding: 6px 12px;
     border-radius: 20px; font-size: 12px; font-weight: 600; white-space: nowrap; cursor: pointer; color: var(--text);
+    transition: 0.15s;
   }
   .chip.active { background: var(--primary); color: #FFF; border-color: var(--primary); }
+  .lang-chip.active { background: var(--accent); color: #FFF; border-color: var(--accent); }
 
-  /* Lang Toggle Pill */
-  .lang-filter-bar {
-    display: flex; align-items: center; justify-content: space-between;
-    background: var(--card); border: 1px solid var(--border); padding: 9px 12px;
-    border-radius: 12px; margin-bottom: 12px; font-size: 12.5px; font-weight: 600;
+  /* Zoznamy (Curated Lists) */
+  .segmented-control {
+    display: flex; background: var(--input-bg); border: 1px solid var(--border);
+    border-radius: 14px; padding: 3px; margin-bottom: 12px;
   }
+  .seg-btn {
+    flex: 1; padding: 8px; border: none; border-radius: 11px; background: transparent;
+    color: var(--muted); font-size: 12.5px; font-weight: 700; cursor: pointer; transition: 0.2s;
+  }
+  .seg-btn.active { background: var(--primary); color: #FFF; }
+
+  .list-card {
+    background: var(--card); border-radius: 16px; padding: 12px; margin-bottom: 10px;
+    border: 1px solid var(--border); display: flex; align-items: center; gap: 12px;
+    cursor: pointer; transition: 0.15s;
+  }
+  .list-card:active { transform: scale(0.99); }
+  .list-rank { font-size: 16px; font-weight: 900; color: var(--primary); width: 20px; text-align: center; flex-shrink: 0; }
+  .list-thumb {
+    width: 52px; height: 52px; border-radius: 14px; background: rgba(255,140,0,0.12);
+    display: flex; align-items: center; justify-content: center; font-size: 24px; flex-shrink: 0;
+  }
+  .list-info { flex: 1; min-width: 0; }
+  .list-title { font-weight: 800; font-size: 14px; color: var(--text); margin-bottom: 3px; }
+  .list-author { font-size: 11.5px; color: var(--muted); display: flex; align-items: center; gap: 5px; }
+  .verified-tick { color: var(--primary); font-weight: 900; }
+  .bookmark-btn {
+    width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--border);
+    background: var(--input-bg); display: flex; align-items: center; justify-content: center;
+    font-size: 15px; cursor: pointer; flex-shrink: 0;
+  }
+  .bookmark-btn.saved { background: rgba(255,140,0,0.18); border-color: var(--primary); }
 
   /* Cards */
   .card {
@@ -231,10 +260,10 @@
   }
   .nav-item {
     display: flex; flex-direction: column; align-items: center; gap: 3px;
-    font-size: 10.5px; font-weight: 600; color: var(--muted); cursor: pointer; border: none; background: none; flex: 1;
+    font-size: 10px; font-weight: 600; color: var(--muted); cursor: pointer; border: none; background: none; flex: 1;
   }
   .nav-item.active { color: var(--primary); }
-  .nav-icon { font-size: 19px; }
+  .nav-icon { font-size: 18px; }
 
   .toast {
     position: absolute; top: 68px; left: 50%; transform: translateX(-50%);
@@ -308,20 +337,24 @@
   </div>
 
   <main>
-    <!-- TAB 1: MIESTA & JEDLO (CORE FEATURE) -->
+    <!-- TAB 1: MIESTA & JEDLO -->
     <section id="tab-places" class="tab-content active">
-      <h2 id="placesTitle" data-sk="Kam v Košiciach: Rozpočet & Jazyk" data-ua="Куди піти в Кошице: Бюджет і Мова" data-en="Where to Go in Košice: Budget & Language">Kam v Košiciach: Rozpočet & Jazyk</h2>
-      <p class="subtitle" id="placesSub" data-sk="Overené podniky a múzeá bez jazykovej bariéry." data-ua="Перевірені заклади та музеї без мовного бар'єру." data-en="Verified spots & museums without language barriers.">Overené podniky a múzeá bez jazykovej bariéry.</p>
+      <h2 data-sk="Miesta: Rozpočet & Jazyk" data-ua="Місця: Бюджет і Мова" data-en="Places: Budget & Language">Miesta: Rozpočet & Jazyk</h2>
+      <p class="subtitle" data-sk="Vyber si podnik podľa ceny a jazyka, ktorým hovorí personál." data-ua="Обери заклад за ціною та мовою, якою говорить персонал." data-en="Pick a spot by price and the language spoken by staff.">Vyber si podnik podľa ceny a jazyka, ktorým hovorí personál.</p>
       
       <input type="text" class="search-box" id="placeSearch" onkeyup="applyAllFilters()" placeholder="🔍 Hľadať obed, kávu, múzeum...">
 
-      <!-- Language confirmation filter -->
-      <div class="lang-filter-bar">
-        <span data-sk="🗣️ Personál hovorí EN / UA / SK" data-ua="🗣️ Персонал говорить EN / UA / SK" data-en="🗣️ Staff speaks EN / UA / SK">🗣️ Personál hovorí EN / UA / SK</span>
-        <input type="checkbox" id="langFilterCheck" onchange="applyAllFilters()" style="width:18px; height:18px; accent-color:var(--primary);">
+      <!-- SPECIFIC STAFF LANGUAGE CHIPS -->
+      <span class="filter-section-label" data-sk="🗣️ Jazyk personálu v podniku:" data-ua="🗣️ Мова персоналу в закладі:" data-en="🗣️ Staff language at venue:">🗣️ Jazyk personálu v podniku:</span>
+      <div class="filters">
+        <div class="chip lang-chip active" onclick="setLangFilter('all', this)" data-sk="Všetky jazyky" data-ua="Всі мови" data-en="All languages">Všetky jazyky</div>
+        <div class="chip lang-chip" onclick="setLangFilter('sk', this)">🇸🇰 SK</div>
+        <div class="chip lang-chip" onclick="setLangFilter('ua', this)">🇺🇦 UA</div>
+        <div class="chip lang-chip" onclick="setLangFilter('en', this)">🇬🇧 EN</div>
       </div>
 
-      <!-- Budget & Category Chips -->
+      <!-- BUDGET & CATEGORY CHIPS -->
+      <span class="filter-section-label" data-sk="🏷️ Kategória & Rozpočet:" data-ua="🏷️ Категорія та Бюджет:" data-en="🏷️ Category & Budget:">🏷️ Kategória & Rozpočet:</span>
       <div class="filters">
         <div class="chip active" onclick="setCatFilter('all', this)" data-sk="Všetko" data-ua="Всі" data-en="All">Všetko</div>
         <div class="chip" onclick="setCatFilter('budget', this)" data-sk="💶 Obed do 8 €" data-ua="💶 Обід до 8 €" data-en="💶 Lunch under €8">💶 Obed do 8 €</div>
@@ -331,19 +364,19 @@
 
       <div id="places-list">
         <!-- Place 1 -->
-        <div class="card place-card" data-cat="budget" data-lang="true">
-          <div class="verified-badge">✅ Overené študentmi • SK / UA / EN</div>
+        <div class="card place-card" data-cat="budget" data-langs="sk,ua,en">
+          <div class="verified-badge">✅ Overené • 🇸🇰 SK / 🇺🇦 UA / 🇬🇧 EN</div>
           <div class="card-top">
             <div class="card-title">Bistro Letná (pri TUKE)</div>
             <span class="tag tag-green">Menu 5.20 €</span>
           </div>
           <div class="card-desc" data-sk="Výdatné denné menu do 8 €, rýchla obsluha medzi prednáškami. Zľava -15% s Krok Pass." data-ua="Ситне денне меню до 8 €, швидке обслуговування між парами. Знижка -15% з Krok Pass." data-en="Hearty daily menu under €8, fast service between lectures. -15% with Krok Pass.">Výdatné denné menu do 8 €, rýchla obsluha medzi prednáškami. Zľava -15% s Krok Pass.</div>
-          <div class="card-meta"><span>📍 Letná 9 • Otvorené do 18:00</span><span style="color:var(--primary); cursor:pointer;" onclick="switchTab('pass', document.querySelectorAll('.nav-item')[1])">Zľava →</span></div>
+          <div class="card-meta"><span>📍 Letná 9 • Do 18:00</span><span style="color:var(--primary); cursor:pointer;" onclick="switchTab('pass', document.querySelectorAll('.nav-item')[2])">Zľava →</span></div>
         </div>
 
         <!-- Place 2 (Museum + Cafe Combo) -->
-        <div class="card place-card" data-cat="museum" data-lang="true">
-          <div class="verified-badge">🏛️ Partner Múzeum + Káva • EN / UA / SK</div>
+        <div class="card place-card" data-cat="museum" data-langs="sk,ua,en">
+          <div class="verified-badge">🏛️ Múzeum + Káva • 🇸🇰 SK / 🇺🇦 UA / 🇬🇧 EN</div>
           <div class="card-top">
             <div class="card-title">Východoslovenské múzeum</div>
             <span class="tag tag-blue">Kultúra + Bonus</span>
@@ -353,44 +386,105 @@
         </div>
 
         <!-- Place 3 -->
-        <div class="card place-card" data-cat="coffee" data-lang="true">
-          <div class="verified-badge">✅ Friendly Language • EN / SK</div>
+        <div class="card place-card" data-cat="coffee" data-langs="sk,en">
+          <div class="verified-badge">✅ Friendly Language • 🇸🇰 SK / 🇬🇧 EN</div>
           <div class="card-top">
             <div class="card-title">Coffee Lab Košice</div>
             <span class="tag tag-orange">Happy Hour -20%</span>
           </div>
           <div class="card-desc" data-sk="Výberová káva, rýchla Wi-Fi a zásuvky na prácu s notebookom. Akcia -20% každý deň 14:00–17:00." data-ua="Спешелті кава, швидкий Wi-Fi та розетки для роботи з ноутбуком. Акція -20% щодня 14:00–17:00." data-en="Specialty coffee, fast Wi-Fi & power outlets for laptop work. -20% daily 14:00–17:00.">Výberová káva, rýchla Wi-Fi a zásuvky na prácu s notebookom. Akcia -20% každý deň 14:00–17:00.</div>
-          <div class="card-meta"><span>📍 Hlavná 68 • Do 20:00</span><span style="color:var(--primary); cursor:pointer;" onclick="switchTab('pass', document.querySelectorAll('.nav-item')[1])">Aktivovať →</span></div>
+          <div class="card-meta"><span>📍 Hlavná 68 • Do 20:00</span><span style="color:var(--primary); cursor:pointer;" onclick="switchTab('pass', document.querySelectorAll('.nav-item')[2])">Aktivovať →</span></div>
         </div>
 
         <!-- Place 4 -->
-        <div class="card place-card" data-cat="budget" data-lang="false">
+        <div class="card place-card" data-cat="budget" data-langs="sk">
           <div class="card-top">
             <div class="card-title">Jedáleň Sabinovská</div>
             <span class="tag tag-green">Obed 4.80 €</span>
           </div>
-          <div class="card-desc" data-sk="Klasická domáca kuchyňa za najnižšiu cenu v okolí. Menu iba v slovenčine." data-ua="Класична домашня кухня за найнижчою ціною поруч. Меню тільки словацькою." data-en="Classic home cooking at the lowest price nearby. Slovak-only menu.">Klasická domáca kuchyňa za najnižšiu cenu v okolí. Menu iba v slovenčine.</div>
+          <div class="card-desc" data-sk="Klasická domáca kuchyňa za najnižšiu cenu v okolí. Obsluha iba po slovensky." data-ua="Класична домашня кухня за найнижчою ціною поруч. Персонал говорить тільки словацькою." data-en="Classic home cooking at the lowest price nearby. Slovak-speaking staff only.">Klasická domáca kuchyňa za najnižšiu cenu v okolí. Obsluha iba po slovensky.</div>
           <div class="card-meta"><span>📍 Sabinovská 12 • 11:00–14:30</span><span>🇸🇰 Len SK</span></div>
         </div>
       </div>
     </section>
 
-    <!-- TAB 2: KROK PASS (FREE DEALS + MUSEUM COMBO) -->
+    <!-- TAB 2: ZOZNAMY (CURATED LISTS LIKE TASTETOWN) -->
+    <section id="tab-lists" class="tab-content">
+      <h2 data-sk="Zoznamy & Výbery" data-ua="Добірки та Списки" data-en="Curated Lists">Zoznamy & Výbery</h2>
+      <p class="subtitle" data-sk="Overené tipy od redakcie a študentov v Košiciach. Ulož si svoje obľúbené." data-ua="Перевірені добірки від редакції та студентів у Кошице. Зберігай улюблені." data-en="Verified picks by KrokApp editors & students in Košice. Save your favorites.">Overené tipy od redakcie a študentov v Košiciach. Ulož si svoje obľúbené.</p>
+
+      <div class="segmented-control">
+        <button class="seg-btn active" id="seg-discover" onclick="switchListMode('discover')" data-sk="Objavovať" data-ua="Огляд" data-en="Discover">Objavovať</button>
+        <button class="seg-btn" id="seg-saved" onclick="switchListMode('saved')" data-sk="Moje uložené" data-ua="Збережені" data-en="Saved Lists">Moje uložené</button>
+      </div>
+
+      <div id="curated-lists-container">
+        <!-- List 1 -->
+        <div class="list-card" data-list-id="lunch" onclick="openListDetail('lunch')">
+          <div class="list-rank">1</div>
+          <div class="list-thumb">🍲</div>
+          <div class="list-info">
+            <div class="list-title" data-sk="Kam na obed do 8 € pri TUKE" data-ua="Де пообідати до 8 € біля TUKE" data-en="Lunch under €8 near TUKE">Kam na obed do 8 € pri TUKE</div>
+            <div class="list-author">KrokApp Redakcia <span class="verified-tick">✔</span> • 🔖 <span id="save-count-lunch">42</span></div>
+          </div>
+          <button class="bookmark-btn" id="bm-lunch" onclick="event.stopPropagation(); toggleBookmark('lunch')">🔖</button>
+        </div>
+
+        <!-- List 2 -->
+        <div class="list-card" data-list-id="museum" onclick="openListDetail('museum')">
+          <div class="list-rank">2</div>
+          <div class="list-thumb">🏛️</div>
+          <div class="list-info">
+            <div class="list-title" data-sk="Trasa: Múzeum + Káva so zľavou" data-ua="Маршрут: Музей + Кава зі знижкою" data-en="Route: Museum + Discounted Coffee">Trasa: Múzeum + Káva so zľavou</div>
+            <div class="list-author">KrokApp × Múzeá KE <span class="verified-tick">✔</span> • 🔖 <span id="save-count-museum">31</span></div>
+          </div>
+          <button class="bookmark-btn" id="bm-museum" onclick="event.stopPropagation(); toggleBookmark('museum')">🔖</button>
+        </div>
+
+        <!-- List 3 -->
+        <div class="list-card" data-list-id="coffee" onclick="openListDetail('coffee')">
+          <div class="list-rank">3</div>
+          <div class="list-thumb">💻</div>
+          <div class="list-info">
+            <div class="list-title" data-sk="Kaviarne na učenie & Wi-Fi (EN/UA)" data-ua="Кав'ярні для навчання та Wi-Fi (EN/UA)" data-en="Study Cafes & Wi-Fi (EN/UA)">Kaviarne na učenie & Wi-Fi (EN/UA)</div>
+            <div class="list-author">@olena_tuke <span class="verified-tick">✔</span> • 🔖 <span id="save-count-coffee">27</span></div>
+          </div>
+          <button class="bookmark-btn" id="bm-coffee" onclick="event.stopPropagation(); toggleBookmark('coffee')">🔖</button>
+        </div>
+
+        <!-- List 4 -->
+        <div class="list-card" data-list-id="date" onclick="openListDetail('date')">
+          <div class="list-rank">4</div>
+          <div class="list-thumb">🍕</div>
+          <div class="list-info">
+            <div class="list-title" data-sk="Študentský večer & Pizza v centre" data-ua="Студентський вечір та Піца в центрі" data-en="Student Evening & Pizza Downtown">Študentský večer & Pizza v centre</div>
+            <div class="list-author">@marek_kosice <span class="verified-tick">✔</span> • 🔖 <span id="save-count-date">19</span></div>
+          </div>
+          <button class="bookmark-btn" id="bm-date" onclick="event.stopPropagation(); toggleBookmark('date')">🔖</button>
+        </div>
+      </div>
+
+      <div id="empty-saved-msg" class="card" style="display:none; text-align:center;">
+        <div class="card-title" style="margin-bottom:4px;" data-sk="Zatiaľ nemáš uložené zoznamy" data-ua="Поки немає збережених добірок" data-en="No saved lists yet">Zatiaľ nemáš uložené zoznamy</div>
+        <div class="card-desc" style="margin-bottom:0;" data-sk="Klikni na ikonu 🔖 pri ľubovoľnom výbere v záložke Objavovať." data-ua="Натисни на іконку 🔖 біля будь-якої добірки у вкладці Огляд." data-en="Tap the 🔖 icon next to any list in Discover.">Klikni na ikonu 🔖 pri ľubovoľnom výbere v záložke Objavovať.</div>
+      </div>
+    </section>
+
+    <!-- TAB 3: KROK PASS -->
     <section id="tab-pass" class="tab-content">
       <h2 data-sk="Krok Pass: 100% Zadarmo" data-ua="Krok Pass: 100% Безкоштовно" data-en="Krok Pass: 100% Free">Krok Pass: 100% Zadarmo</h2>
       <p class="subtitle" data-sk="Žiadne predplatné. Ukáž aktívny kupón pri pokladni a ušetri." data-ua="Жодних підписок. Покажи активний купон на касі та заощаджуй." data-en="No subscription. Show live deal at checkout and save.">Žiadne predplatné. Ukáž aktívny kupón pri pokladni a ušetri.</p>
 
-      <!-- Museum + Cafe Combo Highlight -->
       <div class="combo-banner">
         <div style="font-size:11px; font-weight:800; opacity:0.85; text-transform:uppercase;">🏛️ + ☕ Špeciálna spolupráca</div>
         <div style="font-size:15px; font-weight:800; margin:4px 0;" data-sk="Kombo: Východoslovenské múzeum + Káva" data-ua="Комбо: Східнословацький музей + Кава" data-en="Combo: East Slovak Museum + Coffee">Kombo: Východoslovenské múzeum + Káva</div>
-        <div style="font-size:12px; opacity:0.92; line-height:1.35;" data-sk="Po návšteve múzea získavaš -20% v Coffee Lab (2 minúty pešo). Podporujeme kultúru aj lokálne kaviarne." data-ua="Після візиту в музей отримуєш -20% у Coffee Lab (2 хвилини пішки). Підтримуємо культуру та локальні кав'ярні." data-en="After visiting the museum, get -20% at Coffee Lab (2 min walk). Supporting culture & local cafes.">Po návšteve múzea získavaš -20% v Coffee Lab (2 minúty pešo). Podporujeme kultúru aj lokálne kaviarne.</div>
+        <div style="font-size:12px; opacity:0.92; line-height:1.35;" data-sk="Po návšteve múzea získavaš -20% v Coffee Lab (2 minúty pešo)." data-ua="Після візиту в музей отримуєш -20% у Coffee Lab (2 хвилини пішки)." data-en="After visiting the museum, get -20% at Coffee Lab (2 min walk).">Po návšteve múzea získavaš -20% v Coffee Lab (2 minúty pešo).</div>
       </div>
 
       <div class="qr-box">
         <div style="display:flex; justify-content:space-between; align-items:center;">
           <span style="font-size:11px; background:rgba(255,140,0,0.25); color:#FFB74D; padding:3px 8px; border-radius:8px; font-weight:700;">FREE PASS • 0 €</span>
-          <span style="font-size:12px; color:#FFB74D; font-weight:700;">⭐ <span id="bonusPoints">0</span> pts</span>
+          <span style="font-size:12px; color:#FFB74D; font-weight:700;">⭐ <span id="bonusPoints">0</span> pts • ✅ <span id="usedDealsCount">0</span>x</span>
         </div>
         <div style="font-size:16px; font-weight:800; margin-top:8px; text-align:left;" id="passUserName">Hosť (Len náhľad)</div>
         
@@ -425,16 +519,15 @@
       </div>
     </section>
 
-    <!-- TAB 3: CHECKLISTY & TRASY -->
+    <!-- TAB 4: CHECKLISTY & TRASY -->
     <section id="tab-guides" class="tab-content">
-      <h2 id="guidesTitle" data-sk="Štart v Košiciach: Krok za krokom" data-ua="Старт у Кошице: Крок за кроком" data-en="Start in Košice: Step by Step">Štart v Košiciach: Krok za krokom</h2>
-      <p class="subtitle" id="guidesSub" data-sk="Praktické zoznamy pre prvé dni na univerzite a v meste." data-ua="Практичні чек-листи для перших днів в університеті та місті." data-en="Practical checklists for your first days at university & in the city.">Praktické zoznamy pre prvé dni na univerzite a v meste.</p>
+      <h2 data-sk="Štart v Košiciach: Krok za krokom" data-ua="Старт у Кошице: Крок за кроком" data-en="Start in Košice: Step by Step">Štart v Košiciach: Krok za krokom</h2>
+      <p class="subtitle" data-sk="Praktické zoznamy pre prvé dni na univerzite a v meste." data-ua="Практичні чек-листи для перших днів в університеті та місті." data-en="Practical checklists for your first days at university & in the city.">Praktické zoznamy pre prvé dni na univerzite a v meste.</p>
 
       <div class="disclaimer" data-sk="ℹ️ Informačný sprievodca: Obsah slúži na orientáciu v meste a nenahrádza právne poradenstvo." data-ua="ℹ️ Інформаційний довідник: Матеріали мають ознайомчий характер і не є юридичною консультацією." data-en="ℹ️ Informational guide: Content is for city orientation and does not constitute legal advice.">
         ℹ️ Informačný sprievodca: Obsah slúži na orientáciu v meste a nenahrádza právne poradenstvo.
       </div>
 
-      <!-- Student Checklist 1 -->
       <div class="card guide-card open" onclick="toggleGuide(this)">
         <div class="card-top">
           <div class="card-title" data-sk="🚀 Prvých 7 dní: MHD, Banka & SIM" data-ua="🚀 Перші 7 днів: Транспорт, Банк і SIM" data-en="🚀 First 7 Days: Transit, Bank & SIM">🚀 Prvých 7 dní: MHD, Banka & SIM</div>
@@ -448,21 +541,19 @@
         </div>
       </div>
 
-      <!-- Tourist / Weekend Route -->
       <div class="card guide-card" onclick="toggleGuide(this)">
         <div class="card-top">
           <div class="card-title" data-sk="🏛️ Trasa: Historické centrum za 3 hodiny" data-ua="🏛️ Маршрут: Історичний центр за 3 години" data-en="🏛️ Route: Historic Center in 3 Hours">🏛️ Trasa: Historické centrum za 3 hodiny</div>
           <span class="tag tag-blue">Trasa + Obed</span>
         </div>
-        <div class="card-desc" data-sk="Dóm sv. Alžbety → Spievajúca fontána → Východoslovenské múzeum → Káva v Coffee Lab." data-ua="Собор св. Єлизавети → Співаючий фонтан → Східнословацький музей → Кава в Coffee Lab." data-en="St. Elisabeth Cathedral → Singing Fountain → East Slovak Museum → Coffee Lab.">Dóm sv. Alžbety → Spievajúca fontána → Východoslovenské múzeum → Káva v Coffee Lab.</div>
+        <div class="card-desc" data-sk="Dóm sv. Alžbety → Východoslovenské múzeum → Káva v Coffee Lab." data-ua="Собор св. Єлизавети → Східнословацький музей → Кава в Coffee Lab." data-en="St. Elisabeth Cathedral → East Slovak Museum → Coffee Lab.">Dóm sv. Alžbety → Východoslovenské múzeum → Káva v Coffee Lab.</div>
         <div class="guide-steps" onclick="event.stopPropagation()">
-          <label class="step-item"><input type="checkbox" onchange="checkStep(this)"><span data-sk="10:00 — Prehliadka Dómu sv. Alžbety a výstup na severnú vežu." data-ua="10:00 — Огляд Собору св. Єлизавети та підйом на північну вежу." data-en="10:00 — Visit St. Elisabeth Cathedral & climb the North Tower.">10:00 — Prehliadka Dómu sv. Alžbety a výstup na severnú vežu.</span></label>
+          <label class="step-item"><input type="checkbox" onchange="checkStep(this)"><span data-sk="10:00 — Prehliadka Dómu sv. Alžbety." data-ua="10:00 — Огляд Собору св. Єлизавети." data-en="10:00 — Visit St. Elisabeth Cathedral.">10:00 — Prehliadka Dómu sv. Alžbety.</span></label>
           <label class="step-item"><input type="checkbox" onchange="checkStep(this)"><span data-sk="11:30 — Východoslovenské múzeum (naskenuj KrokApp QR pri vstupe)." data-ua="11:30 — Східнословацький музей (скануй KrokApp QR на вході)." data-en="11:30 — East Slovak Museum (scan KrokApp QR at entry).">11:30 — Východoslovenské múzeum (naskenuj KrokApp QR pri vstupe).</span></label>
           <label class="step-item"><input type="checkbox" onchange="checkStep(this)"><span data-sk="13:00 — Obed a káva s -20% zľavou cez Krok Pass." data-ua="13:00 — Обід та кава зі знижкою -20% через Krok Pass." data-en="13:00 — Lunch & coffee with -20% via Krok Pass.">13:00 — Obed a káva s -20% zľavou cez Krok Pass.</span></label>
         </div>
       </div>
 
-      <!-- Health Guide -->
       <div class="card guide-card" onclick="toggleGuide(this)">
         <div class="card-top">
           <div class="card-title" data-sk="🏥 Lekár a zdravotné poistenie" data-ua="🏥 Лікар та медичне страхування" data-en="🏥 Doctor & Health Insurance">🏥 Lekár a zdravotné poistenie</div>
@@ -471,12 +562,11 @@
         <div class="card-desc" data-sk="Ako postupovať pri návšteve lekára so študentským poistením." data-ua="Як діяти при візиті до лікаря зі студентською страховкою." data-en="How to visit a doctor with student health insurance.">Ako postupovať pri návšteve lekára so študentským poistením.</div>
         <div class="guide-steps" onclick="event.stopPropagation()">
           <label class="step-item"><input type="checkbox" onchange="checkStep(this)"><span data-sk="Kontaktovať asistenčnú linku poisťovne pred ošetrením." data-ua="Зв'язатися з асистансом страхової перед візитом." data-en="Contact insurance assistance before the visit.">Kontaktovať asistenčnú linku poisťovne pred ošetrením.</span></label>
-          <label class="step-item"><input type="checkbox" onchange="checkStep(this)"><span data-sk="Vybrať ambulanciu s označením EN / UA / SK v sekcii Miesta." data-ua="Обрати клініку з позначкою EN / UA / SK у розділі Місця." data-en="Pick a clinic tagged EN / UA / SK in Places.">Vybrať ambulanciu s označením EN / UA / SK v sekcii Miesta.</span></label>
         </div>
       </div>
     </section>
 
-    <!-- TAB 4: PROFIL -->
+    <!-- TAB 5: PROFIL -->
     <section id="tab-profile" class="tab-content">
       <h2 data-sk="Môj profil" data-ua="Мій профіль" data-en="My Profile">Môj profil</h2>
       
@@ -531,7 +621,7 @@
       </div>
     </section>
 
-    <!-- TAB 5: NASTAVENIA -->
+    <!-- TAB 6: NASTAVENIA -->
     <section id="tab-settings" class="tab-content">
       <h2 data-sk="Nastavenia" data-ua="Налаштування" data-en="Settings">Nastavenia</h2>
       <p class="subtitle" data-sk="Jazyk a vzhľad aplikácie." data-ua="Мова та вигляд додатку." data-en="App language and appearance.">Jazyk a vzhľad aplikácie.</p>
@@ -554,10 +644,13 @@
     </section>
   </main>
 
-  <!-- CLEAN 4-TAB BOTTOM NAV -->
+  <!-- 5-TAB BOTTOM NAV -->
   <nav>
     <button class="nav-item active" onclick="switchTab('places', this)">
       <span class="nav-icon">📍</span><span data-sk="Miesta" data-ua="Місця" data-en="Places">Miesta</span>
+    </button>
+    <button class="nav-item" onclick="switchTab('lists', this)">
+      <span class="nav-icon">🔖</span><span data-sk="Zoznamy" data-ua="Добірки" data-en="Lists">Zoznamy</span>
     </button>
     <button class="nav-item" onclick="switchTab('pass', this)">
       <span class="nav-icon">🎟️</span><span>Krok Pass</span>
@@ -569,6 +662,17 @@
       <span class="nav-icon">👤</span><span data-sk="Profil" data-ua="Профіль" data-en="Profile">Profil</span>
     </button>
   </nav>
+
+  <!-- MODAL: CURATED LIST DETAILS -->
+  <div class="modal-overlay" id="listDetailModal" onclick="closeModal('listDetailModal')">
+    <div class="modal-sheet" onclick="event.stopPropagation()">
+      <h2 id="listModalTitle" style="margin-bottom:4px;">Kam na obed do 8 € pri TUKE</h2>
+      <p id="listModalAuthor" class="subtitle" style="margin-bottom:12px;">KrokApp Redakcia ✔</p>
+      <div id="listModalPlaces"></div>
+      <button class="btn-primary" onclick="closeModal('listDetailModal'); switchTab('pass', document.querySelectorAll('.nav-item')[2])" data-sk="🎟️ Otvoriť zľavy v Krok Pass" data-ua="🎟️ Відкрити знижки у Krok Pass" data-en="🎟️ Open Deals in Krok Pass">🎟️ Otvoriť zľavy v Krok Pass</button>
+      <button class="btn-secondary" onclick="closeModal('listDetailModal')" data-sk="Zavrieť" data-ua="Закрити" data-en="Close">Zavrieť</button>
+    </div>
+  </div>
 
   <!-- MODAL: LIVE DEAL REDEMPTION -->
   <div class="modal-overlay" id="dealModal" onclick="closeModal('dealModal')">
@@ -591,9 +695,48 @@
 <script>
   let currentLang = 'sk';
   let currentCat = 'all';
+  let currentStaffLang = 'all';
+  let listMode = 'discover';
   let isGuest = false;
   let dealInterval = null;
   let user = JSON.parse(localStorage.getItem('krok_user')) || null;
+  let savedLists = JSON.parse(localStorage.getItem('krok_saved_lists')) || ['lunch'];
+
+  const listDetailsData = {
+    lunch: {
+      title: '🍲 Kam na obed do 8 € pri TUKE',
+      author: 'KrokApp Redakcia ✔ • 3 overené podniky',
+      items: [
+        { name: 'Bistro Letná', meta: 'Menu 5.20 € • 🇸🇰/🇺🇦/🇬🇧 • Krok Pass -15%' },
+        { name: 'Jedáleň Sabinovská', meta: 'Obed 4.80 € • Klasická domáca kuchyňa' },
+        { name: 'Pho & Noodle Watsonova', meta: 'Polievka + hlavné jedlo 6.90 € • 🇬🇧/🇺🇦' }
+      ]
+    },
+    museum: {
+      title: '🏛️ Trasa: Múzeum + Káva so zľavou',
+      author: 'KrokApp × Múzeá KE ✔ • Kultúrny okruh',
+      items: [
+        { name: '1. Východoslovenské múzeum', meta: 'QR sprievodca v EN/UA/SK pri vstupe' },
+        { name: '2. Coffee Lab Košice (2 min pešo)', meta: 'Zľava -20% s lístkom z múzea' }
+      ]
+    },
+    coffee: {
+      title: '💻 Kaviarne na učenie & Wi-Fi',
+      author: 'Autor: @olena_tuke ✔ • Testované študentmi',
+      items: [
+        { name: 'Coffee Lab Košice', meta: 'Zásuvky pri každom stole • Happy Hour -20%' },
+        { name: 'Knižnica & Study Café Hlavná', meta: 'Tichá zóna • Personál hovorí EN / UA' }
+      ]
+    },
+    date: {
+      title: '🍕 Študentský večer & Pizza v centre',
+      author: 'Autor: @marek_kosice ✔ • Top ceny večer',
+      items: [
+        { name: 'Pizzeria Dominikánske', meta: 'Študentská pizza od 6.50 € • 🇬🇧 EN' },
+        { name: 'Urban Gelato & Káva', meta: '1+1 kopček zmrzliny v Krok Pass' }
+      ]
+    }
+  };
 
   function initApp() {
     if (user) {
@@ -601,11 +744,10 @@
       document.getElementById('authScreen').classList.add('hidden');
       syncUserUI();
     }
+    renderBookmarks();
   }
 
-  function openAuthScreen() {
-    document.getElementById('authScreen').classList.remove('hidden');
-  }
+  function openAuthScreen() { document.getElementById('authScreen').classList.remove('hidden'); }
 
   function enterGuestMode() {
     isGuest = true;
@@ -617,7 +759,7 @@
 
   function requireAuth(callback) {
     if (!user || isGuest) {
-      showToast('🔒 Pre aktiváciu zľavy sa najprv zaregistruj!');
+      showToast('🔒 Pre túto akciu sa najprv zaregistruj!');
       openAuthScreen();
       return;
     }
@@ -633,7 +775,7 @@
     if (!gdpr) return showToast('⚠️ Potvrď súhlas GDPR!');
 
     isGuest = false;
-    user = { name, surname, city, org: '', phoneCode: '+421', phoneNum: '', points: 150 };
+    user = { name, surname, city, org: '', phoneCode: '+421', phoneNum: '', points: 150, usedDeals: 0 };
     localStorage.setItem('krok_user', JSON.stringify(user));
     document.getElementById('authScreen').classList.add('hidden');
     syncUserUI();
@@ -644,7 +786,7 @@
     isGuest = false;
     user = {
       name: 'Demo', surname: 'Študent', city: 'Košice',
-      org: 'TUKE', phoneCode: '+421', phoneNum: '952500370', points: 250
+      org: 'TUKE', phoneCode: '+421', phoneNum: '952500370', points: 250, usedDeals: 4
     };
     localStorage.setItem('krok_user', JSON.stringify(user));
     document.getElementById('authScreen').classList.add('hidden');
@@ -671,6 +813,7 @@
       document.getElementById('headerCity').textContent = 'Košice';
       document.getElementById('passUserName').textContent = 'Hosť (Len náhľad)';
       document.getElementById('bonusPoints').textContent = '0';
+      document.getElementById('usedDealsCount').textContent = '0';
       return;
     }
 
@@ -681,6 +824,7 @@
     document.getElementById('headerCity').textContent = user.city;
     document.getElementById('passUserName').textContent = `${user.name} ${user.surname}`;
     document.getElementById('bonusPoints').textContent = user.points;
+    document.getElementById('usedDealsCount').textContent = user.usedDeals || 0;
     document.getElementById('profAvatar').textContent = (user.name[0] + user.surname[0]).toUpperCase();
     document.getElementById('profFullName').textContent = `${user.name} ${user.surname}`;
     document.getElementById('profCityBadge').textContent = `📍 ${user.city} • ⭐ ${user.points} bodov`;
@@ -711,30 +855,89 @@
     document.querySelectorAll('.role-btn').forEach(b => b.classList.remove('active'));
     document.getElementById('role-' + mode).classList.add('active');
     if (mode === 'tourist') {
-      setCatFilter('museum', document.querySelectorAll('.chip')[3]);
+      setCatFilter('museum', document.querySelectorAll('#tab-places .filters')[1].children[3]);
       showToast('🧳 Režim: Návštevník mesta & Múzeá');
     } else {
-      setCatFilter('all', document.querySelectorAll('.chip')[0]);
+      setCatFilter('all', document.querySelectorAll('#tab-places .filters')[1].children[0]);
       showToast('🎓 Režim: Študent / Expat');
     }
   }
 
+  function setLangFilter(lang, chip) {
+    currentStaffLang = lang;
+    document.querySelectorAll('.lang-chip').forEach(c => c.classList.remove('active'));
+    chip.classList.add('active');
+    applyAllFilters();
+  }
+
   function setCatFilter(cat, chip) {
     currentCat = cat;
-    document.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
+    document.querySelectorAll('#tab-places .filters')[1].querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
     if (chip) chip.classList.add('active');
     applyAllFilters();
   }
 
   function applyAllFilters() {
     const q = document.getElementById('placeSearch').value.toLowerCase();
-    const onlyLang = document.getElementById('langFilterCheck').checked;
     document.querySelectorAll('.place-card').forEach(card => {
       const matchCat = (currentCat === 'all' || card.dataset.cat === currentCat);
-      const matchLang = (!onlyLang || card.dataset.lang === 'true');
+      const langs = (card.dataset.langs || '').split(',');
+      const matchLang = (currentStaffLang === 'all' || langs.includes(currentStaffLang));
       const matchText = card.textContent.toLowerCase().includes(q);
       card.style.display = (matchCat && matchLang && matchText) ? 'block' : 'none';
     });
+  }
+
+  /* ZOZNAMY LOGIC */
+  function switchListMode(mode) {
+    listMode = mode;
+    document.getElementById('seg-discover').classList.toggle('active', mode === 'discover');
+    document.getElementById('seg-saved').classList.toggle('active', mode === 'saved');
+    renderBookmarks();
+  }
+
+  function toggleBookmark(id) {
+    if (savedLists.includes(id)) {
+      savedLists = savedLists.filter(item => item !== id);
+      showToast('Odstránené z uložených');
+    } else {
+      savedLists.push(id);
+      showToast('🔖 Zoznam uložený!');
+    }
+    localStorage.setItem('krok_saved_lists', JSON.stringify(savedLists));
+    renderBookmarks();
+  }
+
+  function renderBookmarks() {
+    let visibleCount = 0;
+    document.querySelectorAll('.list-card').forEach(card => {
+      const id = card.dataset.listId;
+      const isSaved = savedLists.includes(id);
+      const btn = document.getElementById('bm-' + id);
+      if (btn) btn.classList.toggle('saved', isSaved);
+
+      if (listMode === 'saved' && !isSaved) {
+        card.style.display = 'none';
+      } else {
+        card.style.display = 'flex';
+        visibleCount++;
+      }
+    });
+    document.getElementById('empty-saved-msg').style.display = (listMode === 'saved' && visibleCount === 0) ? 'block' : 'none';
+  }
+
+  function openListDetail(id) {
+    const info = listDetailsData[id];
+    if (!info) return;
+    document.getElementById('listModalTitle').textContent = info.title;
+    document.getElementById('listModalAuthor').textContent = info.author;
+    document.getElementById('listModalPlaces').innerHTML = info.items.map(item => `
+      <div class="card" style="padding:11px; margin-bottom:8px;">
+        <div class="card-title" style="font-size:13.5px;">${item.name}</div>
+        <div class="card-desc" style="margin-bottom:0; font-size:12px;">${item.meta}</div>
+      </div>
+    `).join('');
+    openModal('listDetailModal');
   }
 
   function calcSavings(val) {
@@ -772,6 +975,7 @@
     closeModal('dealModal');
     if (user) {
       user.points += 15;
+      user.usedDeals = (user.usedDeals || 0) + 1;
       localStorage.setItem('krok_user', JSON.stringify(user));
       syncUserUI();
     }
