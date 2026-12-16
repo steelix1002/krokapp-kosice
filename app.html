@@ -40,25 +40,20 @@
   }
   @media (min-width: 450px) { .phone { border-radius: 38px; border: 8px solid #1E2229; height: 830px; } }
 
-  /* AUTH SCREEN */
-  .auth-screen {
-    position: absolute; inset: 0; background: var(--bg); z-index: 100;
-    padding: 24px 20px; overflow-y: auto; display: flex; flex-direction: column; justify-content: center;
-  }
-  .auth-screen.hidden { display: none; }
-  .auth-logo { font-size: 30px; font-weight: 900; text-align: center; margin-bottom: 6px; }
-  .auth-logo span { color: var(--primary); }
-
   /* Header */
   header {
-    background: var(--card); padding: 14px 16px 10px; border-bottom: 1px solid var(--border);
+    background: var(--card); padding: 13px 16px 10px; border-bottom: 1px solid var(--border);
     display: flex; justify-content: space-between; align-items: center; z-index: 20;
   }
   .logo { font-size: 20px; font-weight: 800; color: var(--text); letter-spacing: -0.5px; text-decoration: none; }
   .logo span { color: var(--primary); }
   .city-badge { font-size: 11px; background: rgba(255,140,0,0.15); color: var(--primary); padding: 3px 9px; border-radius: 20px; font-weight: 700; margin-left: 6px; }
   
-  .header-actions { display: flex; align-items: center; gap: 8px; }
+  .header-actions { display: flex; align-items: center; gap: 7px; }
+  .login-pill {
+    background: rgba(255,140,0,0.14); color: var(--primary); border: 1px solid rgba(255,140,0,0.35);
+    padding: 6px 11px; border-radius: 10px; font-size: 11.5px; font-weight: 700; cursor: pointer;
+  }
   .icon-btn {
     background: var(--input-bg); border: 1px solid var(--border); width: 34px; height: 34px;
     border-radius: 10px; display: flex; align-items: center; justify-content: center;
@@ -67,11 +62,11 @@
 
   /* Role Switcher */
   .role-bar {
-    background: var(--card); padding: 8px 16px; border-bottom: 1px solid var(--border);
+    background: var(--card); padding: 7px 16px; border-bottom: 1px solid var(--border);
     display: flex; gap: 8px;
   }
   .role-btn {
-    flex: 1; padding: 7px 10px; border-radius: 10px; border: 1px solid var(--border);
+    flex: 1; padding: 6px 10px; border-radius: 10px; border: 1px solid var(--border);
     background: var(--input-bg); color: var(--muted); font-size: 12px; font-weight: 700;
     cursor: pointer; transition: 0.2s;
   }
@@ -79,29 +74,29 @@
     background: rgba(255,140,0,0.14); border-color: var(--primary); color: var(--primary);
   }
 
-  /* Guest Banner */
-  .guest-bar {
-    background: rgba(255,140,0,0.12); border-bottom: 1px solid rgba(255,140,0,0.3);
-    padding: 6px 14px; font-size: 11.5px; display: none; justify-content: space-between; align-items: center;
-  }
-  .guest-bar.visible { display: flex; }
-  .guest-bar button {
-    background: var(--primary); color: #FFF; border: none; padding: 4px 10px;
-    border-radius: 8px; font-size: 11px; font-weight: 700; cursor: pointer;
-  }
-
   /* Main Content */
-  main { flex: 1; overflow-y: auto; padding: 14px 16px 86px; }
+  main { flex: 1; overflow-y: auto; padding: 12px 16px 86px; }
   .tab-content { display: none; animation: fadeIn 0.2s ease; }
   .tab-content.active { display: block; }
   @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
 
   h2 { font-size: 18px; margin-bottom: 4px; color: var(--text); }
-  .subtitle { font-size: 12.5px; color: var(--muted); margin-bottom: 12px; line-height: 1.4; }
+  .subtitle { font-size: 12.5px; color: var(--muted); margin-bottom: 10px; line-height: 1.4; }
   .field-label { font-size: 11.5px; font-weight: 700; color: var(--muted); margin-bottom: 4px; display: block; }
 
-  /* Inputs & Buttons */
-  .search-box, .input-field, select {
+  /* Compact Search + Language Row */
+  .search-lang-row { display: flex; gap: 8px; margin-bottom: 9px; }
+  .search-box {
+    flex: 1; padding: 9px 12px; border-radius: 12px; border: 1px solid var(--border);
+    background: var(--card); color: var(--text); font-size: 13px; outline: none; margin-bottom: 0;
+  }
+  .lang-select-pill {
+    width: 112px; flex-shrink: 0; padding: 9px 8px; border-radius: 12px;
+    border: 1.5px solid var(--accent); background: rgba(0,86,179,0.08);
+    color: var(--text); font-size: 12.5px; font-weight: 700; outline: none; margin-bottom: 0; cursor: pointer;
+  }
+
+  .input-field, select.std-select {
     width: 100%; padding: 10px 12px; border-radius: 12px; border: 1px solid var(--border);
     background: var(--input-bg); color: var(--text); font-size: 13px; margin-bottom: 10px; outline: none;
   }
@@ -109,6 +104,7 @@
   .phone-code-select { width: 110px; flex-shrink: 0; margin-bottom: 0; padding: 10px 8px; font-weight: 600; }
   .phone-number-input { flex: 1; margin-bottom: 0; }
 
+  /* Buttons */
   .btn-primary {
     width: 100%; background: var(--primary); color: #FFF; border: none; padding: 11px;
     border-radius: 12px; font-weight: 700; font-size: 13.5px; cursor: pointer; margin-bottom: 8px;
@@ -121,13 +117,8 @@
     width: 100%; background: var(--input-bg); color: var(--text); border: 1px solid var(--border); padding: 10px;
     border-radius: 12px; font-weight: 700; font-size: 13px; cursor: pointer; margin-bottom: 8px;
   }
-  .btn-guest {
-    width: 100%; background: transparent; color: var(--muted); border: 1px dashed var(--border); padding: 10px;
-    border-radius: 12px; font-weight: 600; font-size: 12.5px; cursor: pointer;
-  }
 
   /* Filter Chips */
-  .filter-section-label { font-size: 11px; font-weight: 700; color: var(--muted); margin-bottom: 5px; display: block; }
   .filters { display: flex; gap: 7px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 8px; scrollbar-width: none; }
   .filters::-webkit-scrollbar { display: none; }
   .chip {
@@ -136,7 +127,45 @@
     transition: 0.15s;
   }
   .chip.active { background: var(--primary); color: #FFF; border-color: var(--primary); }
-  .lang-chip.active { background: var(--accent); color: #FFF; border-color: var(--accent); }
+
+  /* Place Cards */
+  .card {
+    background: var(--card); border-radius: 16px; padding: 14px; margin-bottom: 11px;
+    border: 1px solid var(--border); box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+  }
+  .place-status-row {
+    display: flex; justify-content: space-between; align-items: center; gap: 6px;
+    font-size: 11px; font-weight: 700; margin-bottom: 7px; flex-wrap: wrap;
+  }
+  .status-open { color: var(--success); }
+  .lang-pill-mini {
+    background: rgba(0,86,179,0.12); color: var(--accent); padding: 2px 7px; border-radius: 6px; font-weight: 700;
+  }
+  .card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; margin-bottom: 5px; }
+  .card-title { font-weight: 800; font-size: 15px; color: var(--text); line-height: 1.3; }
+  .tag { font-size: 10.5px; font-weight: 700; padding: 3px 8px; border-radius: 8px; white-space: nowrap; }
+  .tag-green { background: rgba(25,135,84,0.15); color: var(--success); }
+  .tag-orange { background: rgba(255,140,0,0.15); color: var(--primary); }
+  .tag-blue { background: rgba(0,86,179,0.15); color: var(--accent); }
+  .card-desc { font-size: 12.8px; color: var(--muted); margin-bottom: 9px; line-height: 1.4; }
+
+  .amenities-row { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 10px; }
+  .amenity-tag {
+    font-size: 10.5px; font-weight: 600; color: var(--muted); background: var(--input-bg);
+    border: 1px solid var(--border); padding: 2px 7px; border-radius: 6px;
+  }
+
+  .card-actions-row { display: flex; gap: 8px; }
+  .btn-map {
+    flex: 1; text-align: center; text-decoration: none; background: var(--input-bg);
+    color: var(--text); border: 1px solid var(--border); padding: 8px 10px;
+    border-radius: 10px; font-size: 12px; font-weight: 700;
+  }
+  .btn-card-deal {
+    flex: 1.4; background: linear-gradient(135deg, #198754 0%, #20c997 100%);
+    color: #FFF; border: none; padding: 8px 10px; border-radius: 10px;
+    font-size: 12px; font-weight: 700; cursor: pointer;
+  }
 
   /* Zoznamy (Curated Lists) */
   .segmented-control {
@@ -151,14 +180,12 @@
 
   .list-card {
     background: var(--card); border-radius: 16px; padding: 12px; margin-bottom: 10px;
-    border: 1px solid var(--border); display: flex; align-items: center; gap: 12px;
-    cursor: pointer; transition: 0.15s;
+    border: 1px solid var(--border); display: flex; align-items: center; gap: 12px; cursor: pointer;
   }
-  .list-card:active { transform: scale(0.99); }
   .list-rank { font-size: 16px; font-weight: 900; color: var(--primary); width: 20px; text-align: center; flex-shrink: 0; }
   .list-thumb {
-    width: 52px; height: 52px; border-radius: 14px; background: rgba(255,140,0,0.12);
-    display: flex; align-items: center; justify-content: center; font-size: 24px; flex-shrink: 0;
+    width: 50px; height: 50px; border-radius: 14px; background: rgba(255,140,0,0.12);
+    display: flex; align-items: center; justify-content: center; font-size: 23px; flex-shrink: 0;
   }
   .list-info { flex: 1; min-width: 0; }
   .list-title { font-weight: 800; font-size: 14px; color: var(--text); margin-bottom: 3px; }
@@ -170,25 +197,6 @@
     font-size: 15px; cursor: pointer; flex-shrink: 0;
   }
   .bookmark-btn.saved { background: rgba(255,140,0,0.18); border-color: var(--primary); }
-
-  /* Cards */
-  .card {
-    background: var(--card); border-radius: 16px; padding: 14px; margin-bottom: 12px;
-    border: 1px solid var(--border); box-shadow: 0 2px 8px rgba(0,0,0,0.03);
-  }
-  .card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; margin-bottom: 6px; }
-  .card-title { font-weight: 700; font-size: 14.5px; color: var(--text); line-height: 1.3; }
-  .tag { font-size: 10.5px; font-weight: 700; padding: 3px 8px; border-radius: 8px; white-space: nowrap; }
-  .tag-green { background: rgba(25,135,84,0.15); color: var(--success); }
-  .tag-orange { background: rgba(255,140,0,0.15); color: var(--primary); }
-  .tag-blue { background: rgba(0,86,179,0.15); color: var(--accent); }
-  .card-desc { font-size: 13px; color: var(--muted); margin-bottom: 10px; line-height: 1.4; }
-  .card-meta { display: flex; justify-content: space-between; align-items: center; font-size: 11.5px; color: var(--muted); font-weight: 600; }
-
-  .verified-badge {
-    display: inline-flex; align-items: center; gap: 4px; font-size: 10.5px; font-weight: 700;
-    color: var(--success); background: rgba(25,135,84,0.12); padding: 3px 8px; border-radius: 6px; margin-bottom: 8px;
-  }
 
   /* Culture + Gastro Combo Banner */
   .combo-banner {
@@ -230,18 +238,30 @@
   }
   .qr-box {
     background: linear-gradient(135deg, #1A1D20 0%, #2B3038 100%);
-    color: #FFF; border-radius: 20px; padding: 16px; text-align: center; margin-bottom: 12px;
+    color: #FFF; border-radius: 20px; padding: 16px; margin-bottom: 12px;
   }
+  .stats-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px; }
+  .stat-mini-box {
+    background: rgba(255,255,255,0.08); border-radius: 12px; padding: 10px; text-align: left;
+  }
+
+  /* B2B Partner Preview Grid */
+  .b2b-kpi-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 12px 0; }
+  .b2b-kpi {
+    background: var(--input-bg); border: 1px solid var(--border); border-radius: 14px; padding: 12px;
+  }
+  .b2b-kpi-val { font-size: 22px; font-weight: 900; color: var(--primary); }
+  .b2b-kpi-lbl { font-size: 11.5px; color: var(--muted); font-weight: 600; margin-top: 2px; }
 
   /* Modal */
   .modal-overlay {
-    position: absolute; inset: 0; background: rgba(0,0,0,0.6); z-index: 50;
+    position: absolute; inset: 0; background: rgba(0,0,0,0.65); z-index: 60;
     display: none; justify-content: center; align-items: flex-end;
   }
   .modal-overlay.open { display: flex; }
   .modal-sheet {
     background: var(--card); width: 100%; border-radius: 24px 24px 0 0; padding: 20px;
-    max-height: 88%; overflow-y: auto; animation: slideUp 0.25s ease;
+    max-height: 90%; overflow-y: auto; animation: slideUp 0.25s ease;
   }
   @keyframes slideUp { from { transform: translateY(100%); } to { transform: translateY(0); } }
 
@@ -266,7 +286,7 @@
   .nav-icon { font-size: 18px; }
 
   .toast {
-    position: absolute; top: 68px; left: 50%; transform: translateX(-50%);
+    position: absolute; top: 64px; left: 50%; transform: translateX(-50%);
     background: #1A1D20; color: #FFF; padding: 9px 16px; border-radius: 20px;
     font-size: 12px; font-weight: 600; opacity: 0; pointer-events: none; transition: 0.3s; z-index: 150;
     white-space: nowrap; box-shadow: 0 4px 12px rgba(0,0,0,0.3);
@@ -279,39 +299,6 @@
 <div class="phone">
   <div id="toast" class="toast">Hotovo!</div>
 
-  <!-- AUTH / REGISTRATION SCREEN -->
-  <div class="auth-screen" id="authScreen">
-    <div class="auth-logo">Krok<span>App</span></div>
-    <p class="subtitle" style="text-align:center; margin-bottom:14px;" data-sk="Sprievodca mestom pre študentov a návštevníkov Košíc." data-ua="Гід містом для студентів та гостей Кошице." data-en="City guide for students and visitors in Košice.">
-      Sprievodca mestom pre študentov a návštevníkov Košíc.
-    </p>
-
-    <div class="card">
-      <label class="field-label" data-sk="Meno *" data-ua="Ім'я *" data-en="First Name *">Meno *</label>
-      <input type="text" id="regName" class="input-field" placeholder="Meno / Ім'я">
-
-      <label class="field-label" data-sk="Priezvisko *" data-ua="Прізвище *" data-en="Last Name *">Priezvisko *</label>
-      <input type="text" id="regSurname" class="input-field" placeholder="Priezvisko / Прізвище">
-
-      <label class="field-label" data-sk="Mesto pobytu (Povinný výber) *" data-ua="Місто (Обов'язковий вибір) *" data-en="City (Required) *">Mesto pobytu (Povinný výber) *</label>
-      <select id="regCity">
-        <option value="" data-sk="-- Vyber mesto --" data-ua="-- Обери місто --" data-en="-- Select city --">-- Vyber mesto --</option>
-        <option value="Košice">🇸🇰 Košice (Aktívny pilot)</option>
-        <option value="Bratislava" disabled>🇸🇰 Bratislava (Čoskoro / Скоро)</option>
-        <option value="Brno" disabled>🇨🇿 Brno (Čoskoro / Скоро)</option>
-      </select>
-
-      <label style="display:flex; align-items:flex-start; gap:8px; font-size:11px; color:var(--muted); margin-bottom:12px; cursor:pointer;">
-        <input type="checkbox" id="gdprCheck" checked style="margin-top:2px; accent-color:var(--primary);">
-        <span data-sk="Súhlasím so spracovaním osobných údajov (GDPR) pre fungovanie Krok Pass." data-ua="Погоджуюсь на обробку персональних даних (GDPR) для роботи Krok Pass." data-en="I agree to personal data processing (GDPR) for Krok Pass.">Súhlasím so spracovaním osobných údajov (GDPR) pre fungovanie Krok Pass.</span>
-      </label>
-
-      <button class="btn-primary" onclick="registerUser()" data-sk="Registrovať sa a vstúpiť" data-ua="Зареєструватися та увійти" data-en="Register & Enter">Registrovať sa a vstúpiť</button>
-      <button class="btn-secondary" onclick="demoLogin()" data-sk="⚡ Rýchly Demo-vstup (TUKE)" data-ua="⚡ Швидкий Демо-вхід (TUKE)" data-en="⚡ Quick Demo Login (TUKE)">⚡ Rýchly Demo-vstup (TUKE)</button>
-      <button class="btn-guest" onclick="enterGuestMode()" data-sk="👀 Prezerať bez registrácie (Len náhľad)" data-ua="👀 Переглянути без реєстрації (Тільки перегляд)" data-en="👀 Browse without registration (View only)">👀 Prezerať bez registrácie (Len náhľad)</button>
-    </div>
-  </div>
-
   <!-- HEADER -->
   <header>
     <div style="display:flex; align-items:center;">
@@ -319,7 +306,7 @@
       <span class="city-badge" id="headerCity">Košice</span>
     </div>
     <div class="header-actions">
-      <button class="icon-btn" onclick="switchTab('profile', null)" title="Profile">👤</button>
+      <button class="login-pill" id="headerLoginBtn" onclick="openModal('authModal')" data-sk="Prihlásiť" data-ua="Увійти" data-en="Log In">Prihlásiť</button>
       <button class="icon-btn" onclick="switchTab('settings', null)" title="Settings">⚙️</button>
     </div>
   </header>
@@ -330,32 +317,22 @@
     <button class="role-btn" id="role-tourist" onclick="setScenario('tourist')" data-sk="🧳 Návštevník mesta" data-ua="🧳 Гість міста" data-en="🧳 City Visitor">🧳 Návštevník mesta</button>
   </div>
 
-  <!-- GUEST READ-ONLY BAR -->
-  <div class="guest-bar" id="guestBar">
-    <span data-sk="👀 Režim hosťa (len prezeranie)" data-ua="👀 Режим гостя (тільки перегляд)" data-en="👀 Guest mode (view only)">👀 Režim hosťa (len prezeranie)</span>
-    <button onclick="openAuthScreen()" data-sk="Registrovať sa" data-ua="Реєстрація" data-en="Register">Registrovať sa</button>
-  </div>
-
   <main>
     <!-- TAB 1: MIESTA & JEDLO -->
     <section id="tab-places" class="tab-content active">
-      <h2 data-sk="Miesta: Rozpočet & Jazyk" data-ua="Місця: Бюджет і Мова" data-en="Places: Budget & Language">Miesta: Rozpočet & Jazyk</h2>
-      <p class="subtitle" data-sk="Vyber si podnik podľa ceny a jazyka, ktorým hovorí personál." data-ua="Обери заклад за ціною та мовою, якою говорить персонал." data-en="Pick a spot by price and the language spoken by staff.">Vyber si podnik podľa ceny a jazyka, ktorým hovorí personál.</p>
-      
-      <input type="text" class="search-box" id="placeSearch" onkeyup="applyAllFilters()" placeholder="🔍 Hľadať obed, kávu, múzeum...">
-
-      <!-- SPECIFIC STAFF LANGUAGE CHIPS -->
-      <span class="filter-section-label" data-sk="🗣️ Jazyk personálu v podniku:" data-ua="🗣️ Мова персоналу в закладі:" data-en="🗣️ Staff language at venue:">🗣️ Jazyk personálu v podniku:</span>
-      <div class="filters">
-        <div class="chip lang-chip active" onclick="setLangFilter('all', this)" data-sk="Všetky jazyky" data-ua="Всі мови" data-en="All languages">Všetky jazyky</div>
-        <div class="chip lang-chip" onclick="setLangFilter('sk', this)">🇸🇰 SK</div>
-        <div class="chip lang-chip" onclick="setLangFilter('ua', this)">🇺🇦 UA</div>
-        <div class="chip lang-chip" onclick="setLangFilter('en', this)">🇬🇧 EN</div>
+      <!-- COMPACT SEARCH + STAFF LANGUAGE DROPDOWN -->
+      <div class="search-lang-row">
+        <input type="text" class="search-box" id="placeSearch" onkeyup="applyAllFilters()" placeholder="🔍 Obed, káva, múzeum...">
+        <select id="langSelect" class="lang-select-pill" onchange="setLangFilter(this.value)">
+          <option value="all">🗣️ Všetky</option>
+          <option value="sk">🇸🇰 SK</option>
+          <option value="ua">🇺🇦 UA</option>
+          <option value="en">🇬🇧 EN</option>
+        </select>
       </div>
 
       <!-- BUDGET & CATEGORY CHIPS -->
-      <span class="filter-section-label" data-sk="🏷️ Kategória & Rozpočet:" data-ua="🏷️ Категорія та Бюджет:" data-en="🏷️ Category & Budget:">🏷️ Kategória & Rozpočet:</span>
-      <div class="filters">
+      <div class="filters" id="catFilters">
         <div class="chip active" onclick="setCatFilter('all', this)" data-sk="Všetko" data-ua="Всі" data-en="All">Všetko</div>
         <div class="chip" onclick="setCatFilter('budget', this)" data-sk="💶 Obed do 8 €" data-ua="💶 Обід до 8 €" data-en="💶 Lunch under €8">💶 Obed do 8 €</div>
         <div class="chip" onclick="setCatFilter('coffee', this)" data-sk="☕ Káva & Štúdium" data-ua="☕ Кава і Навчання" data-en="☕ Coffee & Study">☕ Káva & Štúdium</div>
@@ -365,50 +342,94 @@
       <div id="places-list">
         <!-- Place 1 -->
         <div class="card place-card" data-cat="budget" data-langs="sk,ua,en">
-          <div class="verified-badge">✅ Overené • 🇸🇰 SK / 🇺🇦 UA / 🇬🇧 EN</div>
+          <div class="place-status-row">
+            <span class="status-open">🟢 Otvorené • 🚶 3 min od TUKE</span>
+            <span class="lang-pill-mini">🗣️ SK / UA / EN</span>
+          </div>
           <div class="card-top">
             <div class="card-title">Bistro Letná (pri TUKE)</div>
             <span class="tag tag-green">Menu 5.20 €</span>
           </div>
-          <div class="card-desc" data-sk="Výdatné denné menu do 8 €, rýchla obsluha medzi prednáškami. Zľava -15% s Krok Pass." data-ua="Ситне денне меню до 8 €, швидке обслуговування між парами. Знижка -15% з Krok Pass." data-en="Hearty daily menu under €8, fast service between lectures. -15% with Krok Pass.">Výdatné denné menu do 8 €, rýchla obsluha medzi prednáškami. Zľava -15% s Krok Pass.</div>
-          <div class="card-meta"><span>📍 Letná 9 • Do 18:00</span><span style="color:var(--primary); cursor:pointer;" onclick="switchTab('pass', document.querySelectorAll('.nav-item')[2])">Zľava →</span></div>
+          <div class="card-desc" data-sk="Výdatné denné menu do 8 €, rýchla obsluha medzi prednáškami." data-ua="Ситне денне меню до 8 €, швидке обслуговування між парами." data-en="Hearty daily menu under €8, fast service between lectures.">Výdatné denné menu do 8 €, rýchla obsluha medzi prednáškami.</div>
+          <div class="amenities-row">
+            <span class="amenity-tag">💳 Platba kartou</span>
+            <span class="amenity-tag">🥗 Vege option</span>
+            <span class="amenity-tag">⚡ Rýchly obed</span>
+          </div>
+          <div class="card-actions-row">
+            <a href="https://www.google.com/maps/search/?api=1&query=Letna+9+Kosice" target="_blank" class="btn-map" data-sk="📍 Trasa" data-ua="📍 Маршрут" data-en="📍 Map">📍 Trasa</a>
+            <button class="btn-card-deal" onclick="requireAuth(() => activateDeal('Bistro Letná (-15% Obed)', 1.20))" data-sk="🎟️ Zľava -15%" data-ua="🎟️ Знижка -15%" data-en="🎟️ Deal -15%">🎟️ Zľava -15%</button>
+          </div>
         </div>
 
         <!-- Place 2 (Museum + Cafe Combo) -->
         <div class="card place-card" data-cat="museum" data-langs="sk,ua,en">
-          <div class="verified-badge">🏛️ Múzeum + Káva • 🇸🇰 SK / 🇺🇦 UA / 🇬🇧 EN</div>
+          <div class="place-status-row">
+            <span class="status-open">🟢 Otvorené • 🚶 Centrum</span>
+            <span class="lang-pill-mini">🗣️ SK / UA / EN</span>
+          </div>
           <div class="card-top">
             <div class="card-title">Východoslovenské múzeum</div>
-            <span class="tag tag-blue">Kultúra + Bonus</span>
+            <span class="tag tag-blue">Múzeum + Káva</span>
           </div>
           <div class="card-desc" data-sk="Naskenuj KrokApp QR pri pokladni múzea, získaj sprievodcu v tvojom jazyku a -20% na kávu v Coffee Lab vedľa." data-ua="Скануй KrokApp QR на касі музею, отримай гід твоєю мовою та -20% на каву в Coffee Lab поруч." data-en="Scan KrokApp QR at museum desk, get a guide in your language + 20% off at Coffee Lab next door.">Naskenuj KrokApp QR pri pokladni múzea, získaj sprievodcu v tvojom jazyku a -20% na kávu v Coffee Lab vedľa.</div>
-          <div class="card-meta"><span>📍 Námestie Maratónu mieru 2</span><span>⭐ 4.9</span></div>
+          <div class="amenities-row">
+            <span class="amenity-tag">🎧 QR Sprievodca</span>
+            <span class="amenity-tag">☕ Bonus káva vedľa</span>
+            <span class="amenity-tag">💳 Kartou</span>
+          </div>
+          <div class="card-actions-row">
+            <a href="https://www.google.com/maps/search/?api=1&query=Vychodoslovenske+muzeum+Kosice" target="_blank" class="btn-map" data-sk="📍 Trasa" data-ua="📍 Маршрут" data-en="📍 Map">📍 Trasa</a>
+            <button class="btn-card-deal" onclick="requireAuth(() => activateDeal('Kombo Múzeum + Coffee Lab (-20%)', 1.50))" data-sk="🎟️ Bonus -20%" data-ua="🎟️ Бонус -20%" data-en="🎟️ Bonus -20%">🎟️ Bonus -20%</button>
+          </div>
         </div>
 
         <!-- Place 3 -->
         <div class="card place-card" data-cat="coffee" data-langs="sk,en">
-          <div class="verified-badge">✅ Friendly Language • 🇸🇰 SK / 🇬🇧 EN</div>
+          <div class="place-status-row">
+            <span class="status-open">🟢 Otvorené do 20:00 • Hlavná</span>
+            <span class="lang-pill-mini">🗣️ SK / EN</span>
+          </div>
           <div class="card-top">
             <div class="card-title">Coffee Lab Košice</div>
             <span class="tag tag-orange">Happy Hour -20%</span>
           </div>
-          <div class="card-desc" data-sk="Výberová káva, rýchla Wi-Fi a zásuvky na prácu s notebookom. Akcia -20% každý deň 14:00–17:00." data-ua="Спешелті кава, швидкий Wi-Fi та розетки для роботи з ноутбуком. Акція -20% щодня 14:00–17:00." data-en="Specialty coffee, fast Wi-Fi & power outlets for laptop work. -20% daily 14:00–17:00.">Výberová káva, rýchla Wi-Fi a zásuvky na prácu s notebookom. Akcia -20% každý deň 14:00–17:00.</div>
-          <div class="card-meta"><span>📍 Hlavná 68 • Do 20:00</span><span style="color:var(--primary); cursor:pointer;" onclick="switchTab('pass', document.querySelectorAll('.nav-item')[2])">Aktivovať →</span></div>
+          <div class="card-desc" data-sk="Výberová káva a pokojné miesto na prácu s notebookom. Zľava -20% každý deň 14:00–17:00." data-ua="Спешелті кава та спокійне місце для роботи з ноутбуком. Знижка -20% щодня 14:00–17:00." data-en="Specialty coffee & calm spot for laptop work. -20% daily 14:00–17:00.">Výberová káva a pokojné miesto na prácu s notebookom. Zľava -20% každý deň 14:00–17:00.</div>
+          <div class="amenities-row">
+            <span class="amenity-tag">🔌 Zásuvky</span>
+            <span class="amenity-tag">📶 Rýchla Wi-Fi</span>
+            <span class="amenity-tag">💳 Kartou</span>
+          </div>
+          <div class="card-actions-row">
+            <a href="https://www.google.com/maps/search/?api=1&query=Hlavna+68+Kosice" target="_blank" class="btn-map" data-sk="📍 Trasa" data-ua="📍 Маршрут" data-en="📍 Map">📍 Trasa</a>
+            <button class="btn-card-deal" onclick="requireAuth(() => activateDeal('Coffee Lab Košice (-20%)', 1.40))" data-sk="🎟️ Zľava -20%" data-ua="🎟️ Знижка -20%" data-en="🎟️ Deal -20%">🎟️ Zľava -20%</button>
+          </div>
         </div>
 
         <!-- Place 4 -->
         <div class="card place-card" data-cat="budget" data-langs="sk">
+          <div class="place-status-row">
+            <span class="status-open">🟢 11:00–14:30 • Sabinovská</span>
+            <span class="lang-pill-mini">🇸🇰 Len SK</span>
+          </div>
           <div class="card-top">
             <div class="card-title">Jedáleň Sabinovská</div>
             <span class="tag tag-green">Obed 4.80 €</span>
           </div>
           <div class="card-desc" data-sk="Klasická domáca kuchyňa za najnižšiu cenu v okolí. Obsluha iba po slovensky." data-ua="Класична домашня кухня за найнижчою ціною поруч. Персонал говорить тільки словацькою." data-en="Classic home cooking at the lowest price nearby. Slovak-speaking staff only.">Klasická domáca kuchyňa za najnižšiu cenu v okolí. Obsluha iba po slovensky.</div>
-          <div class="card-meta"><span>📍 Sabinovská 12 • 11:00–14:30</span><span>🇸🇰 Len SK</span></div>
+          <div class="amenities-row">
+            <span class="amenity-tag">💶 Hotovosť / Kartou</span>
+            <span class="amenity-tag">🍲 Domáca kuchyňa</span>
+          </div>
+          <div class="card-actions-row">
+            <a href="https://www.google.com/maps/search/?api=1&query=Sabinovska+12+Kosice" target="_blank" class="btn-map" data-sk="📍 Trasa" data-ua="📍 Маршрут" data-en="📍 Map">📍 Trasa</a>
+            <button class="btn-card-deal" onclick="requireAuth(() => activateDeal('Jedáleň Sabinovská (Polievka zdarma)', 1.50))" data-sk="🎟️ Polievka 0 €" data-ua="🎟️ Суп 0 €" data-en="🎟️ Free Soup">🎟️ Polievka 0 €</button>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- TAB 2: ZOZNAMY (CURATED LISTS LIKE TASTETOWN) -->
+    <!-- TAB 2: ZOZNAMY (CURATED LISTS) -->
     <section id="tab-lists" class="tab-content">
       <h2 data-sk="Zoznamy & Výbery" data-ua="Добірки та Списки" data-en="Curated Lists">Zoznamy & Výbery</h2>
       <p class="subtitle" data-sk="Overené tipy od redakcie a študentov v Košiciach. Ulož si svoje obľúbené." data-ua="Перевірені добірки від редакції та студентів у Кошице. Зберігай улюблені." data-en="Verified picks by KrokApp editors & students in Košice. Save your favorites.">Overené tipy od redakcie a študentov v Košiciach. Ulož si svoje obľúbené.</p>
@@ -419,46 +440,42 @@
       </div>
 
       <div id="curated-lists-container">
-        <!-- List 1 -->
         <div class="list-card" data-list-id="lunch" onclick="openListDetail('lunch')">
           <div class="list-rank">1</div>
           <div class="list-thumb">🍲</div>
           <div class="list-info">
             <div class="list-title" data-sk="Kam na obed do 8 € pri TUKE" data-ua="Де пообідати до 8 € біля TUKE" data-en="Lunch under €8 near TUKE">Kam na obed do 8 € pri TUKE</div>
-            <div class="list-author">KrokApp Redakcia <span class="verified-tick">✔</span> • 🔖 <span id="save-count-lunch">42</span></div>
+            <div class="list-author">KrokApp Redakcia <span class="verified-tick">✔</span> • 🔖 42</div>
           </div>
           <button class="bookmark-btn" id="bm-lunch" onclick="event.stopPropagation(); toggleBookmark('lunch')">🔖</button>
         </div>
 
-        <!-- List 2 -->
         <div class="list-card" data-list-id="museum" onclick="openListDetail('museum')">
           <div class="list-rank">2</div>
           <div class="list-thumb">🏛️</div>
           <div class="list-info">
             <div class="list-title" data-sk="Trasa: Múzeum + Káva so zľavou" data-ua="Маршрут: Музей + Кава зі знижкою" data-en="Route: Museum + Discounted Coffee">Trasa: Múzeum + Káva so zľavou</div>
-            <div class="list-author">KrokApp × Múzeá KE <span class="verified-tick">✔</span> • 🔖 <span id="save-count-museum">31</span></div>
+            <div class="list-author">KrokApp × Múzeá KE <span class="verified-tick">✔</span> • 🔖 31</div>
           </div>
           <button class="bookmark-btn" id="bm-museum" onclick="event.stopPropagation(); toggleBookmark('museum')">🔖</button>
         </div>
 
-        <!-- List 3 -->
         <div class="list-card" data-list-id="coffee" onclick="openListDetail('coffee')">
           <div class="list-rank">3</div>
           <div class="list-thumb">💻</div>
           <div class="list-info">
             <div class="list-title" data-sk="Kaviarne na učenie & Wi-Fi (EN/UA)" data-ua="Кав'ярні для навчання та Wi-Fi (EN/UA)" data-en="Study Cafes & Wi-Fi (EN/UA)">Kaviarne na učenie & Wi-Fi (EN/UA)</div>
-            <div class="list-author">@olena_tuke <span class="verified-tick">✔</span> • 🔖 <span id="save-count-coffee">27</span></div>
+            <div class="list-author">@olena_tuke <span class="verified-tick">✔</span> • 🔖 27</div>
           </div>
           <button class="bookmark-btn" id="bm-coffee" onclick="event.stopPropagation(); toggleBookmark('coffee')">🔖</button>
         </div>
 
-        <!-- List 4 -->
         <div class="list-card" data-list-id="date" onclick="openListDetail('date')">
           <div class="list-rank">4</div>
           <div class="list-thumb">🍕</div>
           <div class="list-info">
             <div class="list-title" data-sk="Študentský večer & Pizza v centre" data-ua="Студентський вечір та Піца в центрі" data-en="Student Evening & Pizza Downtown">Študentský večer & Pizza v centre</div>
-            <div class="list-author">@marek_kosice <span class="verified-tick">✔</span> • 🔖 <span id="save-count-date">19</span></div>
+            <div class="list-author">@marek_kosice <span class="verified-tick">✔</span> • 🔖 19</div>
           </div>
           <button class="bookmark-btn" id="bm-date" onclick="event.stopPropagation(); toggleBookmark('date')">🔖</button>
         </div>
@@ -470,7 +487,7 @@
       </div>
     </section>
 
-    <!-- TAB 3: KROK PASS -->
+    <!-- TAB 3: KROK PASS (REAL SAVINGS + HISTORY) -->
     <section id="tab-pass" class="tab-content">
       <h2 data-sk="Krok Pass: 100% Zadarmo" data-ua="Krok Pass: 100% Безкоштовно" data-en="Krok Pass: 100% Free">Krok Pass: 100% Zadarmo</h2>
       <p class="subtitle" data-sk="Žiadne predplatné. Ukáž aktívny kupón pri pokladni a ušetri." data-ua="Жодних підписок. Покажи активний купон на касі та заощаджуй." data-en="No subscription. Show live deal at checkout and save.">Žiadne predplatné. Ukáž aktívny kupón pri pokladni a ušetri.</p>
@@ -484,18 +501,18 @@
       <div class="qr-box">
         <div style="display:flex; justify-content:space-between; align-items:center;">
           <span style="font-size:11px; background:rgba(255,140,0,0.25); color:#FFB74D; padding:3px 8px; border-radius:8px; font-weight:700;">FREE PASS • 0 €</span>
-          <span style="font-size:12px; color:#FFB74D; font-weight:700;">⭐ <span id="bonusPoints">0</span> pts • ✅ <span id="usedDealsCount">0</span>x</span>
+          <span style="font-size:12px; color:#FFB74D; font-weight:700;">⭐ <span id="bonusPoints">0</span> pts</span>
         </div>
-        <div style="font-size:16px; font-weight:800; margin-top:8px; text-align:left;" id="passUserName">Hosť (Len náhľad)</div>
+        <div style="font-size:16px; font-weight:800; margin-top:8px;" id="passUserName">Neprihlásený hosť</div>
         
-        <div style="margin-top:10px; padding-top:10px; border-top:1px solid rgba(255,255,255,0.15); text-align:left;">
-          <div style="display:flex; justify-content:space-between; font-size:12px; margin-bottom:4px;">
-            <span data-sk="Využité zľavy / mesiac:" data-ua="Використано знижок / міс:" data-en="Deals used / month:">Využité zľavy / mesiac:</span>
-            <strong><span id="visitsCount">6</span>x</strong>
+        <div class="stats-grid-2">
+          <div class="stat-mini-box">
+            <div style="font-size:11px; opacity:0.75;" data-sk="Uplatnené zľavy" data-ua="Використані знижки" data-en="Redeemed deals">Uplatnené zľavy</div>
+            <div style="font-size:18px; font-weight:900; color:#FFB74D;"><span id="usedDealsCount">0</span>x</div>
           </div>
-          <input type="range" min="1" max="20" value="6" oninput="calcSavings(this.value)" style="width:100%; accent-color:var(--primary);">
-          <div style="font-size:12.5px; color:#20c997; font-weight:700; margin-top:4px;">
-            💰 <span data-sk="Mesačná úspora:" data-ua="Місячна економія:" data-en="Monthly savings:">Mesačná úspora:</span> +€<span id="savedAmount">15.00</span>
+          <div class="stat-mini-box">
+            <div style="font-size:11px; opacity:0.75;" data-sk="Reálna úspora" data-ua="Реальна економія" data-en="Real savings">Reálna úspora</div>
+            <div style="font-size:18px; font-weight:900; color:#20c997;">+€<span id="realSavedAmount">0.00</span></div>
           </div>
         </div>
       </div>
@@ -506,7 +523,7 @@
           <span class="tag tag-orange">-20% DEAL</span>
         </div>
         <div class="card-desc" data-sk="Zľava 20 % na kávu a koláč medzi 14:00 a 17:00 alebo s lístkom z múzea." data-ua="Знижка 20% на каву та десерт з 14:00 до 17:00 або з квитком із музею." data-en="20% off coffee & cake between 14:00–17:00 or with a museum ticket.">Zľava 20 % na kávu a koláč medzi 14:00 a 17:00 alebo s lístkom z múzea.</div>
-        <button class="btn-deal" onclick="requireAuth(() => activateDeal('Coffee Lab Košice (-20%)'))" data-sk="🎟️ Aktivovať zľavu pri pokladni" data-ua="🎟️ Активувати знижку на касі" data-en="🎟️ Redeem Deal at Checkout">🎟️ Aktivovať zľavu pri pokladni</button>
+        <button class="btn-deal" onclick="requireAuth(() => activateDeal('Coffee Lab Košice (-20%)', 1.40))" data-sk="🎟️ Aktivovať zľavu pri pokladni" data-ua="🎟️ Активувати знижку на касі" data-en="🎟️ Redeem Deal at Checkout">🎟️ Aktivovať zľavu pri pokladni</button>
       </div>
 
       <div class="card">
@@ -515,7 +532,15 @@
           <span class="tag tag-green">-15% OBED</span>
         </div>
         <div class="card-desc" data-sk="Zľava 15 % na denné menu pre študentov a členov KrokApp." data-ua="Знижка 15% на денне меню для студентів та учасників KrokApp." data-en="15% off daily lunch menu for students & KrokApp members.">Zľava 15 % na denné menu pre študentov a členov KrokApp.</div>
-        <button class="btn-deal" onclick="requireAuth(() => activateDeal('Bistro Letná (-15% Obed)'))" data-sk="🎟️ Aktivovať zľavu pri pokladni" data-ua="🎟️ Активувати знижку на касі" data-en="🎟️ Redeem Deal at Checkout">🎟️ Aktivovať zľavu pri pokladni</button>
+        <button class="btn-deal" onclick="requireAuth(() => activateDeal('Bistro Letná (-15% Obed)', 1.20))" data-sk="🎟️ Aktivovať zľavu pri pokladni" data-ua="🎟️ Активувати знижку на касі" data-en="🎟️ Redeem Deal at Checkout">🎟️ Aktivovať zľavu pri pokladni</button>
+      </div>
+
+      <!-- REDEEMED HISTORY -->
+      <h2 style="font-size:15px; margin-top:16px; margin-bottom:8px;" data-sk="🧾 Uplatnené dealy (História)" data-ua="🧾 Використані знижки (Історія)" data-en="🧾 Redeemed Deals (History)">🧾 Uplatnené dealy (História)</h2>
+      <div id="redeemedHistoryList">
+        <div class="card" style="text-align:center; padding:12px;">
+          <div class="card-desc" style="margin-bottom:0;" data-sk="Zatiaľ nemáš žiadne uplatnené zľavy." data-ua="Поки немає використаних знижок." data-en="No redeemed deals yet.">Zatiaľ nemáš žiadne uplatnené zľavy.</div>
+        </div>
       </div>
     </section>
 
@@ -570,14 +595,14 @@
     <section id="tab-profile" class="tab-content">
       <h2 data-sk="Môj profil" data-ua="Мій профіль" data-en="My Profile">Môj profil</h2>
       
-      <div id="guestProfileBox" class="card" style="display:none; text-align:center;">
-        <div style="font-size:32px; margin-bottom:8px;">👀</div>
-        <div class="card-title" style="margin-bottom:6px;" data-sk="Prezeráš aplikáciu ako hosť" data-ua="Ти переглядаєш додаток як гість" data-en="You are browsing as a guest">Prezeráš aplikáciu ako hosť</div>
-        <div class="card-desc" data-sk="Zaregistruj sa zadarmo za 15 sekúnd pre aktiváciu zliav v Krok Pass." data-ua="Зареєструйся безкоштовно за 15 секунд для активації знижок у Krok Pass." data-en="Register for free in 15 seconds to redeem Krok Pass deals.">Zaregistruj sa zadarmo za 15 sekúnd pre aktiváciu zliav v Krok Pass.</div>
-        <button class="btn-primary" onclick="openAuthScreen()" data-sk="Vytvoriť účet / Prihlásiť sa" data-ua="Створити акаунт / Увійти" data-en="Create Account / Log In">Vytvoriť účet / Prihlásiť sa</button>
+      <div id="guestProfileBox" class="card" style="text-align:center;">
+        <div style="font-size:32px; margin-bottom:8px;">🎟️</div>
+        <div class="card-title" style="margin-bottom:6px;" data-sk="Aktivuj si svoj Krok Pass za 10 sekúnd" data-ua="Активуй свій Krok Pass за 10 секунд" data-en="Activate your Krok Pass in 10 seconds">Aktivuj si svoj Krok Pass za 10 sekúnd</div>
+        <div class="card-desc" data-sk="Bezplatný účet ti umožní aktivovať zľavy pri pokladni a ukladať históriu úspor." data-ua="Безкоштовний акаунт дозволить активувати знижки на касі та зберігати історію економії." data-en="A free account lets you redeem checkout deals and track your savings.">Bezplatný účet ti umožní aktivovať zľavy pri pokladni a ukladať históriu úspor.</div>
+        <button class="btn-primary" onclick="openModal('authModal')" data-sk="Vytvoriť účet / Prihlásiť sa" data-ua="Створити акаунт / Увійти" data-en="Create Account / Log In">Vytvoriť účet / Prihlásiť sa</button>
       </div>
 
-      <div id="registeredProfileBox">
+      <div id="registeredProfileBox" style="display:none;">
         <div class="profile-banner">
           <div class="avatar-circle" id="profAvatar">KP</div>
           <div>
@@ -594,7 +619,7 @@
           <input type="text" id="profSurname" class="input-field">
 
           <label class="field-label" data-sk="Mesto pobytu *" data-ua="Місто проживання *" data-en="City *">Mesto pobytu *</label>
-          <select id="profCity">
+          <select id="profCity" class="std-select">
             <option value="Košice">🇸🇰 Košice (Aktívny pilot)</option>
             <option value="Bratislava" disabled>🇸🇰 Bratislava (Čoskoro)</option>
             <option value="Brno" disabled>🇨🇿 Brno (Čoskoro)</option>
@@ -605,7 +630,7 @@
 
           <label class="field-label" data-sk="Telefónne číslo (nepovinné)" data-ua="Номер телефону (необов'язково)" data-en="Phone Number (optional)">Telefónne číslo (nepovinné)</label>
           <div class="phone-row">
-            <select id="profPhoneCode" class="phone-code-select">
+            <select id="profPhoneCode" class="std-select phone-code-select">
               <option value="+421" selected>🇸🇰 +421</option>
               <option value="+420">🇨🇿 +420</option>
               <option value="+380">🇺🇦 +380</option>
@@ -621,10 +646,10 @@
       </div>
     </section>
 
-    <!-- TAB 6: NASTAVENIA -->
+    <!-- TAB 6: NASTAVENIA + B2B PARTNER DEMO -->
     <section id="tab-settings" class="tab-content">
       <h2 data-sk="Nastavenia" data-ua="Налаштування" data-en="Settings">Nastavenia</h2>
-      <p class="subtitle" data-sk="Jazyk a vzhľad aplikácie." data-ua="Мова та вигляд додатку." data-en="App language and appearance.">Jazyk a vzhľad aplikácie.</p>
+      <p class="subtitle" data-sk="Jazyk, téma a režim pre partnerov." data-ua="Мова, тема та режим для партнерів." data-en="Language, theme and partner preview.">Jazyk, téma a režim pre partnerov.</p>
 
       <div class="card">
         <div style="font-size:14px; font-weight:700; margin-bottom:4px;" data-sk="🌐 Jazyk rozhrania" data-ua="🌐 Мова інтерфейсу" data-en="🌐 Interface Language">🌐 Jazyk rozhrania</div>
@@ -640,6 +665,16 @@
           <div class="lang-option" id="theme-dark" onclick="setTheme('dark')">🌙 Dark</div>
           <div class="lang-option" id="theme-auto" onclick="setTheme('auto')">📱 Auto</div>
         </div>
+      </div>
+
+      <!-- B2B PARTNER DEMO CARD -->
+      <div class="card" style="border:1.5px solid var(--primary);">
+        <div class="card-top">
+          <div class="card-title">🏪 Režim pre podniky (B2B Demo)</div>
+          <span class="tag tag-orange">Pre partnerov</span>
+        </div>
+        <div class="card-desc" data-sk="Ukážka štatistík pre majiteľa kaviarne, reštaurácie alebo múzea v Košiciach." data-ua="Демонстрація статистики для власника кав'ярні, ресторану або музею в Кошице." data-en="Analytics preview for a cafe, restaurant, or museum owner in Košice.">Ukážka štatistík pre majiteľa kaviarne, reštaurácie alebo múzea v Košiciach.</div>
+        <button class="btn-primary" style="margin-bottom:0;" onclick="openModal('b2bModal')" data-sk="📊 Otvoriť B2B náhľad podniku" data-ua="📊 Відкрити B2B-кабінет закладу" data-en="📊 Open B2B Partner Dashboard">📊 Otvoriť B2B náhľad podniku</button>
       </div>
     </section>
   </main>
@@ -663,13 +698,39 @@
     </button>
   </nav>
 
+  <!-- MODAL: QUICK AUTH / DEMO LOGIN -->
+  <div class="modal-overlay" id="authModal" onclick="closeModal('authModal')">
+    <div class="modal-sheet" onclick="event.stopPropagation()">
+      <h2 style="text-align:center;" data-sk="🎟️ Aktivuj si Krok Pass" data-ua="🎟️ Активуй свій Krok Pass" data-en="🎟️ Activate Your Krok Pass">🎟️ Aktivuj si Krok Pass</h2>
+      <p class="subtitle" style="text-align:center;" data-sk="100% zadarmo. Zaregistruj sa alebo vyskúšaj jedným klikom." data-ua="100% безкоштовно. Зареєструйся або спробуй в один клік." data-en="100% free. Register or try with one tap.">100% zadarmo. Zaregistruj sa alebo vyskúšaj jedným klikom.</p>
+
+      <button class="btn-primary" onclick="demoLogin()" data-sk="⚡ Rýchly Demo-vstup (1 klik • TUKE)" data-ua="⚡ Швидкий Демо-вхід (1 клік • TUKE)" data-en="⚡ Instant Demo Login (1-Tap • TUKE)">⚡ Rýchly Demo-vstup (1 klik • TUKE)</button>
+      
+      <div style="text-align:center; font-size:11px; color:var(--muted); margin:8px 0;">— alebo vlastný účet —</div>
+
+      <input type="text" id="regName" class="input-field" placeholder="Meno / Ім'я *">
+      <input type="text" id="regSurname" class="input-field" placeholder="Priezvisko / Прізвище *">
+      <select id="regCity" class="std-select">
+        <option value="Košice" selected>🇸🇰 Košice (Aktívny pilot)</option>
+        <option value="Bratislava" disabled>🇸🇰 Bratislava (Čoskoro)</option>
+        <option value="Brno" disabled>🇨🇿 Brno (Čoskoro)</option>
+      </select>
+
+      <label style="display:flex; align-items:flex-start; gap:8px; font-size:11px; color:var(--muted); margin-bottom:10px; cursor:pointer;">
+        <input type="checkbox" id="gdprCheck" checked style="margin-top:2px; accent-color:var(--primary);">
+        <span data-sk="Súhlasím so spracovaním osobných údajov (GDPR)." data-ua="Погоджуюсь на обробку персональних даних (GDPR)." data-en="I agree to GDPR personal data processing.">Súhlasím so spracovaním osobných údajov (GDPR).</span>
+      </label>
+
+      <button class="btn-secondary" style="border-color:var(--primary); color:var(--primary);" onclick="registerUser()" data-sk="Vytvoriť bezplatný účet" data-ua="Створити безкоштовний акаунт" data-en="Create Free Account">Vytvoriť bezplatný účet</button>
+    </div>
+  </div>
+
   <!-- MODAL: CURATED LIST DETAILS -->
   <div class="modal-overlay" id="listDetailModal" onclick="closeModal('listDetailModal')">
     <div class="modal-sheet" onclick="event.stopPropagation()">
       <h2 id="listModalTitle" style="margin-bottom:4px;">Kam na obed do 8 € pri TUKE</h2>
       <p id="listModalAuthor" class="subtitle" style="margin-bottom:12px;">KrokApp Redakcia ✔</p>
       <div id="listModalPlaces"></div>
-      <button class="btn-primary" onclick="closeModal('listDetailModal'); switchTab('pass', document.querySelectorAll('.nav-item')[2])" data-sk="🎟️ Otvoriť zľavy v Krok Pass" data-ua="🎟️ Відкрити знижки у Krok Pass" data-en="🎟️ Open Deals in Krok Pass">🎟️ Otvoriť zľavy v Krok Pass</button>
       <button class="btn-secondary" onclick="closeModal('listDetailModal')" data-sk="Zavrieť" data-ua="Закрити" data-en="Close">Zavrieť</button>
     </div>
   </div>
@@ -690,6 +751,46 @@
       <button class="btn-secondary" onclick="closeModal('dealModal')" data-sk="Zavrieť" data-ua="Закрити" data-en="Close">Zavrieť</button>
     </div>
   </div>
+
+  <!-- MODAL: B2B PARTNER ANALYTICS DEMO -->
+  <div class="modal-overlay" id="b2bModal" onclick="closeModal('b2bModal')">
+    <div class="modal-sheet" onclick="event.stopPropagation()">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
+        <h2>🏪 Partner Dashboard</h2>
+        <span class="tag tag-green">Pilot 0 € / 60 dní</span>
+      </div>
+      <p class="subtitle">Podnik: <strong>Coffee Lab Košice</strong> (Hlavná 68)</p>
+
+      <div class="b2b-kpi-grid">
+        <div class="b2b-kpi">
+          <div class="b2b-kpi-val">184</div>
+          <div class="b2b-kpi-lbl">👀 Zobrazení študentmi (30 dní)</div>
+        </div>
+        <div class="b2b-kpi">
+          <div class="b2b-kpi-val">29</div>
+          <div class="b2b-kpi-lbl">🎟️ Uplatnených kupónov pri pokladni</div>
+        </div>
+        <div class="b2b-kpi">
+          <div class="b2b-kpi-val">14:00–17:00</div>
+          <div class="b2b-kpi-lbl">🕒 Najvyšší príchod hostí</div>
+        </div>
+        <div class="b2b-kpi">
+          <div class="b2b-kpi-val">11x</div>
+          <div class="b2b-kpi-lbl">🏛️ Prechod z Východoslov. múzea</div>
+        </div>
+      </div>
+
+      <div class="card" style="padding:12px; display:flex; justify-content:space-between; align-items:center;">
+        <div>
+          <div style="font-size:13px; font-weight:800;">⚡ Happy Hour (-20% 14:00–17:00)</div>
+          <div style="font-size:11.5px; color:var(--muted);">Napĺňanie voľných stolov mimo špičky</div>
+        </div>
+        <input type="checkbox" checked onchange="showToast(this.checked ? '✅ Akcia Happy Hour zapnutá!' : '⏸️ Akcia pozastavená')" style="width:20px; height:20px; accent-color:var(--primary);">
+      </div>
+
+      <button class="btn-secondary" onclick="closeModal('b2bModal')" data-sk="Zavrieť náhľad" data-ua="Закрити перегляд" data-en="Close Preview">Zavrieť náhľad</button>
+    </div>
+  </div>
 </div>
 
 <script>
@@ -697,70 +798,57 @@
   let currentCat = 'all';
   let currentStaffLang = 'all';
   let listMode = 'discover';
-  let isGuest = false;
   let dealInterval = null;
+  let pendingDeal = { title: '', saving: 0 };
   let user = JSON.parse(localStorage.getItem('krok_user')) || null;
   let savedLists = JSON.parse(localStorage.getItem('krok_saved_lists')) || ['lunch'];
+
+  if (user) {
+    user.savedEuros = user.savedEuros || 0;
+    user.history = user.history || [];
+  }
 
   const listDetailsData = {
     lunch: {
       title: '🍲 Kam na obed do 8 € pri TUKE',
       author: 'KrokApp Redakcia ✔ • 3 overené podniky',
       items: [
-        { name: 'Bistro Letná', meta: 'Menu 5.20 € • 🇸🇰/🇺🇦/🇬🇧 • Krok Pass -15%' },
-        { name: 'Jedáleň Sabinovská', meta: 'Obed 4.80 € • Klasická domáca kuchyňa' },
-        { name: 'Pho & Noodle Watsonova', meta: 'Polievka + hlavné jedlo 6.90 € • 🇬🇧/🇺🇦' }
+        { name: 'Bistro Letná', meta: 'Menu 5.20 € • 🇸🇰/🇺🇦/🇬🇧', dealTitle: 'Bistro Letná (-15% Obed)', saving: 1.20, dealLabel: '🎟️ Zľava -15%' },
+        { name: 'Jedáleň Sabinovská', meta: 'Obed 4.80 € • Klasická domáca kuchyňa', dealTitle: 'Jedáleň Sabinovská (Polievka 0 €)', saving: 1.50, dealLabel: '🎟️ Polievka 0 €' }
       ]
     },
     museum: {
       title: '🏛️ Trasa: Múzeum + Káva so zľavou',
       author: 'KrokApp × Múzeá KE ✔ • Kultúrny okruh',
       items: [
-        { name: '1. Východoslovenské múzeum', meta: 'QR sprievodca v EN/UA/SK pri vstupe' },
-        { name: '2. Coffee Lab Košice (2 min pešo)', meta: 'Zľava -20% s lístkom z múzea' }
+        { name: 'Východoslovenské múzeum + Coffee Lab', meta: 'QR sprievodca v EN/UA/SK + -20% káva vedľa', dealTitle: 'Kombo Múzeum + Coffee Lab (-20%)', saving: 1.50, dealLabel: '🎟️ Bonus -20%' }
       ]
     },
     coffee: {
       title: '💻 Kaviarne na učenie & Wi-Fi',
       author: 'Autor: @olena_tuke ✔ • Testované študentmi',
       items: [
-        { name: 'Coffee Lab Košice', meta: 'Zásuvky pri každom stole • Happy Hour -20%' },
-        { name: 'Knižnica & Study Café Hlavná', meta: 'Tichá zóna • Personál hovorí EN / UA' }
+        { name: 'Coffee Lab Košice', meta: 'Zásuvky + Rýchla Wi-Fi • Happy Hour 14–17h', dealTitle: 'Coffee Lab Košice (-20%)', saving: 1.40, dealLabel: '🎟️ Zľava -20%' }
       ]
     },
     date: {
       title: '🍕 Študentský večer & Pizza v centre',
       author: 'Autor: @marek_kosice ✔ • Top ceny večer',
       items: [
-        { name: 'Pizzeria Dominikánske', meta: 'Študentská pizza od 6.50 € • 🇬🇧 EN' },
-        { name: 'Urban Gelato & Káva', meta: '1+1 kopček zmrzliny v Krok Pass' }
+        { name: 'Pizzeria Dominikánske', meta: 'Študentská pizza od 6.50 € • 🇬🇧 EN', dealTitle: 'Pizzeria Dominikánske (-15%)', saving: 1.30, dealLabel: '🎟️ Zľava -15%' }
       ]
     }
   };
 
   function initApp() {
-    if (user) {
-      isGuest = false;
-      document.getElementById('authScreen').classList.add('hidden');
-      syncUserUI();
-    }
+    syncUserUI();
     renderBookmarks();
   }
 
-  function openAuthScreen() { document.getElementById('authScreen').classList.remove('hidden'); }
-
-  function enterGuestMode() {
-    isGuest = true;
-    user = null;
-    document.getElementById('authScreen').classList.add('hidden');
-    syncUserUI();
-    showToast('👀 Režim hosťa: len prezeranie');
-  }
-
   function requireAuth(callback) {
-    if (!user || isGuest) {
-      showToast('🔒 Pre túto akciu sa najprv zaregistruj!');
-      openAuthScreen();
+    if (!user) {
+      showToast('🎟️ Prihlás sa 1 klikom pre aktiváciu zľavy');
+      openModal('authModal');
       return;
     }
     callback();
@@ -771,25 +859,28 @@
     const surname = document.getElementById('regSurname').value.trim();
     const city = document.getElementById('regCity').value;
     const gdpr = document.getElementById('gdprCheck').checked;
-    if (!name || !surname || !city) return showToast('⚠️ Vyplň meno, priezvisko a mesto!');
+    if (!name || !surname || !city) return showToast('⚠️ Vyplň meno a priezvisko!');
     if (!gdpr) return showToast('⚠️ Potvrď súhlas GDPR!');
 
-    isGuest = false;
-    user = { name, surname, city, org: '', phoneCode: '+421', phoneNum: '', points: 150, usedDeals: 0 };
+    user = { name, surname, city, org: '', phoneCode: '+421', phoneNum: '', points: 150, usedDeals: 0, savedEuros: 0, history: [] };
     localStorage.setItem('krok_user', JSON.stringify(user));
-    document.getElementById('authScreen').classList.add('hidden');
+    closeModal('authModal');
     syncUserUI();
     showToast('🎉 Vitaj v KrokApp, ' + name + '!');
   }
 
   function demoLogin() {
-    isGuest = false;
     user = {
       name: 'Demo', surname: 'Študent', city: 'Košice',
-      org: 'TUKE', phoneCode: '+421', phoneNum: '952500370', points: 250, usedDeals: 4
+      org: 'TUKE', phoneCode: '+421', phoneNum: '952500370',
+      points: 180, usedDeals: 2, savedEuros: 2.70,
+      history: [
+        { title: 'Coffee Lab Košice (-20%)', saving: 1.50, time: 'Včera, 15:20' },
+        { title: 'Bistro Letná (-15% Obed)', saving: 1.20, time: 'Pred 3 dňami, 12:40' }
+      ]
     };
     localStorage.setItem('krok_user', JSON.stringify(user));
-    document.getElementById('authScreen').classList.add('hidden');
+    closeModal('authModal');
     syncUserUI();
     showToast('✅ Demo účet aktivovaný');
   }
@@ -797,27 +888,30 @@
   function logoutUser() {
     localStorage.removeItem('krok_user');
     user = null;
-    isGuest = false;
-    document.getElementById('authScreen').classList.remove('hidden');
+    syncUserUI();
+    showToast('Odhlásený');
   }
 
   function syncUserUI() {
-    const guestBar = document.getElementById('guestBar');
+    const loginBtn = document.getElementById('headerLoginBtn');
     const guestProf = document.getElementById('guestProfileBox');
     const regProf = document.getElementById('registeredProfileBox');
+    const historyBox = document.getElementById('redeemedHistoryList');
 
-    if (!user || isGuest) {
-      guestBar.classList.add('visible');
+    if (!user) {
+      loginBtn.style.display = 'inline-block';
       guestProf.style.display = 'block';
       regProf.style.display = 'none';
       document.getElementById('headerCity').textContent = 'Košice';
-      document.getElementById('passUserName').textContent = 'Hosť (Len náhľad)';
+      document.getElementById('passUserName').textContent = 'Neprihlásený hosť';
       document.getElementById('bonusPoints').textContent = '0';
       document.getElementById('usedDealsCount').textContent = '0';
+      document.getElementById('realSavedAmount').textContent = '0.00';
+      historyBox.innerHTML = `<div class="card" style="text-align:center; padding:12px;"><div class="card-desc" style="margin-bottom:0;">Zatiaľ nemáš žiadne uplatnené zľavy.</div></div>`;
       return;
     }
 
-    guestBar.classList.remove('visible');
+    loginBtn.style.display = 'none';
     guestProf.style.display = 'none';
     regProf.style.display = 'block';
 
@@ -825,6 +919,7 @@
     document.getElementById('passUserName').textContent = `${user.name} ${user.surname}`;
     document.getElementById('bonusPoints').textContent = user.points;
     document.getElementById('usedDealsCount').textContent = user.usedDeals || 0;
+    document.getElementById('realSavedAmount').textContent = (user.savedEuros || 0).toFixed(2);
     document.getElementById('profAvatar').textContent = (user.name[0] + user.surname[0]).toUpperCase();
     document.getElementById('profFullName').textContent = `${user.name} ${user.surname}`;
     document.getElementById('profCityBadge').textContent = `📍 ${user.city} • ⭐ ${user.points} bodov`;
@@ -835,6 +930,18 @@
     document.getElementById('profOrg').value = user.org || '';
     document.getElementById('profPhoneCode').value = user.phoneCode || '+421';
     document.getElementById('profPhoneNum').value = user.phoneNum || '';
+
+    if (user.history && user.history.length > 0) {
+      historyBox.innerHTML = user.history.map(h => `
+        <div class="card" style="padding:11px; margin-bottom:8px; display:flex; justify-content:space-between; align-items:center;">
+          <div>
+            <div style="font-size:13px; font-weight:700;">✅ ${h.title}</div>
+            <div style="font-size:11px; color:var(--muted);">${h.time}</div>
+          </div>
+          <span class="tag tag-green">+€${h.saving.toFixed(2)}</span>
+        </div>
+      `).join('');
+    }
   }
 
   function saveProfile() {
@@ -854,25 +961,24 @@
   function setScenario(mode) {
     document.querySelectorAll('.role-btn').forEach(b => b.classList.remove('active'));
     document.getElementById('role-' + mode).classList.add('active');
+    const chips = document.querySelectorAll('#catFilters .chip');
     if (mode === 'tourist') {
-      setCatFilter('museum', document.querySelectorAll('#tab-places .filters')[1].children[3]);
+      setCatFilter('museum', chips[3]);
       showToast('🧳 Režim: Návštevník mesta & Múzeá');
     } else {
-      setCatFilter('all', document.querySelectorAll('#tab-places .filters')[1].children[0]);
+      setCatFilter('all', chips[0]);
       showToast('🎓 Režim: Študent / Expat');
     }
   }
 
-  function setLangFilter(lang, chip) {
+  function setLangFilter(lang) {
     currentStaffLang = lang;
-    document.querySelectorAll('.lang-chip').forEach(c => c.classList.remove('active'));
-    chip.classList.add('active');
     applyAllFilters();
   }
 
   function setCatFilter(cat, chip) {
     currentCat = cat;
-    document.querySelectorAll('#tab-places .filters')[1].querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
+    document.querySelectorAll('#catFilters .chip').forEach(c => c.classList.remove('active'));
     if (chip) chip.classList.add('active');
     applyAllFilters();
   }
@@ -932,20 +1038,17 @@
     document.getElementById('listModalTitle').textContent = info.title;
     document.getElementById('listModalAuthor').textContent = info.author;
     document.getElementById('listModalPlaces').innerHTML = info.items.map(item => `
-      <div class="card" style="padding:11px; margin-bottom:8px;">
-        <div class="card-title" style="font-size:13.5px;">${item.name}</div>
-        <div class="card-desc" style="margin-bottom:0; font-size:12px;">${item.meta}</div>
+      <div class="card" style="padding:11px; margin-bottom:9px;">
+        <div class="card-title" style="font-size:14px;">${item.name}</div>
+        <div class="card-desc" style="margin-bottom:8px; font-size:12px;">${item.meta}</div>
+        <button class="btn-deal" style="margin-top:0; padding:8px;" onclick="closeModal('listDetailModal'); requireAuth(() => activateDeal('${item.dealTitle}', ${item.saving}))">${item.dealLabel}</button>
       </div>
     `).join('');
     openModal('listDetailModal');
   }
 
-  function calcSavings(val) {
-    document.getElementById('visitsCount').textContent = val;
-    document.getElementById('savedAmount').textContent = (val * 2.5).toFixed(2);
-  }
-
-  function activateDeal(title) {
+  function activateDeal(title, savingAmount) {
+    pendingDeal = { title, saving: savingAmount || 1.20 };
     document.getElementById('activeDealTitle').textContent = title;
     document.getElementById('dealCode').textContent = 'KROK-' + Math.floor(1000 + Math.random() * 9000);
     openModal('dealModal');
@@ -974,12 +1077,17 @@
     clearInterval(dealInterval);
     closeModal('dealModal');
     if (user) {
+      const now = new Date();
+      const timeStr = `Dnes, ${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
       user.points += 15;
       user.usedDeals = (user.usedDeals || 0) + 1;
+      user.savedEuros = (user.savedEuros || 0) + pendingDeal.saving;
+      user.history = user.history || [];
+      user.history.unshift({ title: pendingDeal.title, saving: pendingDeal.saving, time: timeStr });
       localStorage.setItem('krok_user', JSON.stringify(user));
       syncUserUI();
     }
-    showToast('🎉 Zľava uplatnená! +15 Krok Points!');
+    showToast(`🎉 Ušetrené +€${pendingDeal.saving.toFixed(2)}! (+15 pts)`);
   }
 
   function setLang(lang) {
